@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "pack_version": "1.0.0",
+  "product_version": "0.0.0",
+  "current_milestone": "M0",
+  "milestones": [
+    {
+      "id": "M0",
+      "status": "in_progress",
+      "evidence": []
+    },
+    {
+      "id": "M1",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "M2",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "M3",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "M4",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "M5",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "M6",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "M7",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "M8",
+      "status": "planned",
+      "evidence": []
+    }
+  ],
+  "next_task": "M0-T03"
+}

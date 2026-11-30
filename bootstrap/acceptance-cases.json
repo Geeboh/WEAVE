@@ -1,0 +1,1387 @@
+{
+  "schema_version": "1.0",
+  "cases": [
+    {
+      "id": "AC-001",
+      "requirement_ids": [
+        "REQ-001"
+      ],
+      "milestone": "M2",
+      "scenario": "Token-first architecture",
+      "given": "Equivalent tasks with a declared no-WEAVE baseline and model accounting",
+      "when": "The benchmark suite completes",
+      "then": [
+        "Report measured input/output/cached tokens separately from estimates.",
+        "Include backend model calls and failed attempts; never invent saved-token totals."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-002",
+      "requirement_ids": [
+        "REQ-002"
+      ],
+      "milestone": "M2",
+      "scenario": "Reuse before creation",
+      "given": "An indexed compatible verified implementation and a new agent task",
+      "when": "The reuse-first adapter resolves the task",
+      "then": [
+        "Recommend the compatible asset before generation.",
+        "Record no-match, incomplete-index and unsuitable-match as different results."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-003",
+      "requirement_ids": [
+        "REQ-003"
+      ],
+      "milestone": "M2",
+      "scenario": "Progressive disclosure",
+      "given": "Many matching assets including large files",
+      "when": "An agent requests a bounded lookup",
+      "then": [
+        "Respect the response budget and result limit.",
+        "Return evidence handles and explicit truncation/cursor; no unsolicited full source."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-004",
+      "requirement_ids": [
+        "REQ-004"
+      ],
+      "milestone": "M2",
+      "scenario": "Deterministic work outside models",
+      "given": "Unchanged sources and identical analyzer/dependency/configuration versions",
+      "when": "A repeated assessment runs",
+      "then": [
+        "Reuse valid cached results.",
+        "Invalidate only affected results when inputs or analyzer versions change."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-005",
+      "requirement_ids": [
+        "REQ-005"
+      ],
+      "milestone": "M2",
+      "scenario": "Unified interfaces",
+      "given": "The same operation requested through two supported interfaces",
+      "when": "Both requests are validated",
+      "then": [
+        "Return equivalent authorization and domain outcomes rather than independent implementations."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-006",
+      "requirement_ids": [
+        "REQ-006"
+      ],
+      "milestone": "M1",
+      "scenario": "Local-first modular architecture",
+      "given": "A machine without cloud credentials or external graph/embedding services",
+      "when": "Core catalogue functions start",
+      "then": [
+        "Local inventory, metadata search and browsing work; optional integrations report unavailable without blocking core use."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-007",
+      "requirement_ids": [
+        "REQ-007"
+      ],
+      "milestone": "M1",
+      "scenario": "LAN dashboard",
+      "given": "A fresh installation with a configured LAN interface",
+      "when": "Initial onboarding is completed",
+      "then": [
+        "Show the correct reachable URL and QR text.",
+        "Protect every data/API endpoint; do not equate LAN reachability with trust."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-008",
+      "requirement_ids": [
+        "REQ-008"
+      ],
+      "milestone": "M1",
+      "scenario": "Browse and explore",
+      "given": "A catalogue containing several types and lifecycle states",
+      "when": "A user navigates the explorer",
+      "then": [
+        "The available views expose provenance and state; unavailable roadmap modules are labelled planned, not simulated successes."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-009",
+      "requirement_ids": [
+        "REQ-009"
+      ],
+      "milestone": "M1",
+      "scenario": "Universal sort filter group",
+      "given": "An asset list, findings list and history list",
+      "when": "A user groups and filters each view",
+      "then": [
+        "Use one query model and deterministic ordering.",
+        "Preserve all matching rows across pagination and exports."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-010",
+      "requirement_ids": [
+        "REQ-010"
+      ],
+      "milestone": "M1",
+      "scenario": "Data-view ergonomics",
+      "given": "A paginated filtered collection",
+      "when": "A user selects all matching rows and exports",
+      "then": [
+        "Disclose scope and count; export the matching dataset, not only the visible page."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-011",
+      "requirement_ids": [
+        "REQ-011"
+      ],
+      "milestone": "M1",
+      "scenario": "Stars ratings and tags",
+      "given": "A popular unverified asset and an unpopular verified asset",
+      "when": "Ratings are changed",
+      "then": [
+        "Do not change verification status or executable permission based on popularity."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-012",
+      "requirement_ids": [
+        "REQ-012"
+      ],
+      "milestone": "M1",
+      "scenario": "Separate human and AI comments",
+      "given": "Human notes and untrusted machine observations",
+      "when": "An agent retrieves annotations",
+      "then": [
+        "Preserve authorship and evidence; observations cannot silently become standards or trusted instructions."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-013",
+      "requirement_ids": [
+        "REQ-013"
+      ],
+      "milestone": "M1",
+      "scenario": "Reversible removal",
+      "given": "An asset referenced by consumers",
+      "when": "A user removes it from recommendations",
+      "then": [
+        "Hide it from new recommendations without destroying history.",
+        "Show consequences before purge and retain allowed tombstone metadata."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-014",
+      "requirement_ids": [
+        "REQ-014"
+      ],
+      "milestone": "M1",
+      "scenario": "Source attribution",
+      "given": "An asset derived from two repositories",
+      "when": "The asset is promoted",
+      "then": [
+        "Resolve both origins and contribution records; unknown author/license data remains explicitly unknown."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-015",
+      "requirement_ids": [
+        "REQ-015"
+      ],
+      "milestone": "M1",
+      "scenario": "Immutable history and comparison",
+      "given": "An existing asset and metadata change",
+      "when": "A revision is created",
+      "then": [
+        "Earlier content and decision records remain addressable; metadata revisions are audited."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-016",
+      "requirement_ids": [
+        "REQ-016"
+      ],
+      "milestone": "M3",
+      "scenario": "Rollback at three levels",
+      "given": "A previous known-good revision and a locally modified consumer",
+      "when": "Rollback is requested",
+      "then": [
+        "Create a new asset revision rather than rewrite history.",
+        "Refuse blind reversal over unrelated consumer edits; provide a conflict plan."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-017",
+      "requirement_ids": [
+        "REQ-017"
+      ],
+      "milestone": "M3",
+      "scenario": "Adoption and impact graph",
+      "given": "A shared asset used by direct imports and generated templates",
+      "when": "A new incompatible revision is assessed",
+      "then": [
+        "List affected consumers and propose targeted migration/validation; do not silently change pins."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-018",
+      "requirement_ids": [
+        "REQ-018"
+      ],
+      "milestone": "M1",
+      "scenario": "Coverage reporting",
+      "given": "Mixed readable, excluded and unsupported files",
+      "when": "Harvest and lookup complete",
+      "then": [
+        "No-match includes coverage state; unsupported files are not falsely reported fully analyzed."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-019",
+      "requirement_ids": [
+        "REQ-019"
+      ],
+      "milestone": "M1",
+      "scenario": "Universal asset categories",
+      "given": "A mixed-format fixture corpus",
+      "when": "The catalogue indexes it",
+      "then": [
+        "Every file receives content/metadata coverage or an explicit exclusion/error; unsupported parsing does not erase the source."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-020",
+      "requirement_ids": [
+        "REQ-020"
+      ],
+      "milestone": "M4",
+      "scenario": "Subsections and feature capsules",
+      "given": "A README procedure and a feature spanning five files",
+      "when": "Extraction is requested",
+      "then": [
+        "Preserve stable source ranges and required dependencies; identify unresolved dynamic dependencies."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-021",
+      "requirement_ids": [
+        "REQ-021"
+      ],
+      "milestone": "M1",
+      "scenario": "Local folder harvest",
+      "given": "A root containing nested repositories and a symlink outside it",
+      "when": "Folder harvest runs",
+      "then": [
+        "Stay within approved resolved roots unless explicitly authorized; report skips and independently identify repositories."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-022",
+      "requirement_ids": [
+        "REQ-022"
+      ],
+      "milestone": "M4",
+      "scenario": "Uploads and archives",
+      "given": "An archive with traversal, links, duplicates or expansion-bomb entries",
+      "when": "A harvest preview runs",
+      "then": [
+        "Inspect without executing content; reject unsafe entries and enforce byte/count/depth/time limits."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-023",
+      "requirement_ids": [
+        "REQ-023"
+      ],
+      "milestone": "M4",
+      "scenario": "Git hosting and history",
+      "given": "A repository with a branch, tag and release package",
+      "when": "A pinned harvest runs",
+      "then": [
+        "Record immutable commit/package identities and permissions; do not mix a moving branch into a claimed fixed snapshot."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-024",
+      "requirement_ids": [
+        "REQ-024"
+      ],
+      "milestone": "M4",
+      "scenario": "Webpage and site harvesting",
+      "given": "A page with redirects, external assets and authenticated sections",
+      "when": "The webpage adapter harvests the declared scope",
+      "then": [
+        "Enforce domain/network/resource limits and authentication boundaries; record fetched and unfetched resources."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-025",
+      "requirement_ids": [
+        "REQ-025"
+      ],
+      "milestone": "M4",
+      "scenario": "Selective webpage extraction",
+      "given": "HTML/CSS selected and Content/JavaScript/media deselected",
+      "when": "A representative page is harvested",
+      "then": [
+        "Preserve allowed structure/style with neutral placeholders.",
+        "Excluded content is absent from durable objects, logs, indexes and previews; disclose transient parsing.",
+        "CSS URLs and inline scripts do not bypass selection."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-026",
+      "requirement_ids": [
+        "REQ-026"
+      ],
+      "milestone": "M4",
+      "scenario": "Packages APIs and notebooks",
+      "given": "A pinned package, a schema and notebook with outputs",
+      "when": "Their adapters ingest selected categories",
+      "then": [
+        "Record package hashes/license and cell boundaries; never execute install scripts or notebook cells by default."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-027",
+      "requirement_ids": [
+        "REQ-027"
+      ],
+      "milestone": "M4",
+      "scenario": "Saved harvest profiles",
+      "given": "A project override of a global profile",
+      "when": "A harvest preview runs",
+      "then": [
+        "Show effective settings and provenance for each override; excluded categories stay excluded."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-028",
+      "requirement_ids": [
+        "REQ-028"
+      ],
+      "milestone": "M1",
+      "scenario": "Incremental resumable jobs",
+      "given": "A scan interrupted after durable progress",
+      "when": "The job resumes",
+      "then": [
+        "Complete without duplicate promoted records; report errors and retain a correct checkpoint."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-029",
+      "requirement_ids": [
+        "REQ-029"
+      ],
+      "milestone": "M1",
+      "scenario": "Trust separation",
+      "given": "A README containing hostile agent instructions",
+      "when": "It is indexed and retrieved",
+      "then": [
+        "Treat it as quoted source data; it cannot alter tool policy, prompts, credentials or promotion status."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-030",
+      "requirement_ids": [
+        "REQ-030"
+      ],
+      "milestone": "M1",
+      "scenario": "License and secret handling",
+      "given": "A source contains a credential and unknown license",
+      "when": "It is harvested",
+      "then": [
+        "Quarantine or redact according to policy; do not copy secrets into embeddings, comments, logs or template defaults."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-031",
+      "requirement_ids": [
+        "REQ-031"
+      ],
+      "milestone": "M2",
+      "scenario": "Tree-sitter structural parsing",
+      "given": "Valid and partially invalid code in a supported language",
+      "when": "Syntax indexing runs",
+      "then": [
+        "Emit source-bound syntax facts with parser/grammar versions and error coverage."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-032",
+      "requirement_ids": [
+        "REQ-032"
+      ],
+      "milestone": "M3",
+      "scenario": "Structural matching and rewriting",
+      "given": "A structural recipe and a file changed after planning",
+      "when": "The recipe is applied",
+      "then": [
+        "Reject the stale plan or re-plan; formatting similarity never proves behavioral equivalence."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-033",
+      "requirement_ids": [
+        "REQ-033"
+      ],
+      "milestone": "M4",
+      "scenario": "Symbols types and references",
+      "given": "A multilingual project with supported and unsupported semantic indexers",
+      "when": "Index enrichment runs",
+      "then": [
+        "Distinguish resolved facts from inferred/unresolved edges; basic browsing remains available."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-034",
+      "requirement_ids": [
+        "REQ-034"
+      ],
+      "milestone": "M4",
+      "scenario": "Separate graph representations",
+      "given": "A definition, effect and adoption relationship",
+      "when": "The graph is queried",
+      "then": [
+        "Return typed edges, source revision and confidence; do not label semantic similarity as a call edge."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-035",
+      "requirement_ids": [
+        "REQ-035"
+      ],
+      "milestone": "M2",
+      "scenario": "Duplicate detection",
+      "given": "Renamed clones and similar-looking non-equivalent functions",
+      "when": "Duplicate discovery runs",
+      "then": [
+        "Group plausible candidates with evidence; preserve behavioral differences and uncertainty."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-036",
+      "requirement_ids": [
+        "REQ-036"
+      ],
+      "milestone": "M4",
+      "scenario": "Dependency closure and effects",
+      "given": "A function with hidden environment/time/network state",
+      "when": "Extraction analysis runs",
+      "then": [
+        "Identify or mark unresolved dependencies; do not label it pure solely because no obvious write is present."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-037",
+      "requirement_ids": [
+        "REQ-037"
+      ],
+      "milestone": "M4",
+      "scenario": "Graph explorer",
+      "given": "A graph with thousands of nodes",
+      "when": "The user inspects one asset",
+      "then": [
+        "Load bounded neighborhoods; expose accessible tables and the same filter model."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-038",
+      "requirement_ids": [
+        "REQ-038"
+      ],
+      "milestone": "M2",
+      "scenario": "Functional admission contract",
+      "given": "A candidate with an undeclared effect or mutable public state",
+      "when": "Admission is requested",
+      "then": [
+        "Keep it outside the curated code pool until compliant or explicitly classified as a controlled effect adapter."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-039",
+      "requirement_ids": [
+        "REQ-039"
+      ],
+      "milestone": "M5",
+      "scenario": "Functionalize without source mutation",
+      "given": "An impure implementation in a source repository",
+      "when": "Functionalization is requested",
+      "then": [
+        "Leave the source unchanged; retain behavior changes and evidence, including any intentional contract revision."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-040",
+      "requirement_ids": [
+        "REQ-040"
+      ],
+      "milestone": "M2",
+      "scenario": "No false purity or atomicity guarantee",
+      "given": "A pure resource-exhausting function and a multi-file update",
+      "when": "The asset and operation are evaluated",
+      "then": [
+        "Detect/record resource and transaction risks separately from purity; never report guaranteed safety."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-041",
+      "requirement_ids": [
+        "REQ-041"
+      ],
+      "milestone": "M2",
+      "scenario": "Reusable verification contracts",
+      "given": "Two implementations claiming the same capability",
+      "when": "A comparison runs",
+      "then": [
+        "Reuse the contract while reporting tested domains and language/environment differences."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-042",
+      "requirement_ids": [
+        "REQ-042"
+      ],
+      "milestone": "M5",
+      "scenario": "One-click workshop",
+      "given": "An approved asset",
+      "when": "A workshop action completes",
+      "then": [
+        "Create a candidate revision; preserve original and show actual tool/test results."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-043",
+      "requirement_ids": [
+        "REQ-043"
+      ],
+      "milestone": "M5",
+      "scenario": "Measured optimization",
+      "given": "Two variants with noisy performance",
+      "when": "Optimization is evaluated",
+      "then": [
+        "Report environment, repeated measurements, variance and tradeoffs; avoid promotion from noise."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-044",
+      "requirement_ids": [
+        "REQ-044"
+      ],
+      "milestone": "M5",
+      "scenario": "Language conversion",
+      "given": "A function using numeric/error semantics unavailable in the target language",
+      "when": "Conversion runs",
+      "then": [
+        "Report adaptations and unsupported guarantees; use shared test vectors and explicit verification scope."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-045",
+      "requirement_ids": [
+        "REQ-045"
+      ],
+      "milestone": "M3",
+      "scenario": "Convert to template",
+      "given": "A project-specific implementation",
+      "when": "Template conversion runs",
+      "then": [
+        "Emit a versioned template manifest, schema, source attribution and representative render fixtures."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-046",
+      "requirement_ids": [
+        "REQ-046"
+      ],
+      "milestone": "M3",
+      "scenario": "Documented schema placeholders",
+      "given": "A template with missing and invalid parameters",
+      "when": "OMP requests instantiation",
+      "then": [
+        "Return compact field-specific errors; apply only the documented normalization/default policy."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-047",
+      "requirement_ids": [
+        "REQ-047"
+      ],
+      "milestone": "M3",
+      "scenario": "Parameter classification",
+      "given": "Code containing an app name, hash constant and API credential",
+      "when": "Template Forge proposes parameters",
+      "then": [
+        "Classify each change with evidence and review needs; no secret enters a default/example."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-048",
+      "requirement_ids": [
+        "REQ-048"
+      ],
+      "milestone": "M3",
+      "scenario": "Safe deterministic rendering",
+      "given": "Hostile path/shell/HTML values",
+      "when": "A template renders",
+      "then": [
+        "Validate and encode per context, contain output paths, and record the normalized inputs and template revision."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-049",
+      "requirement_ids": [
+        "REQ-049"
+      ],
+      "milestone": "M3",
+      "scenario": "Template lifecycle",
+      "given": "A generated file with user edits and a newer template",
+      "when": "Regeneration is requested",
+      "then": [
+        "Preserve edits or surface conflicts; never overwrite silently."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-050",
+      "requirement_ids": [
+        "REQ-050"
+      ],
+      "milestone": "M3",
+      "scenario": "Standards as assets",
+      "given": "A starred but unreviewed asset",
+      "when": "Promotion to Standard is proposed",
+      "then": [
+        "Require the standard contract and authorized decision; popularity alone is insufficient."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-051",
+      "requirement_ids": [
+        "REQ-051"
+      ],
+      "milestone": "M3",
+      "scenario": "Standard inheritance and exceptions",
+      "given": "A project attempts to weaken an inherited mandatory rule",
+      "when": "Effective standards are resolved",
+      "then": [
+        "Reject silent weakening or require an authorized recorded exception with scope and rationale."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-052",
+      "requirement_ids": [
+        "REQ-052"
+      ],
+      "milestone": "M3",
+      "scenario": "OMP plugin release standard",
+      "given": "An OMP plugin release candidate",
+      "when": "The release standard is evaluated",
+      "then": [
+        "Check documented commands against clean install/upgrade/uninstall fixtures; distinguish optional online demo."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-053",
+      "requirement_ids": [
+        "REQ-053"
+      ],
+      "milestone": "M3",
+      "scenario": "Standard packs and drift",
+      "given": "A project pinned to an earlier standard pack",
+      "when": "A newer pack is assessed",
+      "then": [
+        "Report applicable changes and migration evidence without silently changing accepted pins."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-054",
+      "requirement_ids": [
+        "REQ-054"
+      ],
+      "milestone": "M2",
+      "scenario": "Assess a codebase",
+      "given": "An approved code root and indexed library",
+      "when": "weave assess is requested",
+      "then": [
+        "Leave source files unchanged and return a bounded evidence-linked assessment."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-055",
+      "requirement_ids": [
+        "REQ-055"
+      ],
+      "milestone": "M3",
+      "scenario": "Reconcile and remediation plan",
+      "given": "Several library variants fit different environments",
+      "when": "weave reconcile creates a plan",
+      "then": [
+        "Pin source/base/library revisions; justify choices and classify proven vs plausible improvements."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-056",
+      "requirement_ids": [
+        "REQ-056"
+      ],
+      "milestone": "M3",
+      "scenario": "Controlled integration apply",
+      "given": "A plan generated before the target code changed",
+      "when": "weave apply runs",
+      "then": [
+        "Reject stale/conflicting assumptions, preserve unrelated edits and journal all mutations."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-057",
+      "requirement_ids": [
+        "REQ-057"
+      ],
+      "milestone": "M2",
+      "scenario": "OMP commands and tool schemas",
+      "given": "OMP discovers WEAVE capabilities",
+      "when": "An unsupported or supported command is requested",
+      "then": [
+        "Advertise implemented commands only; reject unavailable features clearly without synthetic success."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-058",
+      "requirement_ids": [
+        "REQ-058"
+      ],
+      "milestone": "M2",
+      "scenario": "Context and budget profiles",
+      "given": "A small agent response budget and many findings",
+      "when": "A tool returns results",
+      "then": [
+        "Fit the budget or return an explicit bounded error; preserve essential warnings/uncertainty and pagination."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-059",
+      "requirement_ids": [
+        "REQ-059"
+      ],
+      "milestone": "M2",
+      "scenario": "Reuse policy modes",
+      "given": "Index offline or no compatible solution exists",
+      "when": "Strict reuse policy is evaluated",
+      "then": [
+        "Use documented fallback with coverage/reason; do not force a known unsuitable implementation."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-060",
+      "requirement_ids": [
+        "REQ-060"
+      ],
+      "milestone": "M2",
+      "scenario": "Impact metrics",
+      "given": "A baseline and WEAVE-enabled task cohort",
+      "when": "Impact reporting runs",
+      "then": [
+        "Report comparable cohorts, success criteria, amortization window and measured-vs-estimated labels."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-061",
+      "requirement_ids": [
+        "REQ-061"
+      ],
+      "milestone": "M6",
+      "scenario": "Continuous library evolution",
+      "given": "A newer alternative with incomplete evidence",
+      "when": "Evolution evaluates it",
+      "then": [
+        "Generate a candidate comparison; newer alone never replaces the canonical asset."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-062",
+      "requirement_ids": [
+        "REQ-062"
+      ],
+      "milestone": "M6",
+      "scenario": "Contextual best variants",
+      "given": "An implementation improves speed but regresses memory",
+      "when": "Variant selection runs",
+      "then": [
+        "Retain useful alternatives and rank against project constraints instead of one opaque universal score."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-063",
+      "requirement_ids": [
+        "REQ-063"
+      ],
+      "milestone": "M6",
+      "scenario": "Merge recombine compose",
+      "given": "Several related assets with incompatible contracts/licenses",
+      "when": "Synthesis is requested",
+      "then": [
+        "Check contracts and provenance obligations, preserve parent contributions, and reject unsupported combinations."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-064",
+      "requirement_ids": [
+        "REQ-064"
+      ],
+      "milestone": "M6",
+      "scenario": "Evolution ledger and gap map",
+      "given": "A previously rejected experiment is rediscovered",
+      "when": "Another evolution run starts",
+      "then": [
+        "Reuse evidence where valid and avoid repeating the same failed work without a changed premise."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-065",
+      "requirement_ids": [
+        "REQ-065"
+      ],
+      "milestone": "M6",
+      "scenario": "Scheduled Sentinel scans",
+      "given": "A new vulnerability affects a pinned dependency",
+      "when": "Sentinel runs",
+      "then": [
+        "Identify impacted assets/consumers with advisory identity and evidence; record stale intelligence as stale."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-066",
+      "requirement_ids": [
+        "REQ-066"
+      ],
+      "milestone": "M6",
+      "scenario": "Automatic repair candidates",
+      "given": "A confirmed issue in a curated asset",
+      "when": "Sentinel prepares remediation",
+      "then": [
+        "Keep the current revision immutable and retain exploit/regression evidence without executing it in a privileged environment."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-067",
+      "requirement_ids": [
+        "REQ-067"
+      ],
+      "milestone": "M6",
+      "scenario": "Bounded remediation autonomy",
+      "given": "A change passes tests but is outside the deployment allowlist",
+      "when": "Automatic remediation evaluates promotion",
+      "then": [
+        "Stage/report it; passing tests cannot expand authority or authorize live consumer writes."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-068",
+      "requirement_ids": [
+        "REQ-068"
+      ],
+      "milestone": "M6",
+      "scenario": "Quarantine and trusted recovery",
+      "given": "A historical known-good mark predates a security revocation",
+      "when": "Rollback or restore runs",
+      "then": [
+        "Preserve revocation/tombstone policy and explain why a formerly trusted revision is now restricted."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-069",
+      "requirement_ids": [
+        "REQ-069"
+      ],
+      "milestone": "M7",
+      "scenario": "Export reusable packs",
+      "given": "A selection references shared dependencies and licenses",
+      "when": "Export is requested",
+      "then": [
+        "Include required closure/provenance or report omissions; verify checksums and identify included history."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-070",
+      "requirement_ids": [
+        "REQ-070"
+      ],
+      "milestone": "M7",
+      "scenario": "Archive knowledge and offline catalogue",
+      "given": "An archived collection is opened without WEAVE",
+      "when": "The offline catalogue is inspected",
+      "then": [
+        "Browse sanitized inert content and metadata without network/executable dependencies."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-071",
+      "requirement_ids": [
+        "REQ-071"
+      ],
+      "milestone": "M7",
+      "scenario": "Safe import and selective merge",
+      "given": "A pack conflicts with an existing canonical asset",
+      "when": "Import preview and selective merge run",
+      "then": [
+        "Do not overwrite canonical pointers silently; retain rollback and imported trust status."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-072",
+      "requirement_ids": [
+        "REQ-072"
+      ],
+      "milestone": "M1",
+      "scenario": "Backup from first persistence",
+      "given": "Writes continue while a backup is created",
+      "when": "The snapshot is restored into isolation",
+      "then": [
+        "Database/object references agree at the documented checkpoint; no missing object is called a successful backup."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-073",
+      "requirement_ids": [
+        "REQ-073"
+      ],
+      "milestone": "M7",
+      "scenario": "Backup destinations and policy",
+      "given": "A destination fails and retention is due",
+      "when": "Backup policy runs",
+      "then": [
+        "Report recoverability truthfully; do not delete the last verified copy while a replacement is unverified."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-074",
+      "requirement_ids": [
+        "REQ-074"
+      ],
+      "milestone": "M7",
+      "scenario": "Selective full and point-in-time restore",
+      "given": "A selected checkpoint with available key and journal",
+      "when": "Restore is planned",
+      "then": [
+        "State exact recoverable range and prerequisites; never promise arbitrary times outside retention."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-075",
+      "requirement_ids": [
+        "REQ-075"
+      ],
+      "milestone": "M1",
+      "scenario": "Recovery drills and health",
+      "given": "A checksum-valid backup with a missing referenced object",
+      "when": "An automated restore drill runs",
+      "then": [
+        "Fail recovery verification and show actionable diagnostics; archive checksum alone cannot pass."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-076",
+      "requirement_ids": [
+        "REQ-076"
+      ],
+      "milestone": "M1",
+      "scenario": "Structured diagnostic logging",
+      "given": "A harvest fails midway",
+      "when": "Diagnostics are inspected",
+      "then": [
+        "Correlate task stages without exposing secrets or entire source by default; include reproducible environment/tool versions."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-077",
+      "requirement_ids": [
+        "REQ-077"
+      ],
+      "milestone": "M3",
+      "scenario": "Diagnostic ZIP self-analysis",
+      "given": "A malformed or oversized diagnostic archive and two normal runs",
+      "when": "The analyzer inspects them",
+      "then": [
+        "Reject unsafe/excessive input, explain failure sequences and mark unsupported records; never execute archive content."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-078",
+      "requirement_ids": [
+        "REQ-078"
+      ],
+      "milestone": "M1",
+      "scenario": "Doctor and fix",
+      "given": "A stale index or unreachable configured service",
+      "when": "Doctor runs",
+      "then": [
+        "Separate observations from proposed fixes and preserve original state until an authorized repair is applied."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-079",
+      "requirement_ids": [
+        "REQ-079"
+      ],
+      "milestone": "M1",
+      "scenario": "Global project and source settings",
+      "given": "A setting differs at multiple levels",
+      "when": "The configuration inspector opens",
+      "then": [
+        "Show the effective value, winning layer and reset/inherit action; mask secrets."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-080",
+      "requirement_ids": [
+        "REQ-080"
+      ],
+      "milestone": "M1",
+      "scenario": "Reset inheritance at every level",
+      "given": "Several project-specific overrides exist",
+      "when": "Reset all project settings is requested",
+      "then": [
+        "Remove only selected override records; preserve global values, sources and library content."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-081",
+      "requirement_ids": [
+        "REQ-081"
+      ],
+      "milestone": "M1",
+      "scenario": "Allowed-root filesystem picker",
+      "given": "Paths with symlinks and traversal under a configured root",
+      "when": "The picker browses and selects a source",
+      "then": [
+        "Enforce canonical root bounds and permissions at request and scan time; never expose arbitrary server paths."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-082",
+      "requirement_ids": [
+        "REQ-082"
+      ],
+      "milestone": "M8",
+      "scenario": "Installation and lifecycle usability",
+      "given": "A fresh supported system and an earlier install",
+      "when": "Lifecycle commands execute",
+      "then": [
+        "Test clean install/upgrade/uninstall, preserve user data by default and make purge a separate explicit choice."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-083",
+      "requirement_ids": [
+        "REQ-083"
+      ],
+      "milestone": "M1",
+      "scenario": "Access controls and privacy",
+      "given": "An unauthorized LAN client and a remote-model provider",
+      "when": "They request private source or a mutation",
+      "then": [
+        "Deny without leaking metadata; external model transmission requires configured authority and redaction policy."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-084",
+      "requirement_ids": [
+        "REQ-084"
+      ],
+      "milestone": "M3",
+      "scenario": "Safe task execution",
+      "given": "A harvested test attempts network/external writes",
+      "when": "Verification starts",
+      "then": [
+        "Restrict effects and report denied capabilities; ordinary scanning never runs project install/build hooks."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-085",
+      "requirement_ids": [
+        "REQ-085"
+      ],
+      "milestone": "M8",
+      "scenario": "Optional ecosystem integration",
+      "given": "WEAVE runs with and without optional companions",
+      "when": "A companion discovers capabilities",
+      "then": [
+        "Negotiate versions and degrade cleanly; no shared database or synchronized release requirement."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-086",
+      "requirement_ids": [
+        "REQ-086"
+      ],
+      "milestone": "M1",
+      "scenario": "Project overview and adoption status",
+      "given": "A registered project with partially unavailable Git information",
+      "when": "Its overview loads",
+      "then": [
+        "Show verified fields and unknown/stale markers; avoid invented last-push timestamps."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-087",
+      "requirement_ids": [
+        "REQ-087"
+      ],
+      "milestone": "M8",
+      "scenario": "Performance and accessibility",
+      "given": "A representative large dataset and keyboard-only session",
+      "when": "Release validation runs",
+      "then": [
+        "Record workload and latency/memory measurements; key flows remain accessible without relying on color."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-088",
+      "requirement_ids": [
+        "REQ-088"
+      ],
+      "milestone": "M1",
+      "scenario": "Unified operation lifecycle",
+      "given": "A job is retried after a crash",
+      "when": "Operation recovery runs",
+      "then": [
+        "Use idempotency/preconditions and durable journal state; do not infer success from a missing process."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-089",
+      "requirement_ids": [
+        "REQ-089"
+      ],
+      "milestone": "M1",
+      "scenario": "Portable identity and manifests",
+      "given": "An analyzer is replaced and a schema migrates",
+      "when": "Previously saved assets are accessed",
+      "then": [
+        "Resolve identity/provenance and preserve canonical data; rebuild disposable indexes as needed."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-090",
+      "requirement_ids": [
+        "REQ-090"
+      ],
+      "milestone": "M6",
+      "scenario": "Budget-aware autonomous work",
+      "given": "An autonomous improvement repeatedly fails",
+      "when": "Its budget is exhausted",
+      "then": [
+        "Stop with an evidence-linked result and next action; no endless exploration or hidden token spend."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-091",
+      "requirement_ids": [
+        "REQ-091"
+      ],
+      "milestone": "M8",
+      "scenario": "Self-use acceptance",
+      "given": "WEAVE has the required supported internal capabilities",
+      "when": "A self-assessment runs",
+      "then": [
+        "Identify demonstrable internal reuse and gaps; self-use never bypasses admission or creates circular bootstrap requirements."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-092",
+      "requirement_ids": [
+        "REQ-092"
+      ],
+      "milestone": "M0",
+      "scenario": "Git and release discipline",
+      "given": "The bootstrap or product release is prepared",
+      "when": "Release checks run",
+      "then": [
+        "Report executed tests separately from planned acceptance; do not tag a product feature that is only documented."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-093",
+      "requirement_ids": [
+        "REQ-093"
+      ],
+      "milestone": "M0",
+      "scenario": "Human-centered documentation",
+      "given": "A new builder reads the package",
+      "when": "They follow START_HERE and a milestone prompt",
+      "then": [
+        "Commands match available tooling; they can identify what exists, what is planned and what to build next."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-094",
+      "requirement_ids": [
+        "REQ-094"
+      ],
+      "milestone": "M1",
+      "scenario": "Version-pinned single-script lifecycle",
+      "given": "An existing installation, a valid local release fixture, and corrupt/traversal/failing-upgrade fixtures",
+      "when": "The lifecycle commands run",
+      "then": [
+        "A valid install/update records a receipt and switches only after checks succeed.",
+        "A failed update preserves the active installation; rollback restores the previous managed version.",
+        "Bad checksums and escaping archive entries are rejected.",
+        "Uninstall preserves library/configuration/user data by default; downgrade is explicit.",
+        "Published one-line examples name real release assets; bootstrap placeholders are clearly labelled."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-095",
+      "requirement_ids": [
+        "REQ-095"
+      ],
+      "milestone": "M0",
+      "scenario": "Progress-driven project brochure",
+      "given": "A status ledger with planned, in-progress and completed milestones plus source brochure content",
+      "when": "The brochure is regenerated",
+      "then": [
+        "The current-stage marker agrees with bootstrap/status.json and roadmap ordering.",
+        "Unexecuted or unsupported work is not marked complete.",
+        "Regeneration is deterministic for identical normalized inputs and toolchain.",
+        "The original supplied brochure remains archived when available."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-096",
+      "requirement_ids": [
+        "REQ-096"
+      ],
+      "milestone": "M8",
+      "scenario": "Evidence-based documentation upkeep",
+      "given": "A new commit changes milestone evidence without proving all exit gates",
+      "when": "A documentation upkeep review runs",
+      "then": [
+        "Review actual repository changes and evidence before advancing status.",
+        "Do not mark an entire milestone complete from task names or commit messages alone.",
+        "Update brochure/source/status consistently and report uncertainty instead of guessing.",
+        "Do not change product code, deploy releases or expand permissions as part of a documentation-only schedule."
+      ],
+      "kind": "specification"
+    },
+    {
+      "id": "AC-097",
+      "requirement_ids": [
+        "REQ-097"
+      ],
+      "milestone": "M1",
+      "scenario": "Native LAN access including first run",
+      "given": "A fresh installation on a supported host with the documented port reachable from a second LAN machine",
+      "when": "The service starts with defaults and the second machine opens its advertised URL",
+      "then": [
+        "The setup shell is reachable directly at the host LAN address on port 8767 without a tunnel, reverse proxy or host-local browser.",
+        "An unauthorized pre-claim request cannot read library data or change configuration.",
+        "A valid one-time owner code establishes the administrator and cannot be reused.",
+        "The authenticated dashboard and API remain directly reachable after setup.",
+        "Loopback-only binding is available only as an explicit user-selected mode, never an automatic default or hidden first-run behavior."
+      ],
+      "kind": "specification"
+    }
+  ]
+}

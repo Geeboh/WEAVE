@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0",
+  "asset": {
+    "id": "asset:example",
+    "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "title": "OMP plugin starter fixture",
+  "capabilities": [
+    "omp_plugin_starter"
+  ],
+  "use_when": "Starting an OMP plugin with a verified release contract.",
+  "avoid_when": [
+    "Unsupported OMP version."
+  ],
+  "parameter_schema": {
+    "object_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "dialect": "https://json-schema.org/draft/2020-12/schema"
+  },
+  "parameters": [
+    {
+      "name": "plugin_name",
+      "classification": "required",
+      "description": "Human readable plugin name.",
+      "examples": [
+        "Example Plugin"
+      ],
+      "source_locations": [
+        "README.md:heading"
+      ],
+      "decision": "safe"
+    },
+    {
+      "name": "api_key",
+      "classification": "secret_ref",
+      "description": "Reference to a secret; never the secret value.",
+      "examples": [
+        "secret://provider/key"
+      ],
+      "source_locations": [
+        "config.toml:provider"
+      ],
+      "decision": "reviewed"
+    }
+  ],
+  "default_policy": "explicit_effective_parameters",
+  "renderer": {
+    "kind": "compose",
+    "version": "fixture-1",
+    "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "outputs": [
+    {
+      "relative_path": "README.md",
+      "media_type": "text/markdown",
+      "merge_policy": "create_only"
+    }
+  ],
+  "standards": [],
+  "dependency_lock_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "fixtures": [
+    "fixture:template-basic"
+  ],
+  "verification_refs": [],
+  "secret_values_embedded": false,
+  "reproducibility": {
+    "inputs_pinned": true,
+    "environment_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "lineage": [
+    {
+      "id": "asset:example",
+      "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  ]
+}

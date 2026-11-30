@@ -1,0 +1,297 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://weave.local/schemas/remediation-plan.schema.json",
+  "title": "WEAVE frozen remediation plan",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "plan_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]{0,255}$"
+    },
+    "revision": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "project": {
+      "type": "object",
+      "properties": {
+        "root_ref": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]{0,255}$"
+        },
+        "git_head": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "working_tree_digest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "source_snapshot": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "root_ref",
+        "git_head",
+        "working_tree_digest",
+        "source_snapshot"
+      ],
+      "additionalProperties": false
+    },
+    "library_snapshot": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "policy_digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "verified",
+        "approved",
+        "applied",
+        "superseded",
+        "failed"
+      ]
+    },
+    "coverage": {
+      "type": "object",
+      "properties": {
+        "files_examined": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "files_skipped": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "files_failed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "complete": {
+          "type": "boolean"
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "files_examined",
+        "files_skipped",
+        "files_failed",
+        "complete",
+        "limitations"
+      ],
+      "additionalProperties": false
+    },
+    "changes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]{0,255}$"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "reference",
+              "configure",
+              "instantiate",
+              "compose",
+              "adapt",
+              "generate",
+              "deprecate"
+            ]
+          },
+          "source_assets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]{0,255}$"
+                },
+                "revision": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              },
+              "required": [
+                "id",
+                "revision"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0
+          },
+          "target_paths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "patch_digest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "proven_under_contract",
+              "candidate",
+              "investigate"
+            ]
+          },
+          "risk": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "dependencies": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]{0,255}$"
+            },
+            "minItems": 0
+          },
+          "expected_benefit": {
+            "type": "string"
+          },
+          "required_checks": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]{0,255}$"
+            },
+            "minItems": 1
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]{0,255}$"
+            },
+            "minItems": 0
+          },
+          "rollback_ref": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]{0,255}$"
+          },
+          "breaking": {
+            "type": "boolean"
+          },
+          "auto_apply_allowed": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "action",
+          "source_assets",
+          "target_paths",
+          "patch_digest",
+          "reason",
+          "confidence",
+          "risk",
+          "dependencies",
+          "expected_benefit",
+          "required_checks",
+          "evidence_refs",
+          "rollback_ref",
+          "breaking",
+          "auto_apply_allowed"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "execution": {
+      "type": "object",
+      "properties": {
+        "isolation": {
+          "type": "string",
+          "enum": [
+            "git_worktree",
+            "staging_directory"
+          ]
+        },
+        "require_fresh_inputs": {
+          "const": true
+        },
+        "preserve_user_changes": {
+          "const": true
+        },
+        "project_write_scope": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 0
+        },
+        "approval_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "isolation",
+        "require_fresh_inputs",
+        "preserve_user_changes",
+        "project_write_scope",
+        "approval_ref"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "plan_id",
+    "revision",
+    "project",
+    "library_snapshot",
+    "policy_digest",
+    "created_at",
+    "expires_at",
+    "state",
+    "coverage",
+    "changes",
+    "execution"
+  ],
+  "additionalProperties": false
+}

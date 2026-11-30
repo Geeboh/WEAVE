@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "id": "WEAVE-VER-001",
+  "version": "1.0.0",
+  "title": "Immutable versions and recoverable changes",
+  "status": "draft",
+  "scope": "global",
+  "applies_to": [
+    "all"
+  ],
+  "inherits": [],
+  "purpose": "Preserve exact revisions, attribution and supported rollback.",
+  "rules": [
+    {
+      "id": "WEAVE-VER-001:R01",
+      "level": "required",
+      "requirement": "Promoted content is immutable and content-addressed; rollback creates a new pointer event.",
+      "verification": "deterministic",
+      "checker_ref": null,
+      "acceptance_ref": null
+    },
+    {
+      "id": "WEAVE-VER-001:R02",
+      "level": "required",
+      "requirement": "Record full source lineage and changed inputs for every transformation.",
+      "verification": "deterministic",
+      "checker_ref": null,
+      "acceptance_ref": null
+    },
+    {
+      "id": "WEAVE-VER-001:R03",
+      "level": "required",
+      "requirement": "Project modifications require fresh base fingerprints, staged patches and recovery metadata.",
+      "verification": "integration",
+      "checker_ref": null,
+      "acceptance_ref": null
+    },
+    {
+      "id": "WEAVE-VER-001:R04",
+      "level": "required",
+      "requirement": "Recovery must not remove current security blocks or pretend external side effects were reversed.",
+      "verification": "integration",
+      "checker_ref": null,
+      "acceptance_ref": null
+    }
+  ],
+  "exceptions": {
+    "allowed": true,
+    "requires_reason": true,
+    "requires_expiry": true,
+    "cannot_override": [
+      "security_block",
+      "unknown_license_for_distribution",
+      "unscoped_effect",
+      "unbounded_source_access"
+    ]
+  },
+  "reference_assets": [],
+  "migration_notes": [
+    "Draft policy. Implement and bind checkers before claiming conformance."
+  ],
+  "attribution": [
+    "WEAVE project planning with Ben Gibb"
+  ]
+}

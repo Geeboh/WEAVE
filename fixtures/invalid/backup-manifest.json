@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "backup_id": "backup:example",
+  "created_at": "2026-12-01T00:00:00Z",
+  "kind": "full",
+  "parent_backup_id": null,
+  "product_version": "0.0.0",
+  "database_schema_version": 1,
+  "checkpoint": {
+    "database_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "catalogue_high_water": 42,
+    "object_manifest_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "journal_position": "42",
+    "consistency": "transactional_snapshot"
+  },
+  "objects": [
+    {
+      "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "size_bytes": 42,
+      "present_in": "this_backup"
+    }
+  ],
+  "included": [
+    "catalogue",
+    "objects",
+    "history",
+    "standards",
+    "templates",
+    "annotations",
+    "permissions",
+    "config",
+    "integration_state",
+    "evidence",
+    "audit",
+    "secret_references"
+  ],
+  "exclusions": [
+    "Rebuildable search indexes."
+  ],
+  "encryption": {
+    "enabled": true,
+    "provider": "configured-backup-engine",
+    "key_reference": "secret://backup/key",
+    "key_material_embedded": false
+  },
+  "integrity": {
+    "manifest_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "signature_ref": null
+  },
+  "restore": {
+    "minimum_reader_version": "0.0.0",
+    "required_ancestors": [],
+    "secrets_required": [
+      "secret://backup/key"
+    ],
+    "validation_report_ref": null,
+    "last_tested_at": null
+  },
+  "security": {
+    "trust_state": "unreviewed",
+    "reapply_current_blocks": true,
+    "auto_execute_assets_on_restore": true
+  }
+}

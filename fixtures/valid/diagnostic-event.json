@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "event_id": "event:example",
+  "timestamp": "2026-12-01T00:00:00Z",
+  "level": "info",
+  "operation_id": "op:example",
+  "correlation_id": "corr:example",
+  "stage": "inventory",
+  "event": "stage.completed",
+  "message": "Synthetic inventory stage completed.",
+  "duration_ms": 10,
+  "counters": {
+    "files": 3
+  },
+  "resource": {
+    "rss_bytes": null,
+    "cpu_ms": null
+  },
+  "context": {
+    "source_id": "source:example"
+  },
+  "error": null,
+  "redaction": {
+    "policy_version": "1",
+    "applied": true,
+    "raw_source_included": false,
+    "secret_values_included": false
+  }
+}

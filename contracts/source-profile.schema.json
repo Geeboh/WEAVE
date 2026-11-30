@@ -1,0 +1,263 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://weave.local/schemas/source-profile.schema.json",
+  "title": "WEAVE selective harvest profile",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]{0,255}$"
+    },
+    "label": {
+      "type": "string"
+    },
+    "source_kinds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "folder",
+          "git",
+          "github",
+          "web",
+          "upload",
+          "archive",
+          "package",
+          "weavepack"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "include_categories": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "code",
+          "html",
+          "css",
+          "javascript",
+          "svg",
+          "text",
+          "markdown",
+          "content",
+          "media",
+          "fonts",
+          "metadata",
+          "tests",
+          "config",
+          "workflow",
+          "schemas",
+          "templates",
+          "documents",
+          "binary"
+        ]
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "exclude_categories": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "include_globs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 0
+    },
+    "exclude_globs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 0
+    },
+    "history": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "max_commits": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "include_deleted": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "enabled",
+        "max_commits",
+        "include_deleted"
+      ],
+      "additionalProperties": false
+    },
+    "web": {
+      "type": "object",
+      "properties": {
+        "scope": {
+          "type": "string",
+          "enum": [
+            "page",
+            "page_assets",
+            "same_origin_site"
+          ]
+        },
+        "max_depth": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "max_pages": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "render_javascript": {
+          "type": "boolean"
+        },
+        "retain_excluded_content": {
+          "const": false
+        },
+        "fetch_fonts": {
+          "type": "boolean"
+        },
+        "fetch_media": {
+          "type": "boolean"
+        },
+        "allowed_origins": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 0
+        },
+        "respect_robots": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "scope",
+        "max_depth",
+        "max_pages",
+        "render_javascript",
+        "retain_excluded_content",
+        "fetch_fonts",
+        "fetch_media",
+        "allowed_origins",
+        "respect_robots"
+      ],
+      "additionalProperties": false
+    },
+    "archive": {
+      "type": "object",
+      "properties": {
+        "max_depth": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "max_entries": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_total_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_expansion_ratio": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "allow_symlinks": {
+          "const": false
+        },
+        "execute_install_hooks": {
+          "const": false
+        }
+      },
+      "required": [
+        "max_depth",
+        "max_entries",
+        "max_total_bytes",
+        "max_expansion_ratio",
+        "allow_symlinks",
+        "execute_install_hooks"
+      ],
+      "additionalProperties": false
+    },
+    "limits": {
+      "type": "object",
+      "properties": {
+        "max_file_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_total_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "timeout_seconds": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "max_file_bytes",
+        "max_total_bytes",
+        "timeout_seconds"
+      ],
+      "additionalProperties": false
+    },
+    "unsupported": {
+      "type": "string",
+      "enum": [
+        "metadata_only",
+        "opaque_preservation",
+        "skip"
+      ]
+    },
+    "promotion": {
+      "type": "string",
+      "enum": [
+        "candidate_only",
+        "policy_gated"
+      ]
+    },
+    "external_models": {
+      "type": "string",
+      "enum": [
+        "disabled",
+        "approved_redacted_only"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "id",
+    "label",
+    "source_kinds",
+    "include_categories",
+    "exclude_categories",
+    "include_globs",
+    "exclude_globs",
+    "history",
+    "web",
+    "archive",
+    "limits",
+    "unsupported",
+    "promotion",
+    "external_models"
+  ],
+  "additionalProperties": false
+}

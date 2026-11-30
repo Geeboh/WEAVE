@@ -1,0 +1,157 @@
+{
+  "schema_version": "1.0",
+  "updated_on": "2026-12-01",
+  "title": "WEAVE",
+  "subtitle": "The Universal Reuse & Standards Engine",
+  "tagline": "Find once. Improve once. Reuse everywhere.",
+  "mission": "Help AI agents complete more verified work with fewer tokens. WEAVE remembers useful solutions, so OMP and other agents can find, configure and adopt what already exists instead of writing it again.",
+  "page1_cards": [
+    {
+      "title": "Collect anything worth reusing",
+      "items": [
+        "<b>Code:</b> functions, classes, modules, algorithms, APIs, tests and complete features.",
+        "<b>Design:</b> HTML, CSS, SVG, UI components, themes, animations and design tokens.",
+        "<b>Everything else:</b> text, Markdown, guides, templates, schemas, configuration, installers, workflows, prompts, skills, agent tools and notebooks."
+      ]
+    },
+    {
+      "title": "Harvest from almost anywhere",
+      "items": [
+        "Folders, codebases, uploads, GitHub/Git hosts, webpages/sites, archives, packages, releases, API schemas and other WEAVE collections.",
+        "Choose precisely what to keep: <b>HTML + CSS, content off</b>. Preview linked assets, scope and exclusions.",
+        "Saved profiles, recursive scans, Git history, watch mode, schedules, resumable jobs and honest coverage reports."
+      ]
+    },
+    {
+      "title": "Explore a shared LAN library",
+      "items": [
+        "<b>Available on the LAN from first launch</b>, including secure onboarding. Visible URL and terminal QR code; default port 8767.",
+        "Browse, search, sort, filter and group every data view; save views, collections and presets.",
+        "Star, rate, tag, compare, remove, deprecate or archive. Separate human comments from AI observations."
+      ]
+    },
+    {
+      "title": "Know what to trust and reuse",
+      "items": [
+        "Preserve source, author/notices, license, exact revision, dependencies, evidence and consumer history.",
+        "Keep raw discoveries separate from qualified reusable assets. Mark preferred examples and <b>Standards</b>.",
+        "Immutable revisions, comparisons, branching/variants, known-good versions, lineage and reversible changes."
+      ]
+    }
+  ],
+  "page1_callout": {
+    "title": "A reusable solution becomes an action",
+    "text": "Find the existing asset. Read a compact contract. Supply a small configuration. Ask WEAVE to stage, verify and integrate it. Every successful improvement becomes available for the next project."
+  },
+  "page2_title": "Stop rebuilding what already exists",
+  "page2_intro": "One library connects discovery, standards and reusable actions. OMP gets the smallest useful response; conventional tools do the repetitive work.",
+  "page2_cards": [
+    {
+      "title": "Token-first agent access",
+      "items": [
+        "Compact IDs, contracts, evidence and integration recipes; retrieve full code only when needed.",
+        "Local indexing, deterministic rendering/patches, caching, batch requests and reusable decisions.",
+        "CLI, REST, MCP and OMP share one backend. Advisory, reuse-first and strict modes.",
+        "Measure real tokens, failed reuse, retries, background model cost and verified work completed."
+      ]
+    },
+    {
+      "title": "Assess and update from the library",
+      "items": [
+        "<b>Harvest</b> a folder/codebase; <b>find</b> an existing capability; <b>assess</b> and <b>reconcile</b> a project.",
+        "Compare relevant assets, templates and standards; identify duplication, outdated patterns and opportunities.",
+        "Create a prioritized plan with evidence, compatibility, expected benefit and rollback.",
+        "Stage changes, inspect diffs, apply within policy, verify and record the adoption."
+      ]
+    },
+    {
+      "title": "Template Forge",
+      "items": [
+        "Convert code, HTML/CSS, Markdown, text, workflows or entire features into reusable templates.",
+        "Document typed placeholders with <b>JSON Schema</b>, defaults, validation, examples, presets and conditional options.",
+        "Keep algorithmic constants fixed; use secret references. Generate forms and agent-readable contracts.",
+        "Render reproducibly; update through comparison while preserving user edits."
+      ]
+    },
+    {
+      "title": "Standards by construction",
+      "items": [
+        "Flag proven assets as versioned Standards with reference implementations, checks and migration guidance.",
+        "Global, ecosystem and project rules; visible inheritance, controlled exceptions and drift remediation.",
+        "OMP plugin releases: <b>one-line install, update and uninstall</b>; clear quickstart, instructions and diagnostics.",
+        "Optional online runnable demo; reusable release, settings, dashboard and documentation starters."
+      ]
+    },
+    {
+      "title": "One-click Workshop",
+      "items": [
+        "Clean, simplify, optimize, modernize, harden and extract reusable components.",
+        "<b>Convert to another language</b> using the same behavioural contract and explicit compatibility notes.",
+        "View original/proposed code, diffs, tests, benchmarks and dependency effects.",
+        "Every operation creates a traceable candidate; promotion follows verification and policy."
+      ]
+    },
+    {
+      "title": "Simple operation and integration",
+      "items": [
+        "Planned <b>single-line curl lifecycle</b>: install, update, uninstall and rollback using verified versioned artifacts.",
+        "Install once globally; manage sources, jobs, settings, updates and troubleshooting from the dashboard.",
+        "Doctor/fix, structured logs and diagnostic ZIP self-analysis explain failures.",
+        "Optional CANOPY, NOESIS, FAR, Embercache and Documenter adapters; core use stays independent."
+      ]
+    }
+  ],
+  "page2_callout": {
+    "title": "OMP workflow",
+    "text": "/weave harvest  |  find  |  assess  |  reconcile  |  plan  |  apply  |  verify  |  rollback  |  status\nUse a verified implementation, configure a template, compose components, adapt only what is missing, then record the result."
+  },
+  "page3_title": "Improve continuously. Recover reliably.",
+  "page3_intro": "A library that grows from better examples, preserves its history, and stays under your control. These are planned product capabilities.",
+  "page3_cards": [
+    {
+      "title": "Understand code, not just filenames",
+      "items": [
+        "Tree-sitter/AST, ast-grep, SCIP/LSP, symbols, call/dependency graphs, dataflow and code property graphs.",
+        "Exact, structural, semantic and behavioural matching; graph exploration and change-impact analysis.",
+        "Functional pure cores, immutable data, explicit contracts and isolated effects. Purity alone is not a security guarantee."
+      ]
+    },
+    {
+      "title": "Evolve, merge and self-repair",
+      "items": [
+        "Find cleaner, clearer, faster or safer examples. Merge, recombine, generalize, specialize, decompose and compose.",
+        "Retain context-specific best variants, benchmarks, parent attribution and rejected experiments.",
+        "Sentinel scans security/dependencies and creates repairs. Choose observe, candidate, promotion or controlled deployment modes."
+      ]
+    },
+    {
+      "title": "Vault: export, archive, restore",
+      "items": [
+        "Portable assets, templates, standard packs, feature capsules, project bundles and whole-library archives.",
+        "Encrypted backups to local, LAN, removable or approved cloud storage; retention and protected copies.",
+        "Selective, merge and full restore; named recovery points, history/rollback and isolated restore drills. Basic recovery starts with persistent storage."
+      ]
+    },
+    {
+      "title": "Settings and evidence everywhere",
+      "items": [
+        "Global/project/source settings, inheritance, per-control/section resets and reset-all defaults.",
+        "Source roots, categories, schedules, language support, access, privacy, models, budgets and autonomy.",
+        "Jobs, progress, diagnostics, quality, tokens, adoption results and recovery readiness; every claim has scope and evidence."
+      ]
+    }
+  ],
+  "timeline_labels": {
+    "M0": "Bootstrap & qualification",
+    "M1": "Catalogue, LAN & recovery",
+    "M2": "OMP reuse-first",
+    "M3": "Standards & templates",
+    "M4": "Universal harvest & graphs",
+    "M5": "Workshop & conversion",
+    "M6": "Sentinel & synthesis",
+    "M7": "Portable Vault & recovery",
+    "M8": "Ecosystem & stable release"
+  },
+  "timeline_note": "Milestones show sequence, not promised dates. The marker follows committed status and evidence. Planned features are not represented as already delivered.",
+  "footer": "Project vision and planned capabilities | github.com/Geeboh/WEAVE"
+}

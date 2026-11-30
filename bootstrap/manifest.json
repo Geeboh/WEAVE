@@ -1,0 +1,687 @@
+{
+  "schema_version": "1.0",
+  "algorithm": "sha256",
+  "scope": "Source files; excludes manifest and documented generated output",
+  "files": [
+    {
+      "path": ".editorconfig",
+      "bytes": 236,
+      "sha256": "7a6c535d085d1af0c874232ad5c709484606afbd2835deb43eef07c74f9c22e4"
+    },
+    {
+      "path": ".gitattributes",
+      "bytes": 58,
+      "sha256": "dbe8957a344a6bff1415c8c9b5c24c492df52226f4f14d17a3f16eba5cd01428"
+    },
+    {
+      "path": ".github/pull_request_template.md",
+      "bytes": 637,
+      "sha256": "ad11656efa92ee03ea7e596a40e4883e127ab62d16b5ed5052791fa6d70e7a90"
+    },
+    {
+      "path": ".github/workflows/quality.yml",
+      "bytes": 1584,
+      "sha256": "663039cba13330f6756693bba7b35a114ad671e4e4496e30d6439c6b4a796058"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 211,
+      "sha256": "875d29d8a3877be8276edfc104881f0f624e333f6477426582b218eaf46742a3"
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 4256,
+      "sha256": "6cd4e010ecdf469ff0020b0237d52b4bbed66a3231c5276e01301bb845b01c07"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "bytes": 944,
+      "sha256": "c0cfedd4f6ee1570751689b52abe88322da08e2a7a71f1dbf69e646359ec1d4f"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "bytes": 2485,
+      "sha256": "0a72e3c5194a06e01736d321f9bc4c2e562c1971aff1e9bbfa5473004990c141"
+    },
+    {
+      "path": "Cargo.lock",
+      "bytes": 327,
+      "sha256": "ff4e0a55d8ce956c691afd550e89b374856be73faba2dbde5d41313b33969101"
+    },
+    {
+      "path": "Cargo.toml",
+      "bytes": 347,
+      "sha256": "c4f1e84cd122ecf5e94561800f8f1c59e3b5fa058f66f581bc2068d13d33a697"
+    },
+    {
+      "path": "LICENSE-DECISION.md",
+      "bytes": 982,
+      "sha256": "cc2b9cafab48f4d3d8d63c4a17a5b9ac310a66c6774ed65341748d08a57890b6"
+    },
+    {
+      "path": "README.md",
+      "bytes": 7256,
+      "sha256": "fcdaf481ecc4c335e292a6ae6adc4f244d6089458e409dce07f8acb51f1f7422"
+    },
+    {
+      "path": "SECURITY.md",
+      "bytes": 2454,
+      "sha256": "d5345554e357349f2a7ab426f96d45f40430f1446d13b605afd0d624c8b5b67b"
+    },
+    {
+      "path": "START_HERE.md",
+      "bytes": 6134,
+      "sha256": "bc01a74c8b615fe3b026a5c9041724e03968fc5c3706187dee2ed37df1fc153a"
+    },
+    {
+      "path": "api/operations.json",
+      "bytes": 5426,
+      "sha256": "3946a0aa9746926d0f1304300b169b5fadf3af548eeac33c1922e5cf71963abf"
+    },
+    {
+      "path": "apps/README.md",
+      "bytes": 1331,
+      "sha256": "9110473783154a97e3ce1aad4b3f34619adc7bcd40dc44edf23230787bd7bc96"
+    },
+    {
+      "path": "bootstrap/acceptance-cases.json",
+      "bytes": 44713,
+      "sha256": "e47895b4a56373993a35be3c41b9bdc993e8eaa8d63c779cb111c56596a8d208"
+    },
+    {
+      "path": "bootstrap/pack.json",
+      "bytes": 814,
+      "sha256": "ebda3294e2ee88e92a624ec8abd6592657e94bf6cb2c51314f6bd3c6bffda51c"
+    },
+    {
+      "path": "bootstrap/requirements.json",
+      "bytes": 37680,
+      "sha256": "81dec2e7239dc58cff8dd000aa051fb6963a9c068d8a00452628e4202b37f3b5"
+    },
+    {
+      "path": "bootstrap/roadmap.json",
+      "bytes": 21427,
+      "sha256": "a47668261f730aee69789cf59c3e6f25e5a23bf352734e23e9a0bb1c7b38dadd"
+    },
+    {
+      "path": "bootstrap/status.json",
+      "bytes": 878,
+      "sha256": "10e6671a16c4b09d628040aff83be6156d28cd9c15dc2768d6ca3a1570625792"
+    },
+    {
+      "path": "config/defaults.json",
+      "bytes": 4355,
+      "sha256": "12c9b71c6c78f0d93d2b21df7be512dc5101230b2815160200cac03b68ddf066"
+    },
+    {
+      "path": "config/profiles/code.json",
+      "bytes": 1359,
+      "sha256": "1c815d8d250ed9c0ef64bb75c522996e01a712d1c827e6731e6bc25d31d0e219"
+    },
+    {
+      "path": "config/profiles/docs.json",
+      "bytes": 1362,
+      "sha256": "8a4010f0de0e46d0182b58fe41e04fbb7e728e4cc1d0336fd4a6c6ab6885fe85"
+    },
+    {
+      "path": "config/profiles/inventory.json",
+      "bytes": 1530,
+      "sha256": "ebb56a2122468844b6299ee854627f808e5f6c22e1f1cd4bab2eaa4b10217129"
+    },
+    {
+      "path": "config/profiles/ui.json",
+      "bytes": 1362,
+      "sha256": "9abdfa553ee79db333fe78c4c8dd9b2e01c9a92395dde2b558ea605ede93ffc1"
+    },
+    {
+      "path": "config/profiles/workflow.json",
+      "bytes": 1375,
+      "sha256": "9dce0e7b1cf96e2c3a4a45b28a6be25e4eb960b78c742c6544417754e4c9b083"
+    },
+    {
+      "path": "contracts/agent-result.schema.json",
+      "bytes": 13175,
+      "sha256": "e3882078e66b69081972d5f34940ee862281b69c3f32a6e06c74f234f2b46f37"
+    },
+    {
+      "path": "contracts/asset.schema.json",
+      "bytes": 14204,
+      "sha256": "271d7506abb2a5597e935e59afde7e5c198540badb934ab6a3aaaaa2ae4b334a"
+    },
+    {
+      "path": "contracts/backup-manifest.schema.json",
+      "bytes": 5797,
+      "sha256": "2098019b9266078ca48f61862eb945e4e91d7fbc64414d1ef016a735ad90153a"
+    },
+    {
+      "path": "contracts/diagnostic-event.schema.json",
+      "bytes": 3334,
+      "sha256": "6d1287c0c9be12cd03a62e10799af0a98b8f11edb85cc64cc9a56e66772f8ee7"
+    },
+    {
+      "path": "contracts/harvest-job.schema.json",
+      "bytes": 3984,
+      "sha256": "20b4d5ebbb670ccfb210b920cc56cf93596f1bda81dd65993739b2fde85eeb32"
+    },
+    {
+      "path": "contracts/operation.schema.json",
+      "bytes": 6508,
+      "sha256": "9d368098a83d4769f401ed2e8d630d6fcee76c08d96cb3f4fb07e1ab40ae9232"
+    },
+    {
+      "path": "contracts/remediation-plan.schema.json",
+      "bytes": 6891,
+      "sha256": "1026dc563400c867741569634b4e0d770057ab8c6a164322d0e70c98187326eb"
+    },
+    {
+      "path": "contracts/settings.schema.json",
+      "bytes": 17776,
+      "sha256": "4847bcf55e48268f1adefdc2c444a6b53a96b06c45cd708460cba046fa446c32"
+    },
+    {
+      "path": "contracts/source-profile.schema.json",
+      "bytes": 5397,
+      "sha256": "dc64d48d54554de533822036a113ac13e26c711165367bdbe067658f7c368940"
+    },
+    {
+      "path": "contracts/standard.schema.json",
+      "bytes": 4210,
+      "sha256": "c24c2dbf797717ccc70c748b828ddf0b4824d89a950751057c0f4618fd5ea7af"
+    },
+    {
+      "path": "contracts/template.schema.json",
+      "bytes": 6448,
+      "sha256": "17e98ee541aefe2e95fb2efd5a7e3a3471e927d0176e431a933e06a6920cc44b"
+    },
+    {
+      "path": "crates/weave-adapters/Cargo.toml",
+      "bytes": 221,
+      "sha256": "fb9fc223c7a3d6543e0d98dbdd786fc08939f407f3148923c555d096ea2d912a"
+    },
+    {
+      "path": "crates/weave-adapters/src/lib.rs",
+      "bytes": 2048,
+      "sha256": "95b351c17cac1615771b0c850cc8576f116a0fc10815f2400a32dff3766a0fb0"
+    },
+    {
+      "path": "crates/weave-cli/Cargo.toml",
+      "bytes": 261,
+      "sha256": "36850803eae6d80c9dc00c337c653bf5d5f56a94f04a04411a671997a256bde6"
+    },
+    {
+      "path": "crates/weave-cli/src/main.rs",
+      "bytes": 2270,
+      "sha256": "8235aa22977ed77b366e0773fc4f02ac836abf139390f8e8e90a2c19cf1922b6"
+    },
+    {
+      "path": "crates/weave-core/Cargo.toml",
+      "bytes": 161,
+      "sha256": "d7677d8d161c078acd2525c9956b359447d915fb65d191a120fbd48ad2bd175b"
+    },
+    {
+      "path": "crates/weave-core/src/jobs.rs",
+      "bytes": 2255,
+      "sha256": "9106230ebe10cffa5f9acc01a110a49d3560b3c4e7a31c9329f3670b489d7a68"
+    },
+    {
+      "path": "crates/weave-core/src/lib.rs",
+      "bytes": 507,
+      "sha256": "3a88a8abfd7c906096bd5931a570107b9c9067979e262c27da0a9143b2d06d96"
+    },
+    {
+      "path": "crates/weave-core/src/policy.rs",
+      "bytes": 5994,
+      "sha256": "2ae2cdd75a9b8f2dad82d577c2ebfdf163192eef151c72738830837588e5e39f"
+    },
+    {
+      "path": "crates/weave-core/src/retrieval.rs",
+      "bytes": 4640,
+      "sha256": "c57adbf3aa1a2724ceaf1e0d9ecf23a776a80a6af3e497652da8bc98f18feccf"
+    },
+    {
+      "path": "crates/weave-core/tests/policy.rs",
+      "bytes": 7098,
+      "sha256": "d167b8c1c5ea691a6658f788af1adbb92eee2248c6c0e628f00de56887350dd7"
+    },
+    {
+      "path": "docs/WEAVE_Project_Overview.pdf",
+      "bytes": 57769,
+      "sha256": "25e9d5dd4793d837874ae785b3b79050825d605b44685a29e2988eb097909b75"
+    },
+    {
+      "path": "docs/acceptance.md",
+      "bytes": 5557,
+      "sha256": "e0a7e43aca09e1a3cd83c0d347d68138af3fdc1788ebc0cb2dd83bf2c83959db"
+    },
+    {
+      "path": "docs/agent-protocol.md",
+      "bytes": 10344,
+      "sha256": "8e4b0984f18c26df6d8cffa4d7393aca3fc9d367538101523e45d96e45a66a57"
+    },
+    {
+      "path": "docs/architecture.md",
+      "bytes": 12946,
+      "sha256": "73d6206e8f04a94d71bfbeae0199746358c9e98150894aa787fdc1317698f5e8"
+    },
+    {
+      "path": "docs/archive/WEAVE_Project_Overview-original.pdf",
+      "bytes": 80365,
+      "sha256": "a3771a4072581b607303a337593f28cd0393b6add358a362db880dec3f00e0fb"
+    },
+    {
+      "path": "docs/archive/original-overview.json",
+      "bytes": 298,
+      "sha256": "48f4c6f8652c5203820dd9bb5065f9bbfeb220609b2a87ec5bf967dddfaff27a"
+    },
+    {
+      "path": "docs/asset-model.md",
+      "bytes": 10617,
+      "sha256": "36dd05674888a86312782978568c914a592fbc100023d97ed30772aa004ee1b4"
+    },
+    {
+      "path": "docs/brochure-maintenance.md",
+      "bytes": 6078,
+      "sha256": "c5568811f431b64b192f33b7ff698561b312a8334918d941a755de539d165f58"
+    },
+    {
+      "path": "docs/contracts.md",
+      "bytes": 12259,
+      "sha256": "f18ab4e440e8bc391244c11f3c6a7b0ee90928504e402388bcefc949c823b373"
+    },
+    {
+      "path": "docs/dashboard-and-settings.md",
+      "bytes": 15275,
+      "sha256": "768ae045d0acfa0a12cb4945e4b49030b6d10493877a239af2659c49a3095068"
+    },
+    {
+      "path": "docs/decisions/0001-modular-monolith.md",
+      "bytes": 1540,
+      "sha256": "94d5ed39ee4576295836af60525ba9129dda8c7c8933eb0ff89e98aee29c13b7"
+    },
+    {
+      "path": "docs/decisions/0002-evidence-and-functional-code.md",
+      "bytes": 1362,
+      "sha256": "092c8a99bb942ca6d17956a8c3e11d6dd4a61c850814c8cc841ac510895c54aa"
+    },
+    {
+      "path": "docs/decisions/0003-token-first-actions.md",
+      "bytes": 1310,
+      "sha256": "95119b190119e85717df83fbb66d72d6353b8f941a50ad19e192b7f5fdfe62f3"
+    },
+    {
+      "path": "docs/decisions/0004-storage-and-recovery.md",
+      "bytes": 1400,
+      "sha256": "f350c2226bca794f0d6c5d576418c9105c73d01cbe1ffafb02fd2a5182f2f144"
+    },
+    {
+      "path": "docs/decisions/0005-lan-first-onboarding.md",
+      "bytes": 1512,
+      "sha256": "8fa065e05627ea85f37f7930fb1f79c18f59ee55a6e713016d95cc40755fe659"
+    },
+    {
+      "path": "docs/diagnostics.md",
+      "bytes": 4587,
+      "sha256": "e5744e453289e4ecae014cc324d4cc1b1c5fd61b81ccf4cec053cf3f37afe75d"
+    },
+    {
+      "path": "docs/evolution-and-security.md",
+      "bytes": 8686,
+      "sha256": "dae209aed54da8eb67c1a34efabd47c9f720c35f05c9f78e1a464347f6700bdb"
+    },
+    {
+      "path": "docs/functional-programming.md",
+      "bytes": 8171,
+      "sha256": "52cb5d36c5eecfa9d107ed6354573729c8b96e337d9baeea1f2d9862cf175a18"
+    },
+    {
+      "path": "docs/ingestion.md",
+      "bytes": 10387,
+      "sha256": "e21423577f2546fd6a8945ab5d7a833430921d0478c56525cc7b56fad88f360a"
+    },
+    {
+      "path": "docs/integrations.md",
+      "bytes": 13418,
+      "sha256": "d21d7c011f21c1431af21ad119f6a1ae9cab4a6cf4a8688fb98e77b70d777958"
+    },
+    {
+      "path": "docs/intelligence.md",
+      "bytes": 8772,
+      "sha256": "99997c21bfb440b99c0becd187ef75da500aaf069875acdc182c0fdb0328cfc9"
+    },
+    {
+      "path": "docs/operations.md",
+      "bytes": 4899,
+      "sha256": "15ed831a6d451d84ddd6a5d7dccca74689240fa8a08e48e2354e3de92466eac9"
+    },
+    {
+      "path": "docs/overview-build.json",
+      "bytes": 1124,
+      "sha256": "b0916f80741cc9d5ef072a585e727e0f08accdca67e2bfa61c406255dd5c813d"
+    },
+    {
+      "path": "docs/overview-content.json",
+      "bytes": 8803,
+      "sha256": "991a153db139588e701fa743dc5ed6afa66184f1d121fae7d562053fa0836835"
+    },
+    {
+      "path": "docs/plan-review.md",
+      "bytes": 9353,
+      "sha256": "d5af971c323d5a820f55bfaaa2f1d677a8772cab9f337ce9a149b719a7b40a02"
+    },
+    {
+      "path": "docs/references.md",
+      "bytes": 6264,
+      "sha256": "e7604ad202b2eb2fda6fbf96d1b7a40001d3ca399121b9e0a6cb4467238c39b1"
+    },
+    {
+      "path": "docs/release-engineering.md",
+      "bytes": 11469,
+      "sha256": "4c283cc5c25bdcff421b40896a4a127fc4e24e1790098b9b1b76bd30161b2720"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "bytes": 17457,
+      "sha256": "0f529ee9b6158839341d000aaab723aaf42493f0e1aec688741a8bf9fce1e1b7"
+    },
+    {
+      "path": "docs/security-and-trust.md",
+      "bytes": 9305,
+      "sha256": "b05faf0af90abb856fbff1a8db08b2265575dcc9f0cdf9cca6df8c7d57d8ab76"
+    },
+    {
+      "path": "docs/templates-and-standards.md",
+      "bytes": 8922,
+      "sha256": "50128e188b8ddff9d0a672903262550e225e53eaae5ec22c6b54eafcb4e91653"
+    },
+    {
+      "path": "docs/validation.md",
+      "bytes": 3710,
+      "sha256": "c0c1a9c4171cb93ec13ec7159ef7d94c8b3f0f6fd8f8f158b44353ade164e9f8"
+    },
+    {
+      "path": "docs/vault-and-recovery.md",
+      "bytes": 10457,
+      "sha256": "d09c3579482a1a02f3c783d116655f611436f1a1e7001d5c33b34149e60fb8c8"
+    },
+    {
+      "path": "docs/vision.md",
+      "bytes": 6588,
+      "sha256": "fe87dd3d699a6cd882cb98fb5e6ed21336631d4d7f2a24e5a53eddef58672e1f"
+    },
+    {
+      "path": "fixtures/catalog.json",
+      "bytes": 4897,
+      "sha256": "1dc11c981a18a25c4e1bcb11af54b15706581ccb8703639d8f462dc557afd460"
+    },
+    {
+      "path": "fixtures/invalid/agent-plan.json",
+      "bytes": 1374,
+      "sha256": "bc9f372cfc641603a17c6ee37fc40891be0bd4e11cb5d382d804b4e2d682e8e0"
+    },
+    {
+      "path": "fixtures/invalid/agent-result.json",
+      "bytes": 1110,
+      "sha256": "f8a20cd9ce457f2a52b0ca5b3e8ebb762223f435895f652318ef03adf459f0af"
+    },
+    {
+      "path": "fixtures/invalid/asset.json",
+      "bytes": 1969,
+      "sha256": "76ed8ceec40406cb5979c255cc908aa7a6dfc755f45ab912491ea67859c88241"
+    },
+    {
+      "path": "fixtures/invalid/backup-manifest.json",
+      "bytes": 1643,
+      "sha256": "707a926a843dd9722e425fbe76a3a896f6f6dbb4faa9b28326f1449c688db1fc"
+    },
+    {
+      "path": "fixtures/invalid/diagnostic-event.json",
+      "bytes": 624,
+      "sha256": "88d981262111730c3f9abee5f7387ae4a18948ed193d275fe36f76177f75ce9d"
+    },
+    {
+      "path": "fixtures/invalid/harvest-job.json",
+      "bytes": 942,
+      "sha256": "447663334b199ed01866ac78559928d29e7588a3a867c404fd2ba3c3d746fc39"
+    },
+    {
+      "path": "fixtures/invalid/operation.json",
+      "bytes": 972,
+      "sha256": "a42631c3c8a21b5a2fda8d629ed62c977389f5370e58573abcc830d1a77b1c12"
+    },
+    {
+      "path": "fixtures/invalid/remediation-plan.json",
+      "bytes": 1861,
+      "sha256": "d4cebecb352cac2e71aab802c8963d3214d1d6461edbaf9abad7326e55cadad6"
+    },
+    {
+      "path": "fixtures/invalid/settings.json",
+      "bytes": 4354,
+      "sha256": "6a931d1851592b723b0e0c23e12318aa67fe35081d5107b87be173b1e949cf0a"
+    },
+    {
+      "path": "fixtures/invalid/source-profile.json",
+      "bytes": 1361,
+      "sha256": "a42970544d53fb5b541747383e9723e14dacce9e869d4170d2e8a73856242ef2"
+    },
+    {
+      "path": "fixtures/invalid/standard.json",
+      "bytes": 2104,
+      "sha256": "16d5e4bd0e3ad045251f9e33a663d892b3f9b38c05428de48492055293906d92"
+    },
+    {
+      "path": "fixtures/invalid/template.json",
+      "bytes": 2025,
+      "sha256": "1b149648ec11e6dd6df7f22a122af50317412906d61dc0a6c45fdfd91e0b7371"
+    },
+    {
+      "path": "fixtures/template-parameters.schema.json",
+      "bytes": 633,
+      "sha256": "48c6774b906eb9627142720149af8fb5453d5cbb570a248fcd882728e3f7cfec"
+    },
+    {
+      "path": "fixtures/valid/agent-job.json",
+      "bytes": 1225,
+      "sha256": "354f0d4769c4ee2bbcb68292ef09e26870288c89ea73877ed3eb8d32eeae2d14"
+    },
+    {
+      "path": "fixtures/valid/agent-plan.json",
+      "bytes": 1468,
+      "sha256": "f056147bc2c3203e6eec22543cd22441944d1232cbd72d76651d2013d801a59b"
+    },
+    {
+      "path": "fixtures/valid/agent-result.json",
+      "bytes": 1111,
+      "sha256": "eac63d96d5ab5921fb8e98a9453499060743abc669e5daee379e8c9bbaabc6e0"
+    },
+    {
+      "path": "fixtures/valid/asset.json",
+      "bytes": 1948,
+      "sha256": "32cb7730b33d6d5f786c89c80b08f76c930d5df25f40b3bcc0d6a524a1b0edcb"
+    },
+    {
+      "path": "fixtures/valid/backup-manifest.json",
+      "bytes": 1644,
+      "sha256": "4329f45248c041041fd528ebf60523daf89230b269aaa00dc9d490688055ab78"
+    },
+    {
+      "path": "fixtures/valid/diagnostic-event.json",
+      "bytes": 625,
+      "sha256": "5ed50009d4023e44b4420d6e116bedb1ceb052f8708e4e35965a2a89f242d252"
+    },
+    {
+      "path": "fixtures/valid/harvest-job.json",
+      "bytes": 943,
+      "sha256": "1cd274ad721df0c1b14efc5ae57c713744494e738d0c461255b4c9884616624a"
+    },
+    {
+      "path": "fixtures/valid/operation.json",
+      "bytes": 952,
+      "sha256": "1d710a9af6ce8afe4938d47303f0f75c19d859d82b6a951747c0ccce65ea123c"
+    },
+    {
+      "path": "fixtures/valid/remediation-plan.json",
+      "bytes": 1860,
+      "sha256": "0412c8672952e403026ce68ed302e0add47ee997f0afa27bba91a8a55a576f64"
+    },
+    {
+      "path": "fixtures/valid/settings.json",
+      "bytes": 4355,
+      "sha256": "12c9b71c6c78f0d93d2b21df7be512dc5101230b2815160200cac03b68ddf066"
+    },
+    {
+      "path": "fixtures/valid/source-profile.json",
+      "bytes": 1362,
+      "sha256": "9abdfa553ee79db333fe78c4c8dd9b2e01c9a92395dde2b558ea605ede93ffc1"
+    },
+    {
+      "path": "fixtures/valid/standard.json",
+      "bytes": 2096,
+      "sha256": "273c0bcb9169b4500e2eaa4ec1ce862910c407613422b2c75c6c4c98eb33bd44"
+    },
+    {
+      "path": "fixtures/valid/template.json",
+      "bytes": 2026,
+      "sha256": "8eb29518a9947badaf41c87c32bbe287cab1ad07459a1d7dfc365922af96cd5c"
+    },
+    {
+      "path": "prompts/assess-reconcile.md",
+      "bytes": 1264,
+      "sha256": "efde00ee10b1d1f7655c5203044fbaedfa5f188c88b36ab89d22e6273f88c708"
+    },
+    {
+      "path": "prompts/audit.md",
+      "bytes": 1309,
+      "sha256": "c826ba0a5bc5b917d79a509d9ef6aaaa3298732cefb269702699757c8fa9eeb7"
+    },
+    {
+      "path": "prompts/bootstrap.md",
+      "bytes": 2853,
+      "sha256": "11fe099e30154c55ceeef35540426a5f54b2e65f08c56556623600b9326024f6"
+    },
+    {
+      "path": "prompts/continue.md",
+      "bytes": 1480,
+      "sha256": "218a47babb4de59061a4e70b3331418a2de1e66c496bb26c0f8cabd2909666e6"
+    },
+    {
+      "path": "prompts/documentation-upkeep.md",
+      "bytes": 1596,
+      "sha256": "5d6677ff5b79eb6b74398cce0e0413ba52b4187dcea288bcf387def94526734f"
+    },
+    {
+      "path": "prompts/harvest-adapter.md",
+      "bytes": 1209,
+      "sha256": "96c4cc664c8dead3c561a1c710a1a4eb8ba8246978960a649e90937ea81d9269"
+    },
+    {
+      "path": "prompts/next-milestone.md",
+      "bytes": 1126,
+      "sha256": "6800845faa84c8445d434b35356879ef0e7a61316f175439fd8d6cb2fdcd496e"
+    },
+    {
+      "path": "prompts/release.md",
+      "bytes": 1777,
+      "sha256": "61473a187134f39bd1fc0c20505cbc4d8e5bc45f0eb815646f3d2bd69726c1df"
+    },
+    {
+      "path": "prompts/resume.md",
+      "bytes": 1305,
+      "sha256": "5a7d5bd0368ab7002231c81de992ae6d8b830e9760e815df67e527685631a841"
+    },
+    {
+      "path": "prompts/standards-template.md",
+      "bytes": 1201,
+      "sha256": "afaba4b7e255b5dc370e8f5a9323c79ac0307b596ee374a0acdd09353693e4b7"
+    },
+    {
+      "path": "requirements-bootstrap.txt",
+      "bytes": 100,
+      "sha256": "1ce18e4030f3eca7950e9476b7dbf6f175490e4a9c0bf7f7ef7a5da5b30c8af3"
+    },
+    {
+      "path": "requirements-docs.txt",
+      "bytes": 110,
+      "sha256": "e5e2bec1de3eb7ebfccad26f78d20002b101934adbd6bf415f7d3bbc7a62012a"
+    },
+    {
+      "path": "scripts/build-overview.py",
+      "bytes": 12286,
+      "sha256": "79b302405217e49bef2d5a4e17bdce2b95d31321ba0e9a004a79efef09e477f2"
+    },
+    {
+      "path": "scripts/diagnostics_lib.py",
+      "bytes": 4771,
+      "sha256": "618f6b32613f9af9d536fd211392f9906a4e42d5d2dc95eb2bbcbba0bf2ab13f"
+    },
+    {
+      "path": "scripts/doctor.py",
+      "bytes": 1621,
+      "sha256": "c593fdc90f9d164421a9f330e7f12c16dfeafce3c8702e2672cd587c80fbb26f"
+    },
+    {
+      "path": "scripts/inspect-diagnostics.py",
+      "bytes": 1218,
+      "sha256": "0a9055f0588bc1b1eccce74a255a7b3bfaf8607a650448ee95dbbac8a7d8cc19"
+    },
+    {
+      "path": "scripts/install.sh",
+      "bytes": 15380,
+      "sha256": "f8e794ba3f95342cde368b7c5a80d580dab80ff4655703ad60f19c94de8da747"
+    },
+    {
+      "path": "scripts/package-release.py",
+      "bytes": 5101,
+      "sha256": "70f27f6b2a06d60df291a051400aa51bc6a1701ceff2c5fa5552ee0deb1daf5d"
+    },
+    {
+      "path": "scripts/packlib.py",
+      "bytes": 11740,
+      "sha256": "ccf8884508d301a6528cc696bf385e13c87bc9f295d126e69054015d44d3c2ad"
+    },
+    {
+      "path": "scripts/update-manifest.py",
+      "bytes": 792,
+      "sha256": "c87ba8b06aa46dc5534477d588da1d64198d86e7345f2594bc5ca7cbfa44af2e"
+    },
+    {
+      "path": "scripts/verify-pack.py",
+      "bytes": 568,
+      "sha256": "9146d822bfe77290224548333a8dfb1c2c2c2084300fa6d03bc2b1a8562ce966"
+    },
+    {
+      "path": "standards/WEAVE-CORE-001.json",
+      "bytes": 2096,
+      "sha256": "273c0bcb9169b4500e2eaa4ec1ce862910c407613422b2c75c6c4c98eb33bd44"
+    },
+    {
+      "path": "standards/WEAVE-FP-001.json",
+      "bytes": 2500,
+      "sha256": "41a7e22f8e909a58826525044539146a586170efa09aeec22b844b27d48327a4"
+    },
+    {
+      "path": "standards/WEAVE-OMP-001.json",
+      "bytes": 2276,
+      "sha256": "e4a030d86232035a6fd4e2cb4b5759eda7ece00ea52f90bc0e65c25be5125d31"
+    },
+    {
+      "path": "standards/WEAVE-SEC-001.json",
+      "bytes": 2115,
+      "sha256": "6026794fc6320895457d4d9fd3b5936347f466224fc5406e3cae6f64ad015fd1"
+    },
+    {
+      "path": "standards/WEAVE-VER-001.json",
+      "bytes": 1893,
+      "sha256": "3b9eb0b7a9a1e1a78272109c4bc8eff34f7fe974aaceb22a3987ed2c41d86391"
+    },
+    {
+      "path": "tests/test_bootstrap.py",
+      "bytes": 6055,
+      "sha256": "d0b7ad54dac62c06c6c60e8e9ebd910e762dc21ea88a54f96ef970dd54a49947"
+    },
+    {
+      "path": "tests/test_install.py",
+      "bytes": 10737,
+      "sha256": "a4faad76f43e555eec9c6e38dfc1260eaffb3459596fa5e01e93103e27c297e9"
+    }
+  ]
+}

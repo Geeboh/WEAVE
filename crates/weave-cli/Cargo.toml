@@ -1,0 +1,16 @@
+[package]
+name = "weave-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "weave"
+path = "src/main.rs"
+
+[dependencies]
+weave-core = { path = "../weave-core" }
+
+[lints]
+workspace = true

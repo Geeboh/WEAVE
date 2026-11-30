@@ -1,0 +1,2 @@
+# Handoff validator only; WEAVE production dependencies are a separate decision.
+jsonschema==4.26.0

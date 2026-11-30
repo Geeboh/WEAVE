@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "asset:example",
+  "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "parent_revisions": [],
+  "kind": "function",
+  "title": "Deterministic normalization fixture",
+  "summary": "Synthetic fixture for contract validation.",
+  "language": "rust",
+  "state": "candidate",
+  "content": {
+    "object_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "media_type": "text/x-rust",
+    "size_bytes": 42,
+    "entrypoint": "normalize"
+  },
+  "provenance": [
+    {
+      "source_id": "source:example",
+      "source_kind": "folder",
+      "locator": "fixture://example",
+      "source_revision": "fixture-v1",
+      "source_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "path": "example.rs",
+      "range": "1:12",
+      "retrieved_at": "2026-12-01T00:00:00Z",
+      "attribution": [
+        "WEAVE fixture author"
+      ],
+      "license_ids": [],
+      "contribution": "Synthetic fixture, not imported third-party code."
+    }
+  ],
+  "functional": {
+    "classification": "pure_core",
+    "capabilities": [
+      "network"
+    ],
+    "assurance": "contract_tested",
+    "limitations": [
+      "Fixture evidence is illustrative and not product qualification."
+    ]
+  },
+  "contract": {
+    "id": "asset:example",
+    "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "dependencies": [],
+  "standards": [],
+  "relationships": [],
+  "license": {
+    "status": "unknown",
+    "expression": null,
+    "reuse_permitted": false,
+    "decision_ref": null
+  },
+  "evidence": [],
+  "security": {
+    "open_blockers": 0,
+    "assessment_revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "created_at": "2026-12-01T00:00:00Z",
+  "created_by": "fixture",
+  "tags": [
+    "fixture"
+  ],
+  "view_snapshot": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+}

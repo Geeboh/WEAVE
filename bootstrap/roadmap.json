@@ -1,0 +1,706 @@
+{
+  "schema_version": "1.0",
+  "milestones": [
+    {
+      "id": "M0",
+      "title": "Bootstrap and build qualification",
+      "release": "bootstrap-1.0.0",
+      "depends_on": [],
+      "goals": [
+        "Consolidate source requirements and correct planning contradictions.",
+        "Validate contracts, examples, links and starter components.",
+        "Preserve an honest boundary between specifications and implemented features.",
+        "Keep the three-page brochure and roadmap marker reproducible from committed status."
+      ],
+      "exit_gates": [
+        "Pack verifier passes against the exact committed tree.",
+        "Python utility/lifecycle tests and Rust workspace tests plus release build pass on the exact source revision; unavailable compiler checks stay pending until equivalent CI evidence exists.",
+        "Traceability contains no orphan requirement or acceptance ID.",
+        "The generated overview matches authoritative status and never claims planned work is implemented."
+      ],
+      "tasks": [
+        {
+          "id": "M0-T01",
+          "title": "Qualify repository, manifest and contract fixtures",
+          "depends_on": [],
+          "acceptance_ids": []
+        },
+        {
+          "id": "M0-T02",
+          "title": "Review requirements, ADRs and acceptance traceability",
+          "depends_on": [
+            "M0-T01"
+          ],
+          "acceptance_ids": []
+        },
+        {
+          "id": "M0-T03",
+          "title": "Record baseline evidence and open M1",
+          "depends_on": [
+            "M0-T02"
+          ],
+          "acceptance_ids": [
+            "AC-092",
+            "AC-093",
+            "AC-095"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M1",
+      "title": "Persistent catalogue, LAN explorer and recovery",
+      "release": "0.1.0-alpha.1",
+      "depends_on": [
+        "M0"
+      ],
+      "goals": [
+        "Build SQLite/CAS migrations and operation journals.",
+        "Register allowed source roots and inventory mixed local files without executing them.",
+        "Ship basic authenticated LAN explorer, metadata, social feedback and source coverage.",
+        "Protect valuable state with consistent backup and isolated restore tests.",
+        "Provide the version-pinned lifecycle script for the first packaged alpha; expand service/UI lifecycle as those components arrive."
+      ],
+      "exit_gates": [
+        "Local corpus inventory is resumable, deterministic and source-bound.",
+        "Search/filter/sort/group and saved views work for exposed collections.",
+        "Private source is inaccessible without authorization.",
+        "Crash consistency and basic backup/restore drill pass.",
+        "Install/update/uninstall/rollback pass valid, corrupt and failed-upgrade fixtures with user data preserved.",
+        "A real second LAN host reaches first-run setup and the authenticated dashboard at the default native port without SSH tunneling or a proxy prerequisite; pre-claim APIs deny private data."
+      ],
+      "tasks": [
+        {
+          "id": "M1-T01",
+          "title": "Implement canonical store, migrations and immutable revisions",
+          "depends_on": [],
+          "acceptance_ids": []
+        },
+        {
+          "id": "M1-T02",
+          "title": "Implement scoped configuration, auth and operation lifecycle",
+          "depends_on": [
+            "M1-T01"
+          ],
+          "acceptance_ids": []
+        },
+        {
+          "id": "M1-T03",
+          "title": "Implement allowed-root inventory, hashes and coverage",
+          "depends_on": [
+            "M1-T02"
+          ],
+          "acceptance_ids": []
+        },
+        {
+          "id": "M1-T04",
+          "title": "Build shared data explorer and source/asset detail pages",
+          "depends_on": [
+            "M1-T03"
+          ],
+          "acceptance_ids": []
+        },
+        {
+          "id": "M1-T05",
+          "title": "Add stars, ratings, comments, lifecycle and project summaries",
+          "depends_on": [
+            "M1-T04"
+          ],
+          "acceptance_ids": []
+        },
+        {
+          "id": "M1-T06",
+          "title": "Implement diagnostics, doctor, consistent backup and restore drill",
+          "depends_on": [
+            "M1-T01",
+            "M1-T02"
+          ],
+          "acceptance_ids": []
+        },
+        {
+          "id": "M1-T07",
+          "title": "Package version-pinned install/update/uninstall/rollback artifacts",
+          "depends_on": [
+            "M1-T02",
+            "M1-T06"
+          ],
+          "acceptance_ids": [
+            "AC-094"
+          ]
+        },
+        {
+          "id": "M1-T08",
+          "title": "Qualify the persistent alpha against failure fixtures",
+          "depends_on": [
+            "M1-T05",
+            "M1-T06",
+            "M1-T07"
+          ],
+          "acceptance_ids": [
+            "AC-006",
+            "AC-007",
+            "AC-008",
+            "AC-009",
+            "AC-010",
+            "AC-011",
+            "AC-012",
+            "AC-013",
+            "AC-014",
+            "AC-015",
+            "AC-018",
+            "AC-019",
+            "AC-021",
+            "AC-028",
+            "AC-029",
+            "AC-030",
+            "AC-072",
+            "AC-075",
+            "AC-076",
+            "AC-078",
+            "AC-079",
+            "AC-080",
+            "AC-081",
+            "AC-083",
+            "AC-086",
+            "AC-088",
+            "AC-089",
+            "AC-094",
+            "AC-097"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M2",
+      "title": "OMP reuse-first vertical slice",
+      "release": "0.1.0-alpha.2",
+      "depends_on": [
+        "M1"
+      ],
+      "goals": [
+        "Add one verified language pipeline: choose TypeScript/JavaScript first, Python next by adapter coverage.",
+        "Admit bounded pure code assets with reusable contracts and honest evidence.",
+        "Ship bounded find/get/assess, OMP/MCP capability discovery and token accounting.",
+        "Complete a measured reuse task end-to-end without generating duplicate implementation."
+      ],
+      "exit_gates": [
+        "Compact lookup returns compatible verified assets and explicit coverage.",
+        "Unsupported analysis remains unknown, never certified pure.",
+        "Agent source retrieval is progressive and all backend model calls are accounted for.",
+        "The benchmark compares equivalent verified work and includes failed reuse."
+      ],
+      "tasks": [
+        {
+          "id": "M2-T01",
+          "title": "Add syntax extraction, fingerprints and candidate families",
+          "depends_on": [],
+          "acceptance_ids": []
+        },
+        {
+          "id": "M2-T02",
+          "title": "Implement FP admission contract and verification records",
+          "depends_on": [
+            "M2-T01"
+          ],
+          "acceptance_ids": []
+        },
+        {
+          "id": "M2-T03",
+          "title": "Implement indexed retrieval, confidence and bounded responses",
+          "depends_on": [
+            "M2-T02"
+          ],
+          "acceptance_ids": []
+        },
+        {
+          "id": "M2-T04",
+          "title": "Expose CLI/MCP/OMP find/get/assess/status and reuse policies",
+          "depends_on": [
+            "M2-T03"
+          ],
+          "acceptance_ids": []
+        },
+        {
+          "id": "M2-T05",
+          "title": "Implement token ledger, budgets and baseline task harness",
+          "depends_on": [
+            "M2-T04"
+          ],
+          "acceptance_ids": []
+        },
+        {
+          "id": "M2-T06",
+          "title": "Qualify the first useful release and self-harvest supported code",
+          "depends_on": [
+            "M2-T05"
+          ],
+          "acceptance_ids": [
+            "AC-001",
+            "AC-002",
+            "AC-003",
+            "AC-004",
+            "AC-005",
+            "AC-031",
+            "AC-035",
+            "AC-038",
+            "AC-040",
+            "AC-041",
+            "AC-054",
+            "AC-057",
+            "AC-058",
+            "AC-059",
+            "AC-060"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M3",
+      "title": "Standards, templates and controlled reconciliation",
+      "release": "0.2.0-alpha.1",
+      "depends_on": [
+        "M2"
+      ],
+      "goals": [
+        "Make executable standards and schema-driven templates reusable assets.",
+        "Provide codebase comparison, pinned remediation plans and conflict-safe staged adoption.",
+        "Add diagnostic ZIP self-analysis and sandboxed validation."
+      ],
+      "exit_gates": [
+        "OMP plugin release standard has a real passing and failing fixture.",
+        "Template classification/rendering reject dangerous substitutions and preserve edited outputs.",
+        "Reconcile/apply/verify/rollback handle stale sources and interrupted operations.",
+        "ZIP analysis runs without writing untrusted archive entries to disk."
+      ],
+      "tasks": [
+        {
+          "id": "M3-T01",
+          "title": "Implement standard packs, resolution, exceptions and drift",
+          "depends_on": [],
+          "acceptance_ids": []
+        },
+        {
+          "id": "M3-T02",
+          "title": "Implement template schemas, rendering and provenance",
+          "depends_on": [
+            "M3-T01"
+          ],
+          "acceptance_ids": []
+        },
+        {
+          "id": "M3-T03",
+          "title": "Implement reconciliation planning and structural recipes",
+          "depends_on": [
+            "M3-T01",
+            "M3-T02"
+          ],
+          "acceptance_ids": []
+        },
+        {
+          "id": "M3-T04",
+          "title": "Implement staged application, integration journal and rollback",
+          "depends_on": [
+            "M3-T03"
+          ],
+          "acceptance_ids": []
+        },
+        {
+          "id": "M3-T05",
+          "title": "Implement sandbox verification and diagnostic archive analyzer",
+          "depends_on": [
+            "M3-T03"
+          ],
+          "acceptance_ids": []
+        },
+        {
+          "id": "M3-T06",
+          "title": "Qualify project-starter and update-from-library workflows",
+          "depends_on": [
+            "M3-T04",
+            "M3-T05"
+          ],
+          "acceptance_ids": [
+            "AC-016",
+            "AC-017",
+            "AC-032",
+            "AC-045",
+            "AC-046",
+            "AC-047",
+            "AC-048",
+            "AC-049",
+            "AC-050",
+            "AC-051",
+            "AC-052",
+            "AC-053",
+            "AC-055",
+            "AC-056",
+            "AC-077",
+            "AC-084"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M4",
+      "title": "Universal harvest and semantic intelligence",
+      "release": "0.3.0-alpha.1",
+      "depends_on": [
+        "M3"
+      ],
+      "goals": [
+        "Expand source adapters beyond local inventory.",
+        "Add selective web extraction and archive/package containment.",
+        "Enrich syntax with symbols, references, graph evidence and dependency closure."
+      ],
+      "exit_gates": [
+        "Web content exclusion is verified across every durable output.",
+        "Archive/URL resource and network-boundary cases pass.",
+        "Each adapter publishes support level, tool versions and coverage.",
+        "Graph views expose evidence and unresolved edges."
+      ],
+      "tasks": [
+        {
+          "id": "M4-T01",
+          "title": "Implement upload/archive/package adapters and strict containment",
+          "depends_on": [],
+          "acceptance_ids": []
+        },
+        {
+          "id": "M4-T02",
+          "title": "Implement pinned Git/GitHub refs and history adapters",
+          "depends_on": [
+            "M4-T01"
+          ],
+          "acceptance_ids": []
+        },
+        {
+          "id": "M4-T03",
+          "title": "Implement webpage/site selection and crawl profiles",
+          "depends_on": [
+            "M4-T01"
+          ],
+          "acceptance_ids": []
+        },
+        {
+          "id": "M4-T04",
+          "title": "Implement notebook/document/schema adapters",
+          "depends_on": [
+            "M4-T01"
+          ],
+          "acceptance_ids": []
+        },
+        {
+          "id": "M4-T05",
+          "title": "Implement SCIP/LSP enrichment and graph normalization",
+          "depends_on": [
+            "M4-T02"
+          ],
+          "acceptance_ids": []
+        },
+        {
+          "id": "M4-T06",
+          "title": "Implement extraction closure, capsules and graph explorer",
+          "depends_on": [
+            "M4-T05"
+          ],
+          "acceptance_ids": []
+        },
+        {
+          "id": "M4-T07",
+          "title": "Qualify cross-source harvest/resume and coverage",
+          "depends_on": [
+            "M4-T03",
+            "M4-T04",
+            "M4-T06"
+          ],
+          "acceptance_ids": [
+            "AC-020",
+            "AC-022",
+            "AC-023",
+            "AC-024",
+            "AC-025",
+            "AC-026",
+            "AC-027",
+            "AC-033",
+            "AC-034",
+            "AC-036",
+            "AC-037"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M5",
+      "title": "Workshop and conversion",
+      "release": "0.4.0-alpha.1",
+      "depends_on": [
+        "M4"
+      ],
+      "goals": [
+        "Implement functionalization and scoped clean/simplify/modernize/harden jobs.",
+        "Add optimization comparisons and contract-based language conversion.",
+        "Preserve all sources, outputs and transformations."
+      ],
+      "exit_gates": [
+        "Behavior/contract changes are explicit and candidates are never mislabeled proven.",
+        "Benchmark conditions and variance accompany optimization claims.",
+        "Cross-language tests include error, numeric and encoding edge cases."
+      ],
+      "tasks": [
+        {
+          "id": "M5-T01",
+          "title": "Implement functionalization recipes and effect adapters",
+          "depends_on": [],
+          "acceptance_ids": []
+        },
+        {
+          "id": "M5-T02",
+          "title": "Implement workshop job runners and comparison reports",
+          "depends_on": [
+            "M5-T01"
+          ],
+          "acceptance_ids": []
+        },
+        {
+          "id": "M5-T03",
+          "title": "Implement reproducible benchmark comparison",
+          "depends_on": [
+            "M5-T02"
+          ],
+          "acceptance_ids": []
+        },
+        {
+          "id": "M5-T04",
+          "title": "Implement first two-language conversion contract runner",
+          "depends_on": [
+            "M5-T01"
+          ],
+          "acceptance_ids": []
+        },
+        {
+          "id": "M5-T05",
+          "title": "Qualify workshop promotion and recovery",
+          "depends_on": [
+            "M5-T03",
+            "M5-T04"
+          ],
+          "acceptance_ids": [
+            "AC-039",
+            "AC-042",
+            "AC-043",
+            "AC-044"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M6",
+      "title": "Sentinel, evolution and synthesis",
+      "release": "0.5.0-beta.1",
+      "depends_on": [
+        "M5"
+      ],
+      "goals": [
+        "Add continuous security/dependency analysis and constrained repair candidates.",
+        "Add contextual variant comparisons, synthesis and experimentation ledger.",
+        "Enforce autonomous budgets and promotion/deployment authority."
+      ],
+      "exit_gates": [
+        "Out-of-policy changes stop at candidate state even with passing tests.",
+        "Compromised revisions cannot regain trust through restore.",
+        "Synthesis retains parent attribution and tests compatibility.",
+        "Background budgets and failure stop conditions work under repeated errors."
+      ],
+      "tasks": [
+        {
+          "id": "M6-T01",
+          "title": "Implement vulnerability intelligence and finding deduplication",
+          "depends_on": [],
+          "acceptance_ids": []
+        },
+        {
+          "id": "M6-T02",
+          "title": "Implement candidate repair policy and validation evidence",
+          "depends_on": [
+            "M6-T01"
+          ],
+          "acceptance_ids": []
+        },
+        {
+          "id": "M6-T03",
+          "title": "Implement evolution ranking and challenge bench",
+          "depends_on": [
+            "M6-T02"
+          ],
+          "acceptance_ids": []
+        },
+        {
+          "id": "M6-T04",
+          "title": "Implement synthesis operations and parent lineage",
+          "depends_on": [
+            "M6-T03"
+          ],
+          "acceptance_ids": []
+        },
+        {
+          "id": "M6-T05",
+          "title": "Implement gap map, experiment reuse and background budgets",
+          "depends_on": [
+            "M6-T03"
+          ],
+          "acceptance_ids": []
+        },
+        {
+          "id": "M6-T06",
+          "title": "Qualify autonomous policy with adversarial cases",
+          "depends_on": [
+            "M6-T04",
+            "M6-T05"
+          ],
+          "acceptance_ids": [
+            "AC-061",
+            "AC-062",
+            "AC-063",
+            "AC-064",
+            "AC-065",
+            "AC-066",
+            "AC-067",
+            "AC-068",
+            "AC-090"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M7",
+      "title": "Portable Vault and disaster recovery",
+      "release": "0.6.0-beta.1",
+      "depends_on": [
+        "M6"
+      ],
+      "goals": [
+        "Expand M1 backup into portable export/archive/import and destination adapters.",
+        "Provide selective/full/merge recovery and documented retained recovery points.",
+        "Create safe offline HTML catalogues and protected-copy policy."
+      ],
+      "exit_gates": [
+        "Restore to a clean machine succeeds from documented prerequisites.",
+        "Import rejects malformed packs and handles conflicts without silent overwrite.",
+        "Retention never destroys the last verified copy while replacing it.",
+        "Recovery readiness reports observed results and missing prerequisites."
+      ],
+      "tasks": [
+        {
+          "id": "M7-T01",
+          "title": "Implement versioned pack manifests and dependency closure",
+          "depends_on": [],
+          "acceptance_ids": []
+        },
+        {
+          "id": "M7-T02",
+          "title": "Implement safe archive browser, offline catalogue and selective import",
+          "depends_on": [
+            "M7-T01"
+          ],
+          "acceptance_ids": []
+        },
+        {
+          "id": "M7-T03",
+          "title": "Integrate backup destinations, key recovery and retention",
+          "depends_on": [
+            "M7-T01"
+          ],
+          "acceptance_ids": []
+        },
+        {
+          "id": "M7-T04",
+          "title": "Implement replacement-machine/point-in-time restore and drills",
+          "depends_on": [
+            "M7-T02",
+            "M7-T03"
+          ],
+          "acceptance_ids": []
+        },
+        {
+          "id": "M7-T05",
+          "title": "Qualify corruption, crash and loss recovery",
+          "depends_on": [
+            "M7-T04"
+          ],
+          "acceptance_ids": [
+            "AC-069",
+            "AC-070",
+            "AC-071",
+            "AC-073",
+            "AC-074"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M8",
+      "title": "Ecosystem integration and stable release",
+      "release": "1.0.0",
+      "depends_on": [
+        "M7"
+      ],
+      "goals": [
+        "Finalize global lifecycle installation/update/uninstall and dashboard onboarding.",
+        "Integrate optional CANOPY and companions through versioned discovery APIs.",
+        "Qualify accessible UI, representative scale, full documentation and internal reuse."
+      ],
+      "exit_gates": [
+        "A clean install, upgrade, uninstall and recovery are demonstrated on declared platforms.",
+        "All advertised interfaces and requirements have executed release evidence or an explicit documented exclusion.",
+        "Optional companions can be absent without breaking core use.",
+        "Final performance/token claims cite actual runs and uncertainty."
+      ],
+      "tasks": [
+        {
+          "id": "M8-T01",
+          "title": "Implement verified release artifacts and lifecycle commands",
+          "depends_on": [],
+          "acceptance_ids": []
+        },
+        {
+          "id": "M8-T02",
+          "title": "Implement companion discovery/adapters and contract tests",
+          "depends_on": [
+            "M8-T01"
+          ],
+          "acceptance_ids": []
+        },
+        {
+          "id": "M8-T03",
+          "title": "Qualify accessibility, scalability and self-use",
+          "depends_on": [
+            "M8-T02"
+          ],
+          "acceptance_ids": []
+        },
+        {
+          "id": "M8-T04",
+          "title": "Finish user/agent docs, migration and incident runbooks",
+          "depends_on": [
+            "M8-T03"
+          ],
+          "acceptance_ids": []
+        },
+        {
+          "id": "M8-T05",
+          "title": "Audit full requirement ledger and release 1.0.0",
+          "depends_on": [
+            "M8-T04"
+          ],
+          "acceptance_ids": [
+            "AC-082",
+            "AC-085",
+            "AC-087",
+            "AC-091",
+            "AC-096"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "name": "WEAVE bootstrap",
+  "pack_version": "1.0.0",
+  "product_version": "0.0.0",
+  "prepared_date": "2026-12-01",
+  "repository": "https://github.com/Geeboh/WEAVE",
+  "entrypoint": "START_HERE.md",
+  "agent_instructions": "AGENTS.md",
+  "bootstrap_prompt": "prompts/bootstrap.md",
+  "requirements": "bootstrap/requirements.json",
+  "roadmap": "bootstrap/roadmap.json",
+  "status": "bootstrap/status.json",
+  "acceptance_specifications": "bootstrap/acceptance-cases.json",
+  "manifest": "bootstrap/manifest.json",
+  "validation_record": "docs/validation.md",
+  "brochure": "docs/WEAVE_Project_Overview.pdf",
+  "license_status": "owner_decision_pending",
+  "production_ready": false,
+  "native_lan_required": true,
+  "default_dashboard_url_pattern": "http://<server-LAN-IP>:8767"
+}

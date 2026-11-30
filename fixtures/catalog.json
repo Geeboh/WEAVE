@@ -1,0 +1,185 @@
+{
+  "schema_version": "1.0",
+  "fixtures": [
+    {
+      "path": "fixtures/valid/asset.json",
+      "schema": "contracts/asset.schema.json",
+      "valid": true
+    },
+    {
+      "path": "fixtures/invalid/asset.json",
+      "schema": "contracts/asset.schema.json",
+      "valid": false
+    },
+    {
+      "path": "fixtures/valid/operation.json",
+      "schema": "contracts/operation.schema.json",
+      "valid": true
+    },
+    {
+      "path": "fixtures/invalid/operation.json",
+      "schema": "contracts/operation.schema.json",
+      "valid": false
+    },
+    {
+      "path": "fixtures/valid/settings.json",
+      "schema": "contracts/settings.schema.json",
+      "valid": true
+    },
+    {
+      "path": "fixtures/invalid/settings.json",
+      "schema": "contracts/settings.schema.json",
+      "valid": false
+    },
+    {
+      "path": "fixtures/valid/standard.json",
+      "schema": "contracts/standard.schema.json",
+      "valid": true
+    },
+    {
+      "path": "fixtures/invalid/standard.json",
+      "schema": "contracts/standard.schema.json",
+      "valid": false
+    },
+    {
+      "path": "fixtures/valid/template.json",
+      "schema": "contracts/template.schema.json",
+      "valid": true
+    },
+    {
+      "path": "fixtures/invalid/template.json",
+      "schema": "contracts/template.schema.json",
+      "valid": false
+    },
+    {
+      "path": "fixtures/valid/harvest-job.json",
+      "schema": "contracts/harvest-job.schema.json",
+      "valid": true
+    },
+    {
+      "path": "fixtures/invalid/harvest-job.json",
+      "schema": "contracts/harvest-job.schema.json",
+      "valid": false
+    },
+    {
+      "path": "fixtures/valid/remediation-plan.json",
+      "schema": "contracts/remediation-plan.schema.json",
+      "valid": true
+    },
+    {
+      "path": "fixtures/invalid/remediation-plan.json",
+      "schema": "contracts/remediation-plan.schema.json",
+      "valid": false
+    },
+    {
+      "path": "fixtures/valid/agent-result.json",
+      "schema": "contracts/agent-result.schema.json",
+      "valid": true
+    },
+    {
+      "path": "fixtures/invalid/agent-result.json",
+      "schema": "contracts/agent-result.schema.json",
+      "valid": false
+    },
+    {
+      "path": "fixtures/valid/backup-manifest.json",
+      "schema": "contracts/backup-manifest.schema.json",
+      "valid": true
+    },
+    {
+      "path": "fixtures/invalid/backup-manifest.json",
+      "schema": "contracts/backup-manifest.schema.json",
+      "valid": false
+    },
+    {
+      "path": "fixtures/valid/diagnostic-event.json",
+      "schema": "contracts/diagnostic-event.schema.json",
+      "valid": true
+    },
+    {
+      "path": "fixtures/invalid/diagnostic-event.json",
+      "schema": "contracts/diagnostic-event.schema.json",
+      "valid": false
+    },
+    {
+      "path": "fixtures/valid/source-profile.json",
+      "schema": "contracts/source-profile.schema.json",
+      "valid": true
+    },
+    {
+      "path": "fixtures/invalid/source-profile.json",
+      "schema": "contracts/source-profile.schema.json",
+      "valid": false
+    },
+    {
+      "path": "config/profiles/code.json",
+      "schema": "contracts/source-profile.schema.json",
+      "valid": true
+    },
+    {
+      "path": "config/profiles/ui.json",
+      "schema": "contracts/source-profile.schema.json",
+      "valid": true
+    },
+    {
+      "path": "config/profiles/inventory.json",
+      "schema": "contracts/source-profile.schema.json",
+      "valid": true
+    },
+    {
+      "path": "config/profiles/docs.json",
+      "schema": "contracts/source-profile.schema.json",
+      "valid": true
+    },
+    {
+      "path": "config/profiles/workflow.json",
+      "schema": "contracts/source-profile.schema.json",
+      "valid": true
+    },
+    {
+      "path": "config/defaults.json",
+      "schema": "contracts/settings.schema.json",
+      "valid": true
+    },
+    {
+      "path": "standards/WEAVE-CORE-001.json",
+      "schema": "contracts/standard.schema.json",
+      "valid": true
+    },
+    {
+      "path": "standards/WEAVE-FP-001.json",
+      "schema": "contracts/standard.schema.json",
+      "valid": true
+    },
+    {
+      "path": "standards/WEAVE-VER-001.json",
+      "schema": "contracts/standard.schema.json",
+      "valid": true
+    },
+    {
+      "path": "standards/WEAVE-SEC-001.json",
+      "schema": "contracts/standard.schema.json",
+      "valid": true
+    },
+    {
+      "path": "standards/WEAVE-OMP-001.json",
+      "schema": "contracts/standard.schema.json",
+      "valid": true
+    },
+    {
+      "path": "fixtures/valid/agent-plan.json",
+      "schema": "contracts/agent-result.schema.json",
+      "valid": true
+    },
+    {
+      "path": "fixtures/valid/agent-job.json",
+      "schema": "contracts/agent-result.schema.json",
+      "valid": true
+    },
+    {
+      "path": "fixtures/invalid/agent-plan.json",
+      "schema": "contracts/agent-result.schema.json",
+      "valid": false
+    }
+  ]
+}

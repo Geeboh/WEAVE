@@ -1,0 +1,1072 @@
+{
+  "schema_version": "1.0",
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "title": "Token-first architecture",
+      "description": "Minimize total model tokens for equivalent successful work; include indexing, retrieval, planning, generation, repairs and failed reuse in the cost ledger.",
+      "origin": "user",
+      "milestone": "M2",
+      "spec": "docs/vision.md",
+      "acceptance_ids": [
+        "AC-001"
+      ]
+    },
+    {
+      "id": "REQ-002",
+      "title": "Reuse before creation",
+      "description": "Resolve a suitable verified asset before generating overlapping implementation; preserve a reason when a new implementation is needed.",
+      "origin": "user",
+      "milestone": "M2",
+      "spec": "docs/integrations.md",
+      "acceptance_ids": [
+        "AC-002"
+      ]
+    },
+    {
+      "id": "REQ-003",
+      "title": "Progressive disclosure",
+      "description": "Return compact IDs, contracts, compatibility evidence and action references before source; fetch only required excerpts.",
+      "origin": "recommendation",
+      "milestone": "M2",
+      "spec": "docs/integrations.md",
+      "acceptance_ids": [
+        "AC-003"
+      ]
+    },
+    {
+      "id": "REQ-004",
+      "title": "Deterministic work outside models",
+      "description": "Use local parsers, hashing, schemas, rendering, patches and validation for deterministic work; cache analyses by complete context.",
+      "origin": "recommendation",
+      "milestone": "M2",
+      "spec": "docs/architecture.md",
+      "acceptance_ids": [
+        "AC-004"
+      ]
+    },
+    {
+      "id": "REQ-005",
+      "title": "Unified interfaces",
+      "description": "Dashboard, CLI, REST, MCP and OMP invoke a shared operation service with consistent IDs, state and permission checks.",
+      "origin": "recommendation",
+      "milestone": "M2",
+      "spec": "docs/architecture.md",
+      "acceptance_ids": [
+        "AC-005"
+      ]
+    },
+    {
+      "id": "REQ-006",
+      "title": "Local-first modular architecture",
+      "description": "Provide a Rust modular monolith with SQLite/FTS5 and content-addressed objects; React/TypeScript dashboard; adapters for optional analyzers and providers.",
+      "origin": "recommendation",
+      "milestone": "M1",
+      "spec": "docs/architecture.md",
+      "acceptance_ids": [
+        "AC-006"
+      ]
+    },
+    {
+      "id": "REQ-007",
+      "title": "LAN dashboard",
+      "description": "Expose an authenticated LAN dashboard with configurable bind/advertised addresses, onboarding and a terminal URL/QR helper.",
+      "origin": "user",
+      "milestone": "M1",
+      "spec": "docs/dashboard-and-settings.md",
+      "acceptance_ids": [
+        "AC-007"
+      ]
+    },
+    {
+      "id": "REQ-008",
+      "title": "Browse and explore",
+      "description": "Offer overview, library/source explorer, asset details, standards, templates, graph, workshop, Sentinel, history, Vault and administration as capabilities become available.",
+      "origin": "user",
+      "milestone": "M1",
+      "spec": "docs/dashboard-and-settings.md",
+      "acceptance_ids": [
+        "AC-008"
+      ]
+    },
+    {
+      "id": "REQ-009",
+      "title": "Universal sort filter group",
+      "description": "Every collection-oriented view supports shared search, sort, filters, grouping, counts and saved-view semantics, including related graph tables and history.",
+      "origin": "user",
+      "milestone": "M1",
+      "spec": "docs/dashboard-and-settings.md",
+      "acceptance_ids": [
+        "AC-009"
+      ]
+    },
+    {
+      "id": "REQ-010",
+      "title": "Data-view ergonomics",
+      "description": "Support configurable columns, multi-sort, advanced predicates, pagination, bulk selection and export; persist preferences without forcing graphs into tabular geometry.",
+      "origin": "recommendation",
+      "milestone": "M1",
+      "spec": "docs/dashboard-and-settings.md",
+      "acceptance_ids": [
+        "AC-010"
+      ]
+    },
+    {
+      "id": "REQ-011",
+      "title": "Stars ratings and tags",
+      "description": "Provide stars, personal/aggregate ratings, tags and collection organization separately from objective verification evidence.",
+      "origin": "user",
+      "milestone": "M1",
+      "spec": "docs/dashboard-and-settings.md",
+      "acceptance_ids": [
+        "AC-011"
+      ]
+    },
+    {
+      "id": "REQ-012",
+      "title": "Separate human and AI comments",
+      "description": "Provide human discussion/instructions and separately attributed AI annotations with agent/model/version/time/evidence and confidence.",
+      "origin": "user",
+      "milestone": "M1",
+      "spec": "docs/dashboard-and-settings.md",
+      "acceptance_ids": [
+        "AC-012"
+      ]
+    },
+    {
+      "id": "REQ-013",
+      "title": "Reversible removal",
+      "description": "Support deprecation, archive, quarantine and soft removal; preserve consumers/lineage; permanent purge is a separate authorized operation.",
+      "origin": "user",
+      "milestone": "M1",
+      "spec": "docs/vault-and-recovery.md",
+      "acceptance_ids": [
+        "AC-013"
+      ]
+    },
+    {
+      "id": "REQ-014",
+      "title": "Source attribution",
+      "description": "Track source type/location, immutable revision, path/range, content hash, retrieval time, author evidence, license evidence and transformations.",
+      "origin": "user",
+      "milestone": "M1",
+      "spec": "docs/ingestion.md",
+      "acceptance_ids": [
+        "AC-014"
+      ]
+    },
+    {
+      "id": "REQ-015",
+      "title": "Immutable history and comparison",
+      "description": "Store immutable revisions, before/after differences, branches/tags, known-good marks and decision/evidence records.",
+      "origin": "user",
+      "milestone": "M1",
+      "spec": "docs/vault-and-recovery.md",
+      "acceptance_ids": [
+        "AC-015"
+      ]
+    },
+    {
+      "id": "REQ-016",
+      "title": "Rollback at three levels",
+      "description": "Support asset revision restore, WEAVE-managed project integration rollback and recovery from library bulk operations.",
+      "origin": "user",
+      "milestone": "M3",
+      "spec": "docs/vault-and-recovery.md",
+      "acceptance_ids": [
+        "AC-016"
+      ]
+    },
+    {
+      "id": "REQ-017",
+      "title": "Adoption and impact graph",
+      "description": "Track direct use, template generation, pinned revisions, consumers, standards references and downstream compatibility.",
+      "origin": "recommendation",
+      "milestone": "M3",
+      "spec": "docs/intelligence.md",
+      "acceptance_ids": [
+        "AC-017"
+      ]
+    },
+    {
+      "id": "REQ-018",
+      "title": "Coverage reporting",
+      "description": "Report examined, excluded, inaccessible, unsupported, failed and stale source units; index completeness is explicit.",
+      "origin": "recommendation",
+      "milestone": "M1",
+      "spec": "docs/ingestion.md",
+      "acceptance_ids": [
+        "AC-018"
+      ]
+    },
+    {
+      "id": "REQ-019",
+      "title": "Universal asset categories",
+      "description": "Represent functions, modules, entire features, HTML, CSS, SVG, text, Markdown, documents, workflows, configurations, schemas, tests and AI resources.",
+      "origin": "user",
+      "milestone": "M1",
+      "spec": "docs/ingestion.md",
+      "acceptance_ids": [
+        "AC-019"
+      ]
+    },
+    {
+      "id": "REQ-020",
+      "title": "Subsections and feature capsules",
+      "description": "Extract reusable sections and multi-file features with a minimal dependency closure, tests, contracts and integration instructions.",
+      "origin": "recommendation",
+      "milestone": "M4",
+      "spec": "docs/intelligence.md",
+      "acceptance_ids": [
+        "AC-020"
+      ]
+    },
+    {
+      "id": "REQ-021",
+      "title": "Local folder harvest",
+      "description": "Harvest a selected codebase or a recursive approved root; handle nested repositories and explicit symlink policy.",
+      "origin": "user",
+      "milestone": "M1",
+      "spec": "docs/ingestion.md",
+      "acceptance_ids": [
+        "AC-021"
+      ]
+    },
+    {
+      "id": "REQ-022",
+      "title": "Uploads and archives",
+      "description": "Accept uploaded files, project bundles, ZIP/TAR/7z via declared adapters and bounded nested archives.",
+      "origin": "user",
+      "milestone": "M4",
+      "spec": "docs/ingestion.md",
+      "acceptance_ids": [
+        "AC-022"
+      ]
+    },
+    {
+      "id": "REQ-023",
+      "title": "Git hosting and history",
+      "description": "Support GitHub and other Git adapters, authorized private repos, refs/paths, history, diffs, releases and incremental refresh.",
+      "origin": "user",
+      "milestone": "M4",
+      "spec": "docs/ingestion.md",
+      "acceptance_ids": [
+        "AC-023"
+      ]
+    },
+    {
+      "id": "REQ-024",
+      "title": "Webpage and site harvesting",
+      "description": "Support single pages, required resources and bounded site crawls, including authorized sessions through a dedicated adapter.",
+      "origin": "user",
+      "milestone": "M4",
+      "spec": "docs/ingestion.md",
+      "acceptance_ids": [
+        "AC-024"
+      ]
+    },
+    {
+      "id": "REQ-025",
+      "title": "Selective webpage extraction",
+      "description": "Allow independent HTML, CSS, scripts, SVG, media, fonts, metadata and content selection; HTML plus CSS with Content off removes retained editorial copy.",
+      "origin": "user",
+      "milestone": "M4",
+      "spec": "docs/ingestion.md",
+      "acceptance_ids": [
+        "AC-025"
+      ]
+    },
+    {
+      "id": "REQ-026",
+      "title": "Packages APIs and notebooks",
+      "description": "Provide extensible adapters for package registries/lockfiles, OpenAPI/JSON Schema, notebooks and documentation examples.",
+      "origin": "user",
+      "milestone": "M4",
+      "spec": "docs/ingestion.md",
+      "acceptance_ids": [
+        "AC-026"
+      ]
+    },
+    {
+      "id": "REQ-027",
+      "title": "Saved harvest profiles",
+      "description": "Provide code, UI, documentation, workflow, template, full-inventory and custom profiles with globs, types, refs, history/depth and licensing settings.",
+      "origin": "user",
+      "milestone": "M4",
+      "spec": "docs/ingestion.md",
+      "acceptance_ids": [
+        "AC-027"
+      ]
+    },
+    {
+      "id": "REQ-028",
+      "title": "Incremental resumable jobs",
+      "description": "Provide dry run, watch mode, event/poll schedules, since-revision, cancellation, resume, deduplication and bounded resource budgets.",
+      "origin": "recommendation",
+      "milestone": "M1",
+      "spec": "docs/ingestion.md",
+      "acceptance_ids": [
+        "AC-028"
+      ]
+    },
+    {
+      "id": "REQ-029",
+      "title": "Trust separation",
+      "description": "Keep discovered/extracted/candidate assets separate from approved reusable releases; never auto-trust harvested text or executable files.",
+      "origin": "recommendation",
+      "milestone": "M1",
+      "spec": "docs/security-and-trust.md",
+      "acceptance_ids": [
+        "AC-029"
+      ]
+    },
+    {
+      "id": "REQ-030",
+      "title": "License and secret handling",
+      "description": "Track license uncertainty and obligations; detect/redact secrets before indexing/export/model use; preserve provenance without exposing credentials.",
+      "origin": "recommendation",
+      "milestone": "M1",
+      "spec": "docs/security-and-trust.md",
+      "acceptance_ids": [
+        "AC-030"
+      ]
+    },
+    {
+      "id": "REQ-031",
+      "title": "Tree-sitter structural parsing",
+      "description": "Use versioned Tree-sitter grammar adapters for incremental syntax trees, ranges and fingerprints; degraded parsing is visible.",
+      "origin": "user",
+      "milestone": "M2",
+      "spec": "docs/intelligence.md",
+      "acceptance_ids": [
+        "AC-031"
+      ]
+    },
+    {
+      "id": "REQ-032",
+      "title": "Structural matching and rewriting",
+      "description": "Use ast-grep or equivalent adapters for pattern matching and scoped syntax rewrites; compare source hashes before application.",
+      "origin": "user",
+      "milestone": "M3",
+      "spec": "docs/intelligence.md",
+      "acceptance_ids": [
+        "AC-032"
+      ]
+    },
+    {
+      "id": "REQ-033",
+      "title": "Symbols types and references",
+      "description": "Integrate SCIP/LSP/language tooling for resolved definitions, references, types and call edges with language-specific coverage.",
+      "origin": "user",
+      "milestone": "M4",
+      "spec": "docs/intelligence.md",
+      "acceptance_ids": [
+        "AC-033"
+      ]
+    },
+    {
+      "id": "REQ-034",
+      "title": "Separate graph representations",
+      "description": "Link AST, call/dependency/control/data-flow graphs, CPG and asset knowledge graph with stable IDs and evidence instead of conflating them.",
+      "origin": "user",
+      "milestone": "M4",
+      "spec": "docs/intelligence.md",
+      "acceptance_ids": [
+        "AC-034"
+      ]
+    },
+    {
+      "id": "REQ-035",
+      "title": "Duplicate detection",
+      "description": "Combine exact hashes, normalized syntax fingerprints, structure, semantics, contracts and differential tests to find candidate families.",
+      "origin": "recommendation",
+      "milestone": "M2",
+      "spec": "docs/intelligence.md",
+      "acceptance_ids": [
+        "AC-035"
+      ]
+    },
+    {
+      "id": "REQ-036",
+      "title": "Dependency closure and effects",
+      "description": "Calculate extraction boundaries including imports, globals, runtime resources, dynamic resolution and explicit effect dependencies.",
+      "origin": "user",
+      "milestone": "M4",
+      "spec": "docs/functional-programming.md",
+      "acceptance_ids": [
+        "AC-036"
+      ]
+    },
+    {
+      "id": "REQ-037",
+      "title": "Graph explorer",
+      "description": "Provide expand/collapse, typed edge filters, group views, revision comparison, upstream/downstream traces and graph export.",
+      "origin": "recommendation",
+      "milestone": "M4",
+      "spec": "docs/dashboard-and-settings.md",
+      "acceptance_ids": [
+        "AC-037"
+      ]
+    },
+    {
+      "id": "REQ-038",
+      "title": "Functional admission contract",
+      "description": "All promoted reusable code adheres to applicable FP principles: deterministic pure core, immutable public data, explicit inputs/errors, composability and isolated effects.",
+      "origin": "user",
+      "milestone": "M2",
+      "spec": "docs/functional-programming.md",
+      "acceptance_ids": [
+        "AC-038"
+      ]
+    },
+    {
+      "id": "REQ-039",
+      "title": "Functionalize without source mutation",
+      "description": "Preserve the original; generate decomposed pure-core/effect-boundary candidates with lineage and behavior checks.",
+      "origin": "user",
+      "milestone": "M5",
+      "spec": "docs/functional-programming.md",
+      "acceptance_ids": [
+        "AC-039"
+      ]
+    },
+    {
+      "id": "REQ-040",
+      "title": "No false purity or atomicity guarantee",
+      "description": "Do not claim that FP, AST checks or passing tests prove complete security or transaction atomicity; record verification scope.",
+      "origin": "recommendation",
+      "milestone": "M2",
+      "spec": "docs/functional-programming.md",
+      "acceptance_ids": [
+        "AC-040"
+      ]
+    },
+    {
+      "id": "REQ-041",
+      "title": "Reusable verification contracts",
+      "description": "Version types/schemas, invariants, preconditions, error semantics, edge cases, resource bounds and cross-language fixtures with each curated capability.",
+      "origin": "recommendation",
+      "milestone": "M2",
+      "spec": "docs/functional-programming.md",
+      "acceptance_ids": [
+        "AC-041"
+      ]
+    },
+    {
+      "id": "REQ-042",
+      "title": "One-click workshop",
+      "description": "Provide clean, simplify, optimize, modernize, harden and extract as versioned jobs with diffs, reasons and verification.",
+      "origin": "user",
+      "milestone": "M5",
+      "spec": "docs/evolution-and-security.md",
+      "acceptance_ids": [
+        "AC-042"
+      ]
+    },
+    {
+      "id": "REQ-043",
+      "title": "Measured optimization",
+      "description": "Require relevant benchmark evidence before calling an implementation faster or lower-memory; keep readability and other tradeoffs.",
+      "origin": "user",
+      "milestone": "M5",
+      "spec": "docs/evolution-and-security.md",
+      "acceptance_ids": [
+        "AC-043"
+      ]
+    },
+    {
+      "id": "REQ-044",
+      "title": "Language conversion",
+      "description": "Offer faithful, idiomatic and optimized ports with dependency manifests, semantic differences, contracts and experimental status where unverified.",
+      "origin": "user",
+      "milestone": "M5",
+      "spec": "docs/functional-programming.md",
+      "acceptance_ids": [
+        "AC-044"
+      ]
+    },
+    {
+      "id": "REQ-045",
+      "title": "Convert to template",
+      "description": "Turn code, web assets, text, Markdown, config, workflows and whole features into reusable parameterized assets.",
+      "origin": "user",
+      "milestone": "M3",
+      "spec": "docs/templates-and-standards.md",
+      "acceptance_ids": [
+        "AC-045"
+      ]
+    },
+    {
+      "id": "REQ-046",
+      "title": "Documented schema placeholders",
+      "description": "Use JSON Schema for typed inputs, descriptions, examples, required/optional values, defaults, constraints and conditional options understandable by OMP.",
+      "origin": "user",
+      "milestone": "M3",
+      "spec": "docs/templates-and-standards.md",
+      "acceptance_ids": [
+        "AC-046"
+      ]
+    },
+    {
+      "id": "REQ-047",
+      "title": "Parameter classification",
+      "description": "Parameterize project identity/configuration; preserve algorithmic invariants; derive computed values and use secret references rather than copied secrets.",
+      "origin": "recommendation",
+      "milestone": "M3",
+      "spec": "docs/templates-and-standards.md",
+      "acceptance_ids": [
+        "AC-047"
+      ]
+    },
+    {
+      "id": "REQ-048",
+      "title": "Safe deterministic rendering",
+      "description": "Use typed configuration/AST rewrites where possible and context-aware encoding; prohibit unsafe executable substitution; pin inputs/dependencies.",
+      "origin": "recommendation",
+      "milestone": "M3",
+      "spec": "docs/templates-and-standards.md",
+      "acceptance_ids": [
+        "AC-048"
+      ]
+    },
+    {
+      "id": "REQ-049",
+      "title": "Template lifecycle",
+      "description": "Support schema-generated forms, presets, reverse templating, lineaged instantiation, regeneration, three-way comparison and rollback.",
+      "origin": "user",
+      "milestone": "M3",
+      "spec": "docs/templates-and-standards.md",
+      "acceptance_ids": [
+        "AC-049"
+      ]
+    },
+    {
+      "id": "REQ-050",
+      "title": "Standards as assets",
+      "description": "Flag/promote vetted assets as versioned standards with scope, requirements, tests, golden implementations, owners and deprecation policy.",
+      "origin": "user",
+      "milestone": "M3",
+      "spec": "docs/templates-and-standards.md",
+      "acceptance_ids": [
+        "AC-050"
+      ]
+    },
+    {
+      "id": "REQ-051",
+      "title": "Standard inheritance and exceptions",
+      "description": "Provide global/ecosystem/project applicability, stricter local rules, explicit scoped exceptions, expiration and effective-policy views.",
+      "origin": "user",
+      "milestone": "M3",
+      "spec": "docs/templates-and-standards.md",
+      "acceptance_ids": [
+        "AC-051"
+      ]
+    },
+    {
+      "id": "REQ-052",
+      "title": "OMP plugin release standard",
+      "description": "Require simple one-line install/update/uninstall, clear human instructions and runnable quickstart; online-runnable demo is optional where feasible.",
+      "origin": "user",
+      "milestone": "M3",
+      "spec": "docs/templates-and-standards.md",
+      "acceptance_ids": [
+        "AC-052"
+      ]
+    },
+    {
+      "id": "REQ-053",
+      "title": "Standard packs and drift",
+      "description": "Compose project starters from approved templates/standards, detect drift and prepare migration/remediation patches.",
+      "origin": "recommendation",
+      "milestone": "M3",
+      "spec": "docs/templates-and-standards.md",
+      "acceptance_ids": [
+        "AC-053"
+      ]
+    },
+    {
+      "id": "REQ-054",
+      "title": "Assess a codebase",
+      "description": "Read-only assessment maps codebase capabilities to relevant library assets/standards and shows duplicates, missing coverage and quality gaps.",
+      "origin": "user",
+      "milestone": "M2",
+      "spec": "docs/integrations.md",
+      "acceptance_ids": [
+        "AC-054"
+      ]
+    },
+    {
+      "id": "REQ-055",
+      "title": "Reconcile and remediation plan",
+      "description": "Update-from-library compares context-appropriate implementations and produces prioritized compatibility/risk/benefit/recovery plans.",
+      "origin": "user",
+      "milestone": "M3",
+      "spec": "docs/integrations.md",
+      "acceptance_ids": [
+        "AC-055"
+      ]
+    },
+    {
+      "id": "REQ-056",
+      "title": "Controlled integration apply",
+      "description": "Stage plans in isolated worktrees/equivalent staging, validate base hashes, run checks, show diffs and apply within granted scope.",
+      "origin": "user",
+      "milestone": "M3",
+      "spec": "docs/security-and-trust.md",
+      "acceptance_ids": [
+        "AC-056"
+      ]
+    },
+    {
+      "id": "REQ-057",
+      "title": "OMP commands and tool schemas",
+      "description": "Expose harvest/find/assess/reconcile/plan/apply/verify/rollback/status/reuse-first plus template/schema operations using typed inputs.",
+      "origin": "user",
+      "milestone": "M2",
+      "spec": "docs/integrations.md",
+      "acceptance_ids": [
+        "AC-057"
+      ]
+    },
+    {
+      "id": "REQ-058",
+      "title": "Context and budget profiles",
+      "description": "Provide planner/implementer/verifier/documenter profiles, result limits, max response tokens, batched requests, cursors and evidence handles.",
+      "origin": "recommendation",
+      "milestone": "M2",
+      "spec": "docs/integrations.md",
+      "acceptance_ids": [
+        "AC-058"
+      ]
+    },
+    {
+      "id": "REQ-059",
+      "title": "Reuse policy modes",
+      "description": "Provide advisory, reuse-first and strict modes; strict requires a recorded exception/reason for overlapping new implementation.",
+      "origin": "user",
+      "milestone": "M2",
+      "spec": "docs/integrations.md",
+      "acceptance_ids": [
+        "AC-059"
+      ]
+    },
+    {
+      "id": "REQ-060",
+      "title": "Impact metrics",
+      "description": "Measure successful reuse, lookup cost, failed adoptions, duplicates prevented, standards coverage and useful work per 1000 tokens.",
+      "origin": "recommendation",
+      "milestone": "M2",
+      "spec": "docs/vision.md",
+      "acceptance_ids": [
+        "AC-060"
+      ]
+    },
+    {
+      "id": "REQ-061",
+      "title": "Continuous library evolution",
+      "description": "Challenge canonical assets against newer/cleaner/faster/clearer examples, human feedback and real use outcomes.",
+      "origin": "user",
+      "milestone": "M6",
+      "spec": "docs/evolution-and-security.md",
+      "acceptance_ids": [
+        "AC-061"
+      ]
+    },
+    {
+      "id": "REQ-062",
+      "title": "Contextual best variants",
+      "description": "Maintain separate Pareto-appropriate variants for speed, memory, simplicity, portability, security and compatibility.",
+      "origin": "recommendation",
+      "milestone": "M6",
+      "spec": "docs/evolution-and-security.md",
+      "acceptance_ids": [
+        "AC-062"
+      ]
+    },
+    {
+      "id": "REQ-063",
+      "title": "Merge recombine compose",
+      "description": "Support merge, recombine, generalize, specialize, decompose, compose, unify and transplant as typed synthesis operations.",
+      "origin": "user",
+      "milestone": "M6",
+      "spec": "docs/evolution-and-security.md",
+      "acceptance_ids": [
+        "AC-063"
+      ]
+    },
+    {
+      "id": "REQ-064",
+      "title": "Evolution ledger and gap map",
+      "description": "Record accepted/rejected experiments, why they failed, unresolved capability gaps and challenge-bench outcomes.",
+      "origin": "recommendation",
+      "milestone": "M6",
+      "spec": "docs/evolution-and-security.md",
+      "acceptance_ids": [
+        "AC-064"
+      ]
+    },
+    {
+      "id": "REQ-065",
+      "title": "Scheduled Sentinel scans",
+      "description": "Scan source/dependencies/secrets/licenses/quality and standards on change, schedules and relevant vulnerability intelligence.",
+      "origin": "user",
+      "milestone": "M6",
+      "spec": "docs/evolution-and-security.md",
+      "acceptance_ids": [
+        "AC-065"
+      ]
+    },
+    {
+      "id": "REQ-066",
+      "title": "Automatic repair candidates",
+      "description": "Generate isolated remediation candidates and security regressions with compatibility, FP, resource and standards gates.",
+      "origin": "user",
+      "milestone": "M6",
+      "spec": "docs/evolution-and-security.md",
+      "acceptance_ids": [
+        "AC-066"
+      ]
+    },
+    {
+      "id": "REQ-067",
+      "title": "Bounded remediation autonomy",
+      "description": "Support observe, propose, allowlisted verified autopromotion and opted-in controlled deployment; approval policy is explicit and scoped.",
+      "origin": "user",
+      "milestone": "M6",
+      "spec": "docs/security-and-trust.md",
+      "acceptance_ids": [
+        "AC-067"
+      ]
+    },
+    {
+      "id": "REQ-068",
+      "title": "Quarantine and trusted recovery",
+      "description": "Quarantine uncertain candidates and revoked versions; rollback may not restore a known compromised revision as trusted.",
+      "origin": "recommendation",
+      "milestone": "M6",
+      "spec": "docs/vault-and-recovery.md",
+      "acceptance_ids": [
+        "AC-068"
+      ]
+    },
+    {
+      "id": "REQ-069",
+      "title": "Export reusable packs",
+      "description": "Export assets, templates, standards, capsules, project dependency sets or complete snapshots/deltas with documented versioned manifests.",
+      "origin": "user",
+      "milestone": "M7",
+      "spec": "docs/vault-and-recovery.md",
+      "acceptance_ids": [
+        "AC-069"
+      ]
+    },
+    {
+      "id": "REQ-070",
+      "title": "Archive knowledge and offline catalogue",
+      "description": "Archive reasoning, decisions, tests, benchmarks, comments/ratings, lineage and readable source; offer an offline HTML catalogue.",
+      "origin": "user",
+      "milestone": "M7",
+      "spec": "docs/vault-and-recovery.md",
+      "acceptance_ids": [
+        "AC-070"
+      ]
+    },
+    {
+      "id": "REQ-071",
+      "title": "Safe import and selective merge",
+      "description": "Inspect/compare packs before import; validate paths/hashes/schema/signatures and apply explicit ID/revision conflict rules transactionally.",
+      "origin": "recommendation",
+      "milestone": "M7",
+      "spec": "docs/vault-and-recovery.md",
+      "acceptance_ids": [
+        "AC-071"
+      ]
+    },
+    {
+      "id": "REQ-072",
+      "title": "Backup from first persistence",
+      "description": "Create consistent backups of metadata, immutable objects, settings, users, policies, standards and provenance from M1.",
+      "origin": "user",
+      "milestone": "M1",
+      "spec": "docs/vault-and-recovery.md",
+      "acceptance_ids": [
+        "AC-072"
+      ]
+    },
+    {
+      "id": "REQ-073",
+      "title": "Backup destinations and policy",
+      "description": "Support configurable local/LAN/removable/cloud adapters, schedule, retention, encryption, key recovery, integrity and protected copies.",
+      "origin": "user",
+      "milestone": "M7",
+      "spec": "docs/vault-and-recovery.md",
+      "acceptance_ids": [
+        "AC-073"
+      ]
+    },
+    {
+      "id": "REQ-074",
+      "title": "Selective full and point-in-time restore",
+      "description": "Support asset/collection recovery, full replacement-machine restore and retained recovery points with a dry-run restore plan.",
+      "origin": "user",
+      "milestone": "M7",
+      "spec": "docs/vault-and-recovery.md",
+      "acceptance_ids": [
+        "AC-074"
+      ]
+    },
+    {
+      "id": "REQ-075",
+      "title": "Recovery drills and health",
+      "description": "Run isolated test restores and validate DB/object/relationship integrity, user settings, standards and API behavior; track RPO/RTO targets vs observations.",
+      "origin": "recommendation",
+      "milestone": "M1",
+      "spec": "docs/vault-and-recovery.md",
+      "acceptance_ids": [
+        "AC-075"
+      ]
+    },
+    {
+      "id": "REQ-076",
+      "title": "Structured diagnostic logging",
+      "description": "Every job logs init/configuration/stages/timings/progress/errors/retries/cancellation/shutdown with redaction and correlation IDs.",
+      "origin": "user",
+      "milestone": "M1",
+      "spec": "docs/integrations.md",
+      "acceptance_ids": [
+        "AC-076"
+      ]
+    },
+    {
+      "id": "REQ-077",
+      "title": "Diagnostic ZIP self-analysis",
+      "description": "Inspect diagnostic ZIPs without extracting to disk, parse bounded JSONL, correlate runs/timestamps, detect anomalies and compare versions in a readable report.",
+      "origin": "user",
+      "milestone": "M3",
+      "spec": "docs/integrations.md",
+      "acceptance_ids": [
+        "AC-077"
+      ]
+    },
+    {
+      "id": "REQ-078",
+      "title": "Doctor and fix",
+      "description": "Provide administration/CLI doctor, reproducible troubleshooting bundles and explicit scoped repair plans with dry run.",
+      "origin": "recommendation",
+      "milestone": "M1",
+      "spec": "docs/dashboard-and-settings.md",
+      "acceptance_ids": [
+        "AC-078"
+      ]
+    },
+    {
+      "id": "REQ-079",
+      "title": "Global project and source settings",
+      "description": "Use typed defaults, global/project/source overrides with effective-value/origin display and controlled environment/CLI overrides.",
+      "origin": "user",
+      "milestone": "M1",
+      "spec": "docs/dashboard-and-settings.md",
+      "acceptance_ids": [
+        "AC-079"
+      ]
+    },
+    {
+      "id": "REQ-080",
+      "title": "Reset inheritance at every level",
+      "description": "Restore inheritance per control, per section, per project and all project overrides; preview impacts and retain audit/undo.",
+      "origin": "user",
+      "milestone": "M1",
+      "spec": "docs/dashboard-and-settings.md",
+      "acceptance_ids": [
+        "AC-080"
+      ]
+    },
+    {
+      "id": "REQ-081",
+      "title": "Allowed-root filesystem picker",
+      "description": "Let users browse a remote filesystem from the dashboard within configured base folders and import/register a project.",
+      "origin": "recommendation",
+      "milestone": "M1",
+      "spec": "docs/dashboard-and-settings.md",
+      "acceptance_ids": [
+        "AC-081"
+      ]
+    },
+    {
+      "id": "REQ-082",
+      "title": "Installation and lifecycle usability",
+      "description": "Provide one global install and simple update/uninstall, first-run onboarding, dashboard update notice, clear prerequisites and managed-data retention choices.",
+      "origin": "recommendation",
+      "milestone": "M8",
+      "spec": "docs/dashboard-and-settings.md",
+      "acceptance_ids": [
+        "AC-082"
+      ]
+    },
+    {
+      "id": "REQ-083",
+      "title": "Access controls and privacy",
+      "description": "Provide authenticated LAN sessions, scoped API keys/roles, CSRF/origin protections, secret references and source-to-model policy.",
+      "origin": "recommendation",
+      "milestone": "M1",
+      "spec": "docs/security-and-trust.md",
+      "acceptance_ids": [
+        "AC-083"
+      ]
+    },
+    {
+      "id": "REQ-084",
+      "title": "Safe task execution",
+      "description": "Run harvested tests/builds and generated candidates in resource-limited isolated environments with explicit file/network/process capabilities.",
+      "origin": "recommendation",
+      "milestone": "M3",
+      "spec": "docs/security-and-trust.md",
+      "acceptance_ids": [
+        "AC-084"
+      ]
+    },
+    {
+      "id": "REQ-085",
+      "title": "Optional ecosystem integration",
+      "description": "Expose capability discovery, versioned APIs/events and health to CANOPY; connect NOESIS/FAR/Documenter/Embercache without making them prerequisites.",
+      "origin": "recommendation",
+      "milestone": "M8",
+      "spec": "docs/integrations.md",
+      "acceptance_ids": [
+        "AC-085"
+      ]
+    },
+    {
+      "id": "REQ-086",
+      "title": "Project overview and adoption status",
+      "description": "Show project owner/location/repo/state/revision/last scan, adoption/standards counts, footprint and growth with evidence timestamps.",
+      "origin": "recommendation",
+      "milestone": "M1",
+      "spec": "docs/dashboard-and-settings.md",
+      "acceptance_ids": [
+        "AC-086"
+      ]
+    },
+    {
+      "id": "REQ-087",
+      "title": "Performance and accessibility",
+      "description": "Bound browser payloads and graph neighborhoods, support keyboard navigation/responsive layouts and test representative catalogue scale.",
+      "origin": "recommendation",
+      "milestone": "M8",
+      "spec": "docs/dashboard-and-settings.md",
+      "acceptance_ids": [
+        "AC-087"
+      ]
+    },
+    {
+      "id": "REQ-088",
+      "title": "Unified operation lifecycle",
+      "description": "Use typed job inputs, preview, progress, cancellation/resume, event history, verification and rollback references consistently.",
+      "origin": "recommendation",
+      "milestone": "M1",
+      "spec": "docs/architecture.md",
+      "acceptance_ids": [
+        "AC-088"
+      ]
+    },
+    {
+      "id": "REQ-089",
+      "title": "Portable identity and manifests",
+      "description": "Use stable asset/revision/source/job IDs, schema versions, content hashes and migrations; keep canonical records independent of analyzer/provider internals.",
+      "origin": "recommendation",
+      "milestone": "M1",
+      "spec": "docs/architecture.md",
+      "acceptance_ids": [
+        "AC-089"
+      ]
+    },
+    {
+      "id": "REQ-090",
+      "title": "Budget-aware autonomous work",
+      "description": "Bound background scanning, evolution, embedding/model use, retries, storage and response sizes by global/project policies.",
+      "origin": "recommendation",
+      "milestone": "M6",
+      "spec": "docs/evolution-and-security.md",
+      "acceptance_ids": [
+        "AC-090"
+      ]
+    },
+    {
+      "id": "REQ-091",
+      "title": "Self-use acceptance",
+      "description": "WEAVE should inventory/reuse its own utilities, dashboard components, settings, diagnostics and release templates as capabilities mature.",
+      "origin": "recommendation",
+      "milestone": "M8",
+      "spec": "docs/vision.md",
+      "acceptance_ids": [
+        "AC-091"
+      ]
+    },
+    {
+      "id": "REQ-092",
+      "title": "Git and release discipline",
+      "description": "Preserve user changes, use scoped branches/commits, pin artifacts and run gates before tag/release; record runtime feature truth.",
+      "origin": "recommendation",
+      "milestone": "M0",
+      "spec": "docs/roadmap.md",
+      "acceptance_ids": [
+        "AC-092"
+      ]
+    },
+    {
+      "id": "REQ-093",
+      "title": "Human-centered documentation",
+      "description": "Provide concise setup, examples, reference, troubleshooting, agent bootstrap/continue/resume/release prompts and exact next tasks.",
+      "origin": "user",
+      "milestone": "M0",
+      "spec": "docs/roadmap.md",
+      "acceptance_ids": [
+        "AC-093"
+      ]
+    },
+    {
+      "id": "REQ-094",
+      "title": "Version-pinned single-script lifecycle",
+      "description": "Provide a POSIX install.sh supporting install, update, uninstall and rollback using a version-pinned release URL and managed user prefix; stage verified artifacts and preserve data.",
+      "origin": "user",
+      "milestone": "M1",
+      "spec": "docs/dashboard-and-settings.md",
+      "acceptance_ids": [
+        "AC-094"
+      ]
+    },
+    {
+      "id": "REQ-095",
+      "title": "Progress-driven project brochure",
+      "description": "Maintain a reproducible three-page promotional PDF and content source including M0\u2013M8 roadmap and a current-stage marker derived from authoritative status.",
+      "origin": "user",
+      "milestone": "M0",
+      "spec": "docs/roadmap.md",
+      "acceptance_ids": [
+        "AC-095"
+      ]
+    },
+    {
+      "id": "REQ-096",
+      "title": "Evidence-based documentation upkeep",
+      "description": "Keep public overview and progress documentation aligned with committed evidence; scheduled review may update narrow documentation/status assets only within its configured authority.",
+      "origin": "user",
+      "milestone": "M8",
+      "spec": "docs/integrations.md",
+      "acceptance_ids": [
+        "AC-096"
+      ]
+    },
+    {
+      "id": "REQ-097",
+      "title": "Native LAN access including first run",
+      "description": "The default server binds 0.0.0.0:8767 and exposes the setup shell directly to another LAN host; no SSH tunnel, proxy or local-only bootstrap is required. Owner claim uses a one-time code and pre-claim data APIs deny access.",
+      "origin": "user",
+      "milestone": "M1",
+      "spec": "docs/dashboard-and-settings.md",
+      "acceptance_ids": [
+        "AC-097"
+      ]
+    }
+  ]
+}

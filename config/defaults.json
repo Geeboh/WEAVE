@@ -1,0 +1,166 @@
+{
+  "schema_version": "1.0",
+  "scope": "global",
+  "profile_name": "default",
+  "inherits": null,
+  "server": {
+    "listen_host": "0.0.0.0",
+    "port": 8767,
+    "bootstrap_host": "0.0.0.0",
+    "authentication": "required",
+    "tls": "disabled_on_trusted_lan",
+    "onboarding_required": true,
+    "qr_code": true,
+    "session_minutes": 60,
+    "setup_code_required": true,
+    "public_library_before_setup": false
+  },
+  "storage": {
+    "data_directory": "~/.local/share/weave/data",
+    "database": "sqlite",
+    "objects": "content_addressed",
+    "fts_enabled": true,
+    "vector_search": "disabled",
+    "source_roots": [],
+    "follow_symlinks": false
+  },
+  "ingestion": {
+    "default_profile": "profile:code",
+    "watch": false,
+    "reconcile_interval_minutes": 60,
+    "keep_unapproved_candidates": true,
+    "unsupported_format": "metadata_only",
+    "source_write_access": false
+  },
+  "agent": {
+    "reuse_policy": "reuse_first",
+    "max_results": 3,
+    "max_payload_bytes": 6144,
+    "max_output_tokens": 1200,
+    "require_exact_token_budget": false,
+    "default_source_disclosure": "references_only",
+    "cache_enabled": true,
+    "cache_ttl_seconds": 3600,
+    "negative_cache_ttl_seconds": 120,
+    "on_unavailable": "report_and_continue",
+    "record_reuse_outcomes": true
+  },
+  "analysis": {
+    "tier": "syntax",
+    "max_workers": 2,
+    "max_memory_mb": 1024,
+    "deep_analysis_on_demand": true,
+    "embedding_provider": null,
+    "parser_timeout_seconds": 30,
+    "analyzer_version_pinning": true
+  },
+  "functional": {
+    "required_for_promoted_code": true,
+    "effect_adapters_allowed": true,
+    "require_explicit_effects": true,
+    "require_contract_tests": true,
+    "purity_from_syntax_only": false
+  },
+  "standards": {
+    "mandatory": [
+      "WEAVE-CORE-001",
+      "WEAVE-FP-001",
+      "WEAVE-VER-001",
+      "WEAVE-SEC-001"
+    ],
+    "recommended": [
+      "WEAVE-OMP-001"
+    ],
+    "allow_weaker_inherited_rules": false,
+    "exception_requires_reason_and_expiry": true,
+    "drift_scan_hours": 24
+  },
+  "templates": {
+    "default_resolution": "explicit_effective_parameters",
+    "use_typed_or_ast_for_code": true,
+    "allow_secret_literals": false,
+    "preserve_user_edits": true,
+    "default_merge_policy": "create_only"
+  },
+  "sentinel": {
+    "autonomy": "candidate",
+    "scan_on_change": true,
+    "incremental_scan_hours": 24,
+    "full_scan_days": 7,
+    "critical_advisory_scan": true,
+    "fix_allowlist": [],
+    "human_review_categories": [
+      "cryptography",
+      "authentication",
+      "permissions",
+      "deserialization",
+      "public_api"
+    ],
+    "require_current_evidence": true
+  },
+  "evolution": {
+    "mode": "candidate",
+    "max_candidates_per_asset": 3,
+    "retain_variants": true,
+    "benchmark_repetitions": 5,
+    "min_improvement_percent": 5,
+    "model_token_budget_per_day": 0,
+    "compute_minutes_per_day": 30
+  },
+  "backup": {
+    "enabled": true,
+    "incremental_hours": 24,
+    "full_checkpoint_days": 7,
+    "retention_days": 90,
+    "restore_test_days": 30,
+    "encrypt": true,
+    "destinations": [],
+    "require_separate_failure_domain": true,
+    "preserve_security_blocks_on_restore": true
+  },
+  "privacy": {
+    "external_models": "disabled",
+    "telemetry": "off",
+    "secrets": "references_only",
+    "comments_as_instructions": false,
+    "web_text_retention": "selected_categories_only"
+  },
+  "jobs": {
+    "max_runtime_seconds": 900,
+    "max_network_bytes": 104857600,
+    "max_archive_expansion_bytes": 536870912,
+    "approval_expiry_minutes": 60,
+    "dry_run_supported": true
+  },
+  "ui": {
+    "theme": "system",
+    "page_size": 50,
+    "saved_views": true,
+    "all_data_views_sort_filter_group": true,
+    "bulk_actions": true,
+    "graph_max_nodes": 200,
+    "default_tab": "overview"
+  },
+  "diagnostics": {
+    "level": "info",
+    "format": "jsonl",
+    "retention_days": 30,
+    "max_bundle_bytes": 67108864,
+    "redact_secrets": true,
+    "zip_self_analysis": true,
+    "raw_source_default": false
+  },
+  "integrations": {
+    "mcp": true,
+    "rest": true,
+    "omp": true,
+    "canopy_discovery": true,
+    "optional_services_required": false
+  },
+  "retention": {
+    "candidate_days": 90,
+    "history_days": null,
+    "soft_delete_days": 30,
+    "purge_requires_explicit_authorization": true
+  }
+}

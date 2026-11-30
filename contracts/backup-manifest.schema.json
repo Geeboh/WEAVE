@@ -1,0 +1,271 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://weave.local/schemas/backup-manifest.schema.json",
+  "title": "WEAVE consistent backup manifest",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "backup_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]{0,255}$"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "full",
+        "incremental"
+      ]
+    },
+    "parent_backup_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "product_version": {
+      "type": "string"
+    },
+    "database_schema_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "checkpoint": {
+      "type": "object",
+      "properties": {
+        "database_digest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "catalogue_high_water": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "object_manifest_digest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "journal_position": {
+          "type": "string"
+        },
+        "consistency": {
+          "const": "transactional_snapshot"
+        }
+      },
+      "required": [
+        "database_digest",
+        "catalogue_high_water",
+        "object_manifest_digest",
+        "journal_position",
+        "consistency"
+      ],
+      "additionalProperties": false
+    },
+    "objects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "digest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "size_bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "present_in": {
+            "type": "string",
+            "enum": [
+              "this_backup",
+              "ancestor"
+            ]
+          }
+        },
+        "required": [
+          "digest",
+          "size_bytes",
+          "present_in"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "included": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "catalogue",
+          "objects",
+          "history",
+          "standards",
+          "templates",
+          "annotations",
+          "permissions",
+          "config",
+          "integration_state",
+          "evidence",
+          "audit",
+          "indexes",
+          "secret_references"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "exclusions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 0
+    },
+    "encryption": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "provider": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "key_reference": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "key_material_embedded": {
+          "const": false
+        }
+      },
+      "required": [
+        "enabled",
+        "provider",
+        "key_reference",
+        "key_material_embedded"
+      ],
+      "additionalProperties": false
+    },
+    "integrity": {
+      "type": "object",
+      "properties": {
+        "manifest_digest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "signature_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "manifest_digest",
+        "signature_ref"
+      ],
+      "additionalProperties": false
+    },
+    "restore": {
+      "type": "object",
+      "properties": {
+        "minimum_reader_version": {
+          "type": "string"
+        },
+        "required_ancestors": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]{0,255}$"
+          },
+          "minItems": 0
+        },
+        "secrets_required": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 0
+        },
+        "validation_report_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "last_tested_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "minimum_reader_version",
+        "required_ancestors",
+        "secrets_required",
+        "validation_report_ref",
+        "last_tested_at"
+      ],
+      "additionalProperties": false
+    },
+    "security": {
+      "type": "object",
+      "properties": {
+        "trust_state": {
+          "type": "string",
+          "enum": [
+            "unreviewed",
+            "integrity_checked",
+            "restore_tested"
+          ]
+        },
+        "reapply_current_blocks": {
+          "const": true
+        },
+        "auto_execute_assets_on_restore": {
+          "const": false
+        }
+      },
+      "required": [
+        "trust_state",
+        "reapply_current_blocks",
+        "auto_execute_assets_on_restore"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "backup_id",
+    "created_at",
+    "kind",
+    "parent_backup_id",
+    "product_version",
+    "database_schema_version",
+    "checkpoint",
+    "objects",
+    "included",
+    "exclusions",
+    "encryption",
+    "integrity",
+    "restore",
+    "security"
+  ],
+  "additionalProperties": false
+}

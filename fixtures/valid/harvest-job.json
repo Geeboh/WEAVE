@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "operation_id": "op:example",
+  "source": {
+    "kind": "web",
+    "locator": "https://example.invalid/page",
+    "revision": null,
+    "credential_ref": null,
+    "authorized_scope_ref": "scope:example-origin"
+  },
+  "profile": {
+    "id": "profile:ui",
+    "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "effective_selection": {
+    "include": [
+      "html",
+      "css"
+    ],
+    "exclude": [
+      "content",
+      "javascript",
+      "fonts",
+      "media"
+    ],
+    "linked_assets": true,
+    "content_policy": "replace_excluded_with_placeholders"
+  },
+  "dry_run": true,
+  "watch": false,
+  "resume_checkpoint": null,
+  "destination_collection": "collection:review",
+  "deduplicate": true,
+  "source_mutation": false,
+  "raw_retention": "selected_only",
+  "limits": {
+    "max_files": 20,
+    "max_bytes": 1048576,
+    "max_seconds": 60,
+    "max_depth": 1
+  }
+}

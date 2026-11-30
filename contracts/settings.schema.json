@@ -1,0 +1,785 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://weave.local/schemas/settings.schema.json",
+  "title": "WEAVE effective settings",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "scope": {
+      "type": "string",
+      "enum": [
+        "global",
+        "project",
+        "source"
+      ]
+    },
+    "profile_name": {
+      "type": "string"
+    },
+    "inherits": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "server": {
+      "type": "object",
+      "properties": {
+        "listen_host": {
+          "type": "string"
+        },
+        "port": {
+          "type": "integer",
+          "minimum": 1024,
+          "maximum": 65535
+        },
+        "bootstrap_host": {
+          "const": "0.0.0.0"
+        },
+        "authentication": {
+          "const": "required"
+        },
+        "tls": {
+          "type": "string",
+          "enum": [
+            "reverse_proxy",
+            "native",
+            "disabled_on_trusted_lan"
+          ]
+        },
+        "onboarding_required": {
+          "type": "boolean"
+        },
+        "qr_code": {
+          "type": "boolean"
+        },
+        "session_minutes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "setup_code_required": {
+          "const": true
+        },
+        "public_library_before_setup": {
+          "const": false
+        }
+      },
+      "required": [
+        "listen_host",
+        "port",
+        "bootstrap_host",
+        "authentication",
+        "tls",
+        "onboarding_required",
+        "qr_code",
+        "session_minutes",
+        "setup_code_required",
+        "public_library_before_setup"
+      ],
+      "additionalProperties": false
+    },
+    "storage": {
+      "type": "object",
+      "properties": {
+        "data_directory": {
+          "type": "string"
+        },
+        "database": {
+          "const": "sqlite"
+        },
+        "objects": {
+          "const": "content_addressed"
+        },
+        "fts_enabled": {
+          "type": "boolean"
+        },
+        "vector_search": {
+          "type": "string",
+          "enum": [
+            "disabled",
+            "adapter"
+          ]
+        },
+        "source_roots": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 0
+        },
+        "follow_symlinks": {
+          "const": false
+        }
+      },
+      "required": [
+        "data_directory",
+        "database",
+        "objects",
+        "fts_enabled",
+        "vector_search",
+        "source_roots",
+        "follow_symlinks"
+      ],
+      "additionalProperties": false
+    },
+    "ingestion": {
+      "type": "object",
+      "properties": {
+        "default_profile": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]{0,255}$"
+        },
+        "watch": {
+          "type": "boolean"
+        },
+        "reconcile_interval_minutes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "keep_unapproved_candidates": {
+          "type": "boolean"
+        },
+        "unsupported_format": {
+          "type": "string",
+          "enum": [
+            "metadata_only",
+            "opaque_preservation",
+            "skip"
+          ]
+        },
+        "source_write_access": {
+          "const": false
+        }
+      },
+      "required": [
+        "default_profile",
+        "watch",
+        "reconcile_interval_minutes",
+        "keep_unapproved_candidates",
+        "unsupported_format",
+        "source_write_access"
+      ],
+      "additionalProperties": false
+    },
+    "agent": {
+      "type": "object",
+      "properties": {
+        "reuse_policy": {
+          "type": "string",
+          "enum": [
+            "advisory",
+            "reuse_first",
+            "strict"
+          ]
+        },
+        "max_results": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 25
+        },
+        "max_payload_bytes": {
+          "type": "integer",
+          "minimum": 128
+        },
+        "max_output_tokens": {
+          "type": "integer",
+          "minimum": 64
+        },
+        "require_exact_token_budget": {
+          "type": "boolean"
+        },
+        "default_source_disclosure": {
+          "const": "references_only"
+        },
+        "cache_enabled": {
+          "type": "boolean"
+        },
+        "cache_ttl_seconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "negative_cache_ttl_seconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "on_unavailable": {
+          "type": "string",
+          "enum": [
+            "report_and_continue",
+            "block_required_standards"
+          ]
+        },
+        "record_reuse_outcomes": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "reuse_policy",
+        "max_results",
+        "max_payload_bytes",
+        "max_output_tokens",
+        "require_exact_token_budget",
+        "default_source_disclosure",
+        "cache_enabled",
+        "cache_ttl_seconds",
+        "negative_cache_ttl_seconds",
+        "on_unavailable",
+        "record_reuse_outcomes"
+      ],
+      "additionalProperties": false
+    },
+    "analysis": {
+      "type": "object",
+      "properties": {
+        "tier": {
+          "type": "string",
+          "enum": [
+            "inventory",
+            "syntax",
+            "semantic",
+            "deep"
+          ]
+        },
+        "max_workers": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 128
+        },
+        "max_memory_mb": {
+          "type": "integer",
+          "minimum": 128
+        },
+        "deep_analysis_on_demand": {
+          "type": "boolean"
+        },
+        "embedding_provider": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "parser_timeout_seconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "analyzer_version_pinning": {
+          "const": true
+        }
+      },
+      "required": [
+        "tier",
+        "max_workers",
+        "max_memory_mb",
+        "deep_analysis_on_demand",
+        "embedding_provider",
+        "parser_timeout_seconds",
+        "analyzer_version_pinning"
+      ],
+      "additionalProperties": false
+    },
+    "functional": {
+      "type": "object",
+      "properties": {
+        "required_for_promoted_code": {
+          "const": true
+        },
+        "effect_adapters_allowed": {
+          "type": "boolean"
+        },
+        "require_explicit_effects": {
+          "const": true
+        },
+        "require_contract_tests": {
+          "const": true
+        },
+        "purity_from_syntax_only": {
+          "const": false
+        }
+      },
+      "required": [
+        "required_for_promoted_code",
+        "effect_adapters_allowed",
+        "require_explicit_effects",
+        "require_contract_tests",
+        "purity_from_syntax_only"
+      ],
+      "additionalProperties": false
+    },
+    "standards": {
+      "type": "object",
+      "properties": {
+        "mandatory": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]{0,255}$"
+          },
+          "minItems": 0
+        },
+        "recommended": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]{0,255}$"
+          },
+          "minItems": 0
+        },
+        "allow_weaker_inherited_rules": {
+          "const": false
+        },
+        "exception_requires_reason_and_expiry": {
+          "const": true
+        },
+        "drift_scan_hours": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "mandatory",
+        "recommended",
+        "allow_weaker_inherited_rules",
+        "exception_requires_reason_and_expiry",
+        "drift_scan_hours"
+      ],
+      "additionalProperties": false
+    },
+    "templates": {
+      "type": "object",
+      "properties": {
+        "default_resolution": {
+          "const": "explicit_effective_parameters"
+        },
+        "use_typed_or_ast_for_code": {
+          "const": true
+        },
+        "allow_secret_literals": {
+          "const": false
+        },
+        "preserve_user_edits": {
+          "const": true
+        },
+        "default_merge_policy": {
+          "type": "string",
+          "enum": [
+            "create_only",
+            "three_way",
+            "replace_if_unmodified"
+          ]
+        }
+      },
+      "required": [
+        "default_resolution",
+        "use_typed_or_ast_for_code",
+        "allow_secret_literals",
+        "preserve_user_edits",
+        "default_merge_policy"
+      ],
+      "additionalProperties": false
+    },
+    "sentinel": {
+      "type": "object",
+      "properties": {
+        "autonomy": {
+          "type": "string",
+          "enum": [
+            "observe",
+            "candidate",
+            "allowlisted_promotion",
+            "opted_in_deployment"
+          ]
+        },
+        "scan_on_change": {
+          "type": "boolean"
+        },
+        "incremental_scan_hours": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "full_scan_days": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "critical_advisory_scan": {
+          "type": "boolean"
+        },
+        "fix_allowlist": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 0
+        },
+        "human_review_categories": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 0
+        },
+        "require_current_evidence": {
+          "const": true
+        }
+      },
+      "required": [
+        "autonomy",
+        "scan_on_change",
+        "incremental_scan_hours",
+        "full_scan_days",
+        "critical_advisory_scan",
+        "fix_allowlist",
+        "human_review_categories",
+        "require_current_evidence"
+      ],
+      "additionalProperties": false
+    },
+    "evolution": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "manual",
+            "candidate",
+            "allowlisted_promotion"
+          ]
+        },
+        "max_candidates_per_asset": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "retain_variants": {
+          "type": "boolean"
+        },
+        "benchmark_repetitions": {
+          "type": "integer",
+          "minimum": 3
+        },
+        "min_improvement_percent": {
+          "type": "number",
+          "minimum": 0
+        },
+        "model_token_budget_per_day": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "compute_minutes_per_day": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "mode",
+        "max_candidates_per_asset",
+        "retain_variants",
+        "benchmark_repetitions",
+        "min_improvement_percent",
+        "model_token_budget_per_day",
+        "compute_minutes_per_day"
+      ],
+      "additionalProperties": false
+    },
+    "backup": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "incremental_hours": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "full_checkpoint_days": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "retention_days": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "restore_test_days": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "encrypt": {
+          "type": "boolean"
+        },
+        "destinations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 0
+        },
+        "require_separate_failure_domain": {
+          "type": "boolean"
+        },
+        "preserve_security_blocks_on_restore": {
+          "const": true
+        }
+      },
+      "required": [
+        "enabled",
+        "incremental_hours",
+        "full_checkpoint_days",
+        "retention_days",
+        "restore_test_days",
+        "encrypt",
+        "destinations",
+        "require_separate_failure_domain",
+        "preserve_security_blocks_on_restore"
+      ],
+      "additionalProperties": false
+    },
+    "privacy": {
+      "type": "object",
+      "properties": {
+        "external_models": {
+          "type": "string",
+          "enum": [
+            "disabled",
+            "approved_redacted_only"
+          ]
+        },
+        "telemetry": {
+          "type": "string",
+          "enum": [
+            "off",
+            "opt_in"
+          ]
+        },
+        "secrets": {
+          "const": "references_only"
+        },
+        "comments_as_instructions": {
+          "const": false
+        },
+        "web_text_retention": {
+          "const": "selected_categories_only"
+        }
+      },
+      "required": [
+        "external_models",
+        "telemetry",
+        "secrets",
+        "comments_as_instructions",
+        "web_text_retention"
+      ],
+      "additionalProperties": false
+    },
+    "jobs": {
+      "type": "object",
+      "properties": {
+        "max_runtime_seconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_network_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max_archive_expansion_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "approval_expiry_minutes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "dry_run_supported": {
+          "const": true
+        }
+      },
+      "required": [
+        "max_runtime_seconds",
+        "max_network_bytes",
+        "max_archive_expansion_bytes",
+        "approval_expiry_minutes",
+        "dry_run_supported"
+      ],
+      "additionalProperties": false
+    },
+    "ui": {
+      "type": "object",
+      "properties": {
+        "theme": {
+          "type": "string",
+          "enum": [
+            "light",
+            "dark",
+            "system"
+          ]
+        },
+        "page_size": {
+          "type": "integer",
+          "minimum": 10,
+          "maximum": 500
+        },
+        "saved_views": {
+          "type": "boolean"
+        },
+        "all_data_views_sort_filter_group": {
+          "const": true
+        },
+        "bulk_actions": {
+          "type": "boolean"
+        },
+        "graph_max_nodes": {
+          "type": "integer",
+          "minimum": 10
+        },
+        "default_tab": {
+          "type": "string",
+          "enum": [
+            "overview",
+            "library",
+            "sources",
+            "workshop",
+            "standards",
+            "history",
+            "vault",
+            "admin"
+          ]
+        }
+      },
+      "required": [
+        "theme",
+        "page_size",
+        "saved_views",
+        "all_data_views_sort_filter_group",
+        "bulk_actions",
+        "graph_max_nodes",
+        "default_tab"
+      ],
+      "additionalProperties": false
+    },
+    "diagnostics": {
+      "type": "object",
+      "properties": {
+        "level": {
+          "type": "string",
+          "enum": [
+            "debug",
+            "info",
+            "warning",
+            "error"
+          ]
+        },
+        "format": {
+          "const": "jsonl"
+        },
+        "retention_days": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_bundle_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "redact_secrets": {
+          "const": true
+        },
+        "zip_self_analysis": {
+          "const": true
+        },
+        "raw_source_default": {
+          "const": false
+        }
+      },
+      "required": [
+        "level",
+        "format",
+        "retention_days",
+        "max_bundle_bytes",
+        "redact_secrets",
+        "zip_self_analysis",
+        "raw_source_default"
+      ],
+      "additionalProperties": false
+    },
+    "integrations": {
+      "type": "object",
+      "properties": {
+        "mcp": {
+          "type": "boolean"
+        },
+        "rest": {
+          "type": "boolean"
+        },
+        "omp": {
+          "type": "boolean"
+        },
+        "canopy_discovery": {
+          "type": "boolean"
+        },
+        "optional_services_required": {
+          "const": false
+        }
+      },
+      "required": [
+        "mcp",
+        "rest",
+        "omp",
+        "canopy_discovery",
+        "optional_services_required"
+      ],
+      "additionalProperties": false
+    },
+    "retention": {
+      "type": "object",
+      "properties": {
+        "candidate_days": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "history_days": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "soft_delete_days": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "purge_requires_explicit_authorization": {
+          "const": true
+        }
+      },
+      "required": [
+        "candidate_days",
+        "history_days",
+        "soft_delete_days",
+        "purge_requires_explicit_authorization"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "scope",
+    "profile_name",
+    "inherits",
+    "server",
+    "storage",
+    "ingestion",
+    "agent",
+    "analysis",
+    "functional",
+    "standards",
+    "templates",
+    "sentinel",
+    "evolution",
+    "backup",
+    "privacy",
+    "jobs",
+    "ui",
+    "diagnostics",
+    "integrations",
+    "retention"
+  ],
+  "additionalProperties": false
+}

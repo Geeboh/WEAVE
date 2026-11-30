@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0",
+  "id": "WEAVE-SEC-001",
+  "version": "1.0.0",
+  "title": "Evidence-gated autonomous remediation",
+  "status": "draft",
+  "scope": "global",
+  "applies_to": [
+    "all"
+  ],
+  "inherits": [],
+  "purpose": "Automate candidates with bounded promotion and deployment authority.",
+  "rules": [
+    {
+      "id": "WEAVE-SEC-001:R01",
+      "level": "required",
+      "requirement": "Treat harvested code, comments, model output and archives as untrusted data.",
+      "verification": "integration",
+      "checker_ref": null,
+      "acceptance_ref": null
+    },
+    {
+      "id": "WEAVE-SEC-001:R02",
+      "level": "required",
+      "requirement": "Do not execute package hooks or harvested code during ingestion.",
+      "verification": "integration",
+      "checker_ref": null,
+      "acceptance_ref": null
+    },
+    {
+      "id": "WEAVE-SEC-001:R03",
+      "level": "required",
+      "requirement": "Bind approval and checks to exact content, scope, policy and expiry.",
+      "verification": "deterministic",
+      "checker_ref": null,
+      "acceptance_ref": null
+    },
+    {
+      "id": "WEAVE-SEC-001:R04",
+      "level": "required",
+      "requirement": "Require allowlisted policy for automated promotion; deploying consumers requires separate scope.",
+      "verification": "integration",
+      "checker_ref": null,
+      "acceptance_ref": null
+    },
+    {
+      "id": "WEAVE-SEC-001:R05",
+      "level": "required",
+      "requirement": "Quarantine incomplete or failed candidates without mutating original source.",
+      "verification": "integration",
+      "checker_ref": null,
+      "acceptance_ref": null
+    }
+  ],
+  "exceptions": {
+    "allowed": true,
+    "requires_reason": true,
+    "requires_expiry": true,
+    "cannot_override": [
+      "security_block",
+      "unknown_license_for_distribution",
+      "unscoped_effect",
+      "unbounded_source_access"
+    ]
+  },
+  "reference_assets": [],
+  "migration_notes": [
+    "Draft policy. Implement and bind checkers before claiming conformance."
+  ],
+  "attribution": [
+    "WEAVE project planning with Ben Gibb"
+  ]
+}

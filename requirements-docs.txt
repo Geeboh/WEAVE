@@ -1,0 +1,3 @@
+# Deterministic brochure generation. Poppler is used separately for visual QA.
+reportlab==4.4.9
+pypdf==6.21.4

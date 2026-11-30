@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0",
+  "id": "WEAVE-CORE-001",
+  "version": "1.0.0",
+  "title": "Token-first agent architecture",
+  "status": "draft",
+  "scope": "global",
+  "applies_to": [
+    "all"
+  ],
+  "inherits": [],
+  "purpose": "Prefer least-cost suitable reuse with evidence and measured end-to-end cost.",
+  "rules": [
+    {
+      "id": "WEAVE-CORE-001:R01",
+      "level": "required",
+      "requirement": "Search eligible existing assets before generating overlapping functionality.",
+      "verification": "integration",
+      "checker_ref": null,
+      "acceptance_ref": null
+    },
+    {
+      "id": "WEAVE-CORE-001:R02",
+      "level": "required",
+      "requirement": "Return bounded capability cards and handles before source code.",
+      "verification": "deterministic",
+      "checker_ref": null,
+      "acceptance_ref": null
+    },
+    {
+      "id": "WEAVE-CORE-001:R03",
+      "level": "required",
+      "requirement": "Separate exact token counts, estimates, cache hits and counterfactual savings.",
+      "verification": "mixed",
+      "checker_ref": null,
+      "acceptance_ref": null
+    },
+    {
+      "id": "WEAVE-CORE-001:R04",
+      "level": "required",
+      "requirement": "Include harvesting, analysis, retries, failed adoption and rework in cost measurement.",
+      "verification": "mixed",
+      "checker_ref": null,
+      "acceptance_ref": null
+    },
+    {
+      "id": "WEAVE-CORE-001:R05",
+      "level": "required",
+      "requirement": "Never bypass correctness, authorization or security to reduce tokens.",
+      "verification": "mixed",
+      "checker_ref": null,
+      "acceptance_ref": null
+    }
+  ],
+  "exceptions": {
+    "allowed": true,
+    "requires_reason": true,
+    "requires_expiry": true,
+    "cannot_override": [
+      "security_block",
+      "unknown_license_for_distribution",
+      "unscoped_effect",
+      "unbounded_source_access"
+    ]
+  },
+  "reference_assets": [],
+  "migration_notes": [
+    "Draft policy. Implement and bind checkers before claiming conformance."
+  ],
+  "attribution": [
+    "WEAVE project planning with Ben Gibb"
+  ]
+}

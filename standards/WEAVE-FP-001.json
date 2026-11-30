@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0",
+  "id": "WEAVE-FP-001",
+  "version": "1.0.0",
+  "title": "Functional reuse contract",
+  "status": "draft",
+  "scope": "global",
+  "applies_to": [
+    "all"
+  ],
+  "inherits": [],
+  "purpose": "All promoted code must satisfy the functional core or controlled effect adapter contract.",
+  "rules": [
+    {
+      "id": "WEAVE-FP-001:R01",
+      "level": "required",
+      "requirement": "Pure core has deterministic outputs from explicit inputs and no external effects or mutable global state.",
+      "verification": "mixed",
+      "checker_ref": null,
+      "acceptance_ref": null
+    },
+    {
+      "id": "WEAVE-FP-001:R02",
+      "level": "required",
+      "requirement": "Isolate unavoidable I/O in explicitly declared, capability-limited effect adapters.",
+      "verification": "mixed",
+      "checker_ref": null,
+      "acceptance_ref": null
+    },
+    {
+      "id": "WEAVE-FP-001:R03",
+      "level": "required",
+      "requirement": "Preserve original source; transformation creates a separate revision with lineage.",
+      "verification": "deterministic",
+      "checker_ref": null,
+      "acceptance_ref": null
+    },
+    {
+      "id": "WEAVE-FP-001:R04",
+      "level": "required",
+      "requirement": "Bind contract, security and purity evidence to the exact revision and analysis context.",
+      "verification": "deterministic",
+      "checker_ref": null,
+      "acceptance_ref": null
+    },
+    {
+      "id": "WEAVE-FP-001:R05",
+      "level": "required",
+      "requirement": "Record limitations: syntax checks and tests do not prove general purity or security.",
+      "verification": "human",
+      "checker_ref": null,
+      "acceptance_ref": null
+    }
+  ],
+  "exceptions": {
+    "allowed": true,
+    "requires_reason": true,
+    "requires_expiry": true,
+    "cannot_override": [
+      "security_block",
+      "unknown_license_for_distribution",
+      "unscoped_effect",
+      "unbounded_source_access",
+      "functional_qualification_for_promoted_code",
+      "explicit_effect_classification_and_capability_scope"
+    ]
+  },
+  "reference_assets": [],
+  "migration_notes": [
+    "Draft policy. Implement and bind checkers before claiming conformance.",
+    "Exceptions can adjust nonfoundational implementation conventions; unknown or noncompliant code cannot be promoted. Explicitly classified effect adapters remain valid when their contracts and capabilities pass policy."
+  ],
+  "attribution": [
+    "WEAVE project planning with Ben Gibb"
+  ]
+}

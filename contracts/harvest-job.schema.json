@@ -1,0 +1,191 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://weave.local/schemas/harvest-job.schema.json",
+  "title": "WEAVE harvest request",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "operation_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]{0,255}$"
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "folder",
+            "git",
+            "github",
+            "web",
+            "upload",
+            "archive",
+            "package",
+            "weavepack"
+          ]
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "credential_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "authorized_scope_ref": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]{0,255}$"
+        }
+      },
+      "required": [
+        "kind",
+        "locator",
+        "revision",
+        "credential_ref",
+        "authorized_scope_ref"
+      ],
+      "additionalProperties": false
+    },
+    "profile": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]{0,255}$"
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "id",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "effective_selection": {
+      "type": "object",
+      "properties": {
+        "include": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "exclude": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "linked_assets": {
+          "type": "boolean"
+        },
+        "content_policy": {
+          "type": "string",
+          "enum": [
+            "retain_selected",
+            "replace_excluded_with_placeholders"
+          ]
+        }
+      },
+      "required": [
+        "include",
+        "exclude",
+        "linked_assets",
+        "content_policy"
+      ],
+      "additionalProperties": false
+    },
+    "dry_run": {
+      "type": "boolean"
+    },
+    "watch": {
+      "type": "boolean"
+    },
+    "resume_checkpoint": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "destination_collection": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]{0,255}$"
+    },
+    "deduplicate": {
+      "const": true
+    },
+    "source_mutation": {
+      "const": false
+    },
+    "raw_retention": {
+      "type": "string",
+      "enum": [
+        "selected_only",
+        "none"
+      ]
+    },
+    "limits": {
+      "type": "object",
+      "properties": {
+        "max_files": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_seconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_depth": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10
+        }
+      },
+      "required": [
+        "max_files",
+        "max_bytes",
+        "max_seconds",
+        "max_depth"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "operation_id",
+    "source",
+    "profile",
+    "effective_selection",
+    "dry_run",
+    "watch",
+    "resume_checkpoint",
+    "destination_collection",
+    "deduplicate",
+    "source_mutation",
+    "raw_retention",
+    "limits"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "id": "WEAVE-OMP-001",
+  "version": "1.0.0",
+  "title": "OMP plugin release and lifecycle standard",
+  "status": "draft",
+  "scope": "ecosystem",
+  "applies_to": [
+    "omp_plugin"
+  ],
+  "inherits": [],
+  "purpose": "Make every OMP plugin straightforward to install, update, uninstall, understand and diagnose.",
+  "rules": [
+    {
+      "id": "WEAVE-OMP-001:R01",
+      "level": "required",
+      "requirement": "Provide tested one-line install, update and uninstall commands.",
+      "verification": "integration",
+      "checker_ref": null,
+      "acceptance_ref": null
+    },
+    {
+      "id": "WEAVE-OMP-001:R02",
+      "level": "required",
+      "requirement": "Provide a minimal quickstart with expected output and human-readable prerequisites.",
+      "verification": "human",
+      "checker_ref": null,
+      "acceptance_ref": null
+    },
+    {
+      "id": "WEAVE-OMP-001:R03",
+      "level": "optional",
+      "requirement": "Provide an online runnable quickstart where appropriate.",
+      "verification": "human",
+      "checker_ref": null,
+      "acceptance_ref": null
+    },
+    {
+      "id": "WEAVE-OMP-001:R04",
+      "level": "required",
+      "requirement": "Include doctor, structured logs, diagnostic ZIP analysis and tested rollback.",
+      "verification": "integration",
+      "checker_ref": null,
+      "acceptance_ref": null
+    },
+    {
+      "id": "WEAVE-OMP-001:R05",
+      "level": "required",
+      "requirement": "Verify clean install, upgrade and uninstall on declared supported environments.",
+      "verification": "integration",
+      "checker_ref": null,
+      "acceptance_ref": null
+    }
+  ],
+  "exceptions": {
+    "allowed": true,
+    "requires_reason": true,
+    "requires_expiry": true,
+    "cannot_override": [
+      "security_block",
+      "unknown_license_for_distribution",
+      "unscoped_effect",
+      "unbounded_source_access"
+    ]
+  },
+  "reference_assets": [],
+  "migration_notes": [
+    "Draft policy. Implement and bind checkers before claiming conformance.",
+    "WEAVE find/resolve/adopt capability discovery belongs to the WEAVE bridge contract; unrelated OMP plugins are not required to expose WEAVE operations."
+  ],
+  "attribution": [
+    "WEAVE project planning with Ben Gibb"
+  ]
+}

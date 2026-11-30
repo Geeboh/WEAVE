@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "id": "profile:code",
+  "label": "Code and engineering",
+  "source_kinds": [
+    "folder",
+    "git",
+    "github",
+    "upload",
+    "archive",
+    "package"
+  ],
+  "include_categories": [
+    "code",
+    "tests",
+    "config",
+    "workflow",
+    "schemas",
+    "markdown"
+  ],
+  "exclude_categories": [
+    "media",
+    "fonts"
+  ],
+  "include_globs": [
+    "**/*"
+  ],
+  "exclude_globs": [
+    "**/.git/**",
+    "**/node_modules/**",
+    "**/.venv/**",
+    "**/target/**",
+    "**/dist/**",
+    "**/.env",
+    "**/.env.*",
+    "**/*.pem",
+    "**/*.key"
+  ],
+  "history": {
+    "enabled": false,
+    "max_commits": 100,
+    "include_deleted": false
+  },
+  "web": {
+    "scope": "page_assets",
+    "max_depth": 1,
+    "max_pages": 20,
+    "render_javascript": false,
+    "retain_excluded_content": false,
+    "fetch_fonts": false,
+    "fetch_media": false,
+    "allowed_origins": [],
+    "respect_robots": true
+  },
+  "archive": {
+    "max_depth": 2,
+    "max_entries": 10000,
+    "max_total_bytes": 536870912,
+    "max_expansion_ratio": 100,
+    "allow_symlinks": false,
+    "execute_install_hooks": false
+  },
+  "limits": {
+    "max_file_bytes": 10485760,
+    "max_total_bytes": 536870912,
+    "timeout_seconds": 900
+  },
+  "unsupported": "metadata_only",
+  "promotion": "candidate_only",
+  "external_models": "disabled"
+}

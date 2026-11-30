@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://weave.local/schemas/diagnostic-event.schema.json",
+  "title": "WEAVE structured diagnostic event",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "event_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]{0,255}$"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "level": {
+      "type": "string",
+      "enum": [
+        "debug",
+        "info",
+        "warning",
+        "error"
+      ]
+    },
+    "operation_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]{0,255}$"
+    },
+    "correlation_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]{0,255}$"
+    },
+    "stage": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "event": {
+      "type": "string",
+      "maxLength": 100
+    },
+    "message": {
+      "type": "string",
+      "maxLength": 800
+    },
+    "duration_ms": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "counters": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number"
+      }
+    },
+    "resource": {
+      "type": "object",
+      "properties": {
+        "rss_bytes": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "cpu_ms": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        }
+      },
+      "required": [
+        "rss_bytes",
+        "cpu_ms"
+      ],
+      "additionalProperties": false
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "error": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "maxLength": 80
+            },
+            "retryable": {
+              "type": "boolean"
+            },
+            "safe_detail": {
+              "type": "string",
+              "maxLength": 800
+            },
+            "remediation_hint": {
+              "type": "string",
+              "maxLength": 500
+            }
+          },
+          "required": [
+            "code",
+            "retryable",
+            "safe_detail",
+            "remediation_hint"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "redaction": {
+      "type": "object",
+      "properties": {
+        "policy_version": {
+          "type": "string"
+        },
+        "applied": {
+          "const": true
+        },
+        "raw_source_included": {
+          "const": false
+        },
+        "secret_values_included": {
+          "const": false
+        }
+      },
+      "required": [
+        "policy_version",
+        "applied",
+        "raw_source_included",
+        "secret_values_included"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "event_id",
+    "timestamp",
+    "level",
+    "operation_id",
+    "correlation_id",
+    "stage",
+    "event",
+    "message",
+    "duration_ms",
+    "counters",
+    "resource",
+    "context",
+    "error",
+    "redaction"
+  ],
+  "additionalProperties": false
+}

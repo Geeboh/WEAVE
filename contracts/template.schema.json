@@ -1,0 +1,294 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://weave.local/schemas/template.schema.json",
+  "title": "WEAVE template manifest",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "asset": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]{0,255}$"
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "id",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "title": {
+      "type": "string"
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "use_when": {
+      "type": "string"
+    },
+    "avoid_when": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 0
+    },
+    "parameter_schema": {
+      "type": "object",
+      "properties": {
+        "object_digest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "dialect": {
+          "const": "https://json-schema.org/draft/2020-12/schema"
+        }
+      },
+      "required": [
+        "object_digest",
+        "dialect"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "classification": {
+            "type": "string",
+            "enum": [
+              "required",
+              "optional",
+              "derived",
+              "fixed",
+              "secret_ref"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "examples": {
+            "type": "array",
+            "items": {
+              "type": [
+                "string",
+                "number",
+                "boolean",
+                "null"
+              ]
+            },
+            "minItems": 0
+          },
+          "source_locations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 0
+          },
+          "decision": {
+            "type": "string",
+            "enum": [
+              "safe",
+              "reviewed",
+              "invariant"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "classification",
+          "description",
+          "examples",
+          "source_locations",
+          "decision"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "default_policy": {
+      "const": "explicit_effective_parameters"
+    },
+    "renderer": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "typed_config",
+            "ast",
+            "context_escaped_text",
+            "compose"
+          ]
+        },
+        "version": {
+          "type": "string"
+        },
+        "digest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "kind",
+        "version",
+        "digest"
+      ],
+      "additionalProperties": false
+    },
+    "outputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "relative_path": {
+            "type": "string",
+            "pattern": "^(?!/)(?![A-Za-z]:)(?!.*\\\\)(?!.*(?:^|/)\\.\\.(?:/|$)).+$"
+          },
+          "media_type": {
+            "type": "string"
+          },
+          "merge_policy": {
+            "type": "string",
+            "enum": [
+              "create_only",
+              "three_way",
+              "replace_if_unmodified"
+            ]
+          }
+        },
+        "required": [
+          "relative_path",
+          "media_type",
+          "merge_policy"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "standards": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]{0,255}$"
+          },
+          "revision": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "id",
+          "revision"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "dependency_lock_digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "fixtures": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]{0,255}$"
+      },
+      "minItems": 1
+    },
+    "verification_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]{0,255}$"
+      },
+      "minItems": 0
+    },
+    "secret_values_embedded": {
+      "const": false
+    },
+    "reproducibility": {
+      "type": "object",
+      "properties": {
+        "inputs_pinned": {
+          "type": "boolean"
+        },
+        "environment_digest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "inputs_pinned",
+        "environment_digest"
+      ],
+      "additionalProperties": false
+    },
+    "lineage": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]{0,255}$"
+          },
+          "revision": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "id",
+          "revision"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "asset",
+    "title",
+    "capabilities",
+    "use_when",
+    "avoid_when",
+    "parameter_schema",
+    "parameters",
+    "default_policy",
+    "renderer",
+    "outputs",
+    "standards",
+    "dependency_lock_digest",
+    "fixtures",
+    "verification_refs",
+    "secret_values_embedded",
+    "reproducibility",
+    "lineage"
+  ],
+  "additionalProperties": false
+}

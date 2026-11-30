@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Example plugin parameters",
+  "type": "object",
+  "properties": {
+    "plugin_name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "package_name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "online_quickstart": {
+      "type": "boolean",
+      "default": false
+    },
+    "secret_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "plugin_name",
+    "package_name",
+    "online_quickstart",
+    "secret_ref"
+  ],
+  "additionalProperties": false
+}

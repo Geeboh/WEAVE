@@ -1,0 +1,176 @@
+{
+  "schema_version": "1.0",
+  "status": "design_contract_not_implemented",
+  "default_mcp_tools": [
+    "weave_find",
+    "weave_resolve",
+    "weave_prepare",
+    "weave_run",
+    "weave_status"
+  ],
+  "lazy_alias_policy": "Additional aliases load only when needed; operation permissions remain server-enforced.",
+  "result_schema": "contracts/agent-result.schema.json",
+  "operations": [
+    {
+      "id": "asset.find",
+      "alias": "weave_find",
+      "effect_class": "read",
+      "description": "Find eligible assets with compact summaries and explicit coverage.",
+      "implemented": false
+    },
+    {
+      "id": "asset.resolve",
+      "alias": "weave_resolve",
+      "effect_class": "read",
+      "description": "Resolve a pinned asset contract and adoption requirements.",
+      "implemented": false
+    },
+    {
+      "id": "asset.get",
+      "alias": "weave_get",
+      "effect_class": "read",
+      "description": "Retrieve a bounded excerpt, diff or evidence handle on demand.",
+      "implemented": false
+    },
+    {
+      "id": "standard.effective",
+      "alias": "weave_standards",
+      "effect_class": "read",
+      "description": "Resolve scoped effective standards and approved exceptions.",
+      "implemented": false
+    },
+    {
+      "id": "template.schema",
+      "alias": "weave_template_schema",
+      "effect_class": "read",
+      "description": "Retrieve the selected parameter contract and effective defaults.",
+      "implemented": false
+    },
+    {
+      "id": "template.find",
+      "alias": "weave_template_find",
+      "effect_class": "read",
+      "description": "Find compatible templates without loading implementations.",
+      "implemented": false
+    },
+    {
+      "id": "source.harvest",
+      "alias": "weave_harvest",
+      "effect_class": "job",
+      "description": "Ingest selected categories from an explicitly permitted source.",
+      "implemented": false
+    },
+    {
+      "id": "project.assess",
+      "alias": "weave_assess",
+      "effect_class": "job",
+      "description": "Assess source coverage and relevant reuse opportunities.",
+      "implemented": false
+    },
+    {
+      "id": "project.reconcile",
+      "alias": "weave_reconcile",
+      "effect_class": "prepare",
+      "description": "Prepare a revision-pinned remediation plan.",
+      "implemented": false
+    },
+    {
+      "id": "asset.adopt",
+      "alias": "weave_adopt",
+      "effect_class": "prepare",
+      "description": "Prepare integration of a selected qualified asset.",
+      "implemented": false
+    },
+    {
+      "id": "template.instantiate",
+      "alias": "weave_template_instantiate",
+      "effect_class": "prepare",
+      "description": "Resolve parameters and prepare a deterministic output patch.",
+      "implemented": false
+    },
+    {
+      "id": "asset.transform",
+      "alias": "weave_transform",
+      "effect_class": "prepare",
+      "description": "Prepare a clean/simplify/optimise/modernise/harden/conversion candidate.",
+      "implemented": false
+    },
+    {
+      "id": "asset.synthesise",
+      "alias": "weave_synthesise",
+      "effect_class": "prepare",
+      "description": "Prepare merge/composition/generalisation with complete parent lineage.",
+      "implemented": false
+    },
+    {
+      "id": "plan.apply",
+      "alias": "weave_run",
+      "effect_class": "apply",
+      "description": "Execute a server-held, fresh, policy-authorised plan idempotently.",
+      "implemented": false
+    },
+    {
+      "id": "job.status",
+      "alias": "weave_status",
+      "effect_class": "read",
+      "description": "Return bounded status, blockers, progress and result handles.",
+      "implemented": false
+    },
+    {
+      "id": "job.verify",
+      "alias": "weave_verify",
+      "effect_class": "job",
+      "description": "Run declared checks in a permitted bounded environment.",
+      "implemented": false
+    },
+    {
+      "id": "adoption.rollback",
+      "alias": "weave_rollback",
+      "effect_class": "prepare",
+      "description": "Prepare compatible recovery of a recorded adoption.",
+      "implemented": false
+    },
+    {
+      "id": "asset.feedback",
+      "alias": "weave_feedback",
+      "effect_class": "write",
+      "description": "Record a human/AI comment or reuse result with actor and evidence.",
+      "implemented": false
+    },
+    {
+      "id": "library.export",
+      "alias": "weave_export",
+      "effect_class": "job",
+      "description": "Prepare a permitted portable subset without leaking excluded data.",
+      "implemented": false
+    },
+    {
+      "id": "vault.backup",
+      "alias": "weave_backup",
+      "effect_class": "job",
+      "description": "Capture a consistent recoverable database/object checkpoint.",
+      "implemented": false
+    },
+    {
+      "id": "vault.restore",
+      "alias": "weave_restore",
+      "effect_class": "prepare",
+      "description": "Inspect a recovery point and prepare an explicit restore plan.",
+      "implemented": false
+    },
+    {
+      "id": "admin.doctor",
+      "alias": "weave_doctor",
+      "effect_class": "read",
+      "description": "Inspect health with actionable diagnostics without silent repairs.",
+      "implemented": false
+    },
+    {
+      "id": "admin.fix",
+      "alias": "weave_fix",
+      "effect_class": "prepare",
+      "description": "Prepare narrow repairs to health findings with recovery metadata.",
+      "implemented": false
+    }
+  ]
+}

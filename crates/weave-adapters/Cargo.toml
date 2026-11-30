@@ -1,0 +1,12 @@
+[package]
+name = "weave-adapters"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+weave-core = { path = "../weave-core" }
+
+[lints]
+workspace = true

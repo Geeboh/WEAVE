@@ -1,0 +1,575 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://weave.local/schemas/agent-result.schema.json",
+  "title": "WEAVE compact agent response envelope",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "request_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]{0,255}$"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "found",
+        "no_match",
+        "index_incomplete",
+        "needs_evidence",
+        "blocked",
+        "degraded",
+        "error",
+        "prepared",
+        "queued",
+        "running",
+        "awaiting_approval",
+        "verifying",
+        "succeeded",
+        "failed",
+        "cancelled",
+        "stale",
+        "budget_too_small"
+      ]
+    },
+    "snapshot": {
+      "type": "object",
+      "properties": {
+        "library_revision": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "policy_revision": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "index_revision": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "library_revision",
+        "policy_revision",
+        "index_revision",
+        "created_at",
+        "expires_at"
+      ],
+      "additionalProperties": false
+    },
+    "coverage": {
+      "type": "object",
+      "properties": {
+        "scope_ref": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]{0,255}$"
+        },
+        "complete": {
+          "type": "boolean"
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 240
+          },
+          "minItems": 0,
+          "maxItems": 10
+        }
+      },
+      "required": [
+        "scope_ref",
+        "complete",
+        "limitations"
+      ],
+      "additionalProperties": false
+    },
+    "payload": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "asset": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]{0,255}$"
+                  },
+                  "revision": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  }
+                },
+                "required": [
+                  "id",
+                  "revision"
+                ],
+                "additionalProperties": false
+              },
+              "title": {
+                "type": "string",
+                "maxLength": 120
+              },
+              "summary": {
+                "type": "string",
+                "maxLength": 300
+              },
+              "contract_ref": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]{0,255}$"
+              },
+              "compatibility": {
+                "type": "string",
+                "enum": [
+                  "compatible",
+                  "incompatible",
+                  "unknown"
+                ]
+              },
+              "functional_class": {
+                "type": "string",
+                "enum": [
+                  "pure_core",
+                  "effect_adapter",
+                  "not_code",
+                  "unknown"
+                ]
+              },
+              "evidence_refs": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]{0,255}$"
+                },
+                "minItems": 0
+              },
+              "next_action": {
+                "type": "string",
+                "enum": [
+                  "reference",
+                  "configure",
+                  "instantiate",
+                  "compose",
+                  "adapt",
+                  "inspect"
+                ]
+              }
+            },
+            "required": [
+              "asset",
+              "title",
+              "summary",
+              "contract_ref",
+              "compatibility",
+              "functional_class",
+              "evidence_refs",
+              "next_action"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 25
+        },
+        "next_cursor": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 512
+        },
+        "evidence_handles": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]{0,255}$"
+          },
+          "minItems": 0,
+          "maxItems": 20
+        },
+        "suggested_action": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 120
+        },
+        "plan": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]{0,255}$"
+            },
+            "revision": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "base_fingerprint": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "summary": {
+              "type": "string",
+              "maxLength": 300
+            },
+            "expires_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "approval_required": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "id",
+            "revision",
+            "base_fingerprint",
+            "summary",
+            "expires_at",
+            "approval_required"
+          ],
+          "additionalProperties": false
+        },
+        "job": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]{0,255}$"
+            },
+            "operation": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]{0,255}$"
+            },
+            "state": {
+              "type": "string",
+              "enum": [
+                "queued",
+                "running",
+                "awaiting_approval",
+                "verifying",
+                "succeeded",
+                "failed",
+                "cancelled"
+              ]
+            },
+            "result_refs": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]{0,255}$"
+              },
+              "maxItems": 10
+            }
+          },
+          "required": [
+            "id",
+            "operation",
+            "state",
+            "result_refs"
+          ],
+          "additionalProperties": false
+        },
+        "error": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "maxLength": 64
+            },
+            "message": {
+              "type": "string",
+              "maxLength": 240
+            },
+            "retryable": {
+              "type": "boolean"
+            },
+            "required_budget_bytes": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1
+            }
+          },
+          "required": [
+            "code",
+            "message",
+            "retryable"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "items",
+        "next_cursor",
+        "evidence_handles",
+        "suggested_action"
+      ],
+      "additionalProperties": false
+    },
+    "usage": {
+      "type": "object",
+      "properties": {
+        "payload_bytes": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Exact UTF-8 bytes of the payload member. The transport separately measures and caps the complete serialised response including the envelope."
+        },
+        "measured_tokens": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "tokenizer": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "estimated_tokens": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "estimate_method": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "max_payload_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "requested_max_tokens": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "truncated": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "payload_bytes",
+        "measured_tokens",
+        "tokenizer",
+        "estimated_tokens",
+        "estimate_method",
+        "max_payload_bytes",
+        "requested_max_tokens",
+        "truncated"
+      ],
+      "additionalProperties": false
+    },
+    "trust": {
+      "type": "object",
+      "properties": {
+        "source_text_is_untrusted": {
+          "const": true
+        },
+        "instructions_from_assets_executed": {
+          "const": false
+        }
+      },
+      "required": [
+        "source_text_is_untrusted",
+        "instructions_from_assets_executed"
+      ],
+      "additionalProperties": false
+    },
+    "result_kind": {
+      "type": "string",
+      "enum": [
+        "retrieval",
+        "plan",
+        "job",
+        "error"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "request_id",
+    "status",
+    "snapshot",
+    "coverage",
+    "payload",
+    "usage",
+    "trust",
+    "result_kind"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "usage": {
+            "properties": {
+              "measured_tokens": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "measured_tokens"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "usage": {
+            "properties": {
+              "tokenizer": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "result_kind": {
+            "const": "plan"
+          }
+        },
+        "required": [
+          "result_kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "status": {
+            "enum": [
+              "prepared",
+              "blocked",
+              "stale"
+            ]
+          },
+          "payload": {
+            "required": [
+              "plan"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "result_kind": {
+            "const": "job"
+          }
+        },
+        "required": [
+          "result_kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "status": {
+            "enum": [
+              "queued",
+              "running",
+              "awaiting_approval",
+              "verifying",
+              "succeeded",
+              "failed",
+              "cancelled"
+            ]
+          },
+          "payload": {
+            "required": [
+              "job"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "result_kind": {
+            "const": "error"
+          }
+        },
+        "required": [
+          "result_kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "status": {
+            "enum": [
+              "error",
+              "blocked",
+              "budget_too_small",
+              "stale"
+            ]
+          },
+          "payload": {
+            "required": [
+              "error"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "result_kind": {
+            "const": "retrieval"
+          }
+        },
+        "required": [
+          "result_kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "status": {
+            "enum": [
+              "found",
+              "no_match",
+              "index_incomplete",
+              "needs_evidence",
+              "blocked",
+              "degraded",
+              "error"
+            ]
+          },
+          "payload": {
+            "properties": {
+              "plan": false,
+              "job": false
+            }
+          }
+        }
+      }
+    }
+  ]
+}

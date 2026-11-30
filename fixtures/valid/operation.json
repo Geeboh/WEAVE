@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "operation_id": "op:example",
+  "kind": "harvest",
+  "mode": "read_only",
+  "state": "queued",
+  "actor": {
+    "kind": "user",
+    "id": "fixture-user"
+  },
+  "inputs": [],
+  "project_digest": null,
+  "policy_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "idempotency_key": "fixture-harvest-v1",
+  "checkpoint_ref": null,
+  "parent_operation_id": null,
+  "approval": {
+    "required": false,
+    "decision": "not_required",
+    "scope_ref": null,
+    "expires_at": null
+  },
+  "budgets": {
+    "max_runtime_seconds": 60,
+    "max_input_bytes": 1024,
+    "max_output_bytes": 2048,
+    "max_model_tokens": 0,
+    "max_network_bytes": 0
+  },
+  "progress": {
+    "stage": "queued",
+    "completed": 0,
+    "total": null
+  },
+  "outputs": [],
+  "verification_refs": [],
+  "rollback_ref": null,
+  "created_at": "2026-12-01T00:00:00Z",
+  "updated_at": "2026-12-01T00:00:00Z",
+  "error": null
+}

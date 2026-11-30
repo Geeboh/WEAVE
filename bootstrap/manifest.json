@@ -105,8 +105,8 @@
     },
     {
       "path": "bootstrap/status.json",
-      "bytes": 878,
-      "sha256": "10e6671a16c4b09d628040aff83be6156d28cd9c15dc2768d6ca3a1570625792"
+      "bytes": 1102,
+      "sha256": "262cae8ae8308c5c2f343a0cb96f5d63eefee00e282306019597a6dc88bd701c"
     },
     {
       "path": "config/defaults.json",
@@ -245,8 +245,8 @@
     },
     {
       "path": "docs/WEAVE_Project_Overview.pdf",
-      "bytes": 57769,
-      "sha256": "25e9d5dd4793d837874ae785b3b79050825d605b44685a29e2988eb097909b75"
+      "bytes": 57761,
+      "sha256": "f8eddbb00d8813e18ac79296819d1b7e9f78c394b299dc41361ebf6e1e5949ec"
     },
     {
       "path": "docs/acceptance.md",
@@ -356,7 +356,7 @@
     {
       "path": "docs/overview-build.json",
       "bytes": 1124,
-      "sha256": "b0916f80741cc9d5ef072a585e727e0f08accdca67e2bfa61c406255dd5c813d"
+      "sha256": "fa346eed5a68e2c1bf55370bf5e02383f10425571a54fbfa618e2c83cd3b0711"
     },
     {
       "path": "docs/overview-content.json",
@@ -395,8 +395,8 @@
     },
     {
       "path": "docs/validation.md",
-      "bytes": 3710,
-      "sha256": "c0c1a9c4171cb93ec13ec7159ef7d94c8b3f0f6fd8f8f158b44353ade164e9f8"
+      "bytes": 3966,
+      "sha256": "3ec1152813d226c2cc170d9b4c04ccfcd18b9baac663147f47032815b04725ae"
     },
     {
       "path": "docs/vault-and-recovery.md",

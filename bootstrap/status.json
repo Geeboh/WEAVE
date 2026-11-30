@@ -6,8 +6,11 @@
   "milestones": [
     {
       "id": "M0",
-      "status": "in_progress",
-      "evidence": []
+      "status": "done",
+      "evidence": [
+        "docs/validation.md",
+        "https://github.com/Geeboh/WEAVE/actions/runs/46532185322"
+      ]
     },
     {
       "id": "M1",
@@ -50,5 +53,6 @@
       "evidence": []
     }
   ],
-  "next_task": "M0-T03"
+  "next_task": "M1-T01",
+  "note": "M0 bootstrap is qualified. M1 is ready to begin; no production dashboard or ingestion service is implemented yet."
 }

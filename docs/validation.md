@@ -8,10 +8,10 @@ Prepared 1 December 2026. Scope: bootstrap source integrity, contract examples, 
 | --- | --- | --- |
 | Python utility and installer tests | 26 passed | `python3 -m unittest discover -s tests -v` |
 | Installer syntax | Passed | `sh -n scripts/install.sh` |
-| Schema validation | Expected outcomes checked by pack verifier | Positive/negative examples, defaults, profiles and standards |
+| Schema validation | 36 expectations passed | Positive/negative examples, defaults, profiles and standards |
 | Requirement traceability | Checked by pack verifier | 97 requirements, 97 acceptance specifications, 51 tasks across M0-M8 |
 | Brochure reproducibility | Passed | `python3 scripts/build-overview.py --check` |
-| Brochure visual review | Three pages rendered and inspected | No clipping, overlap or broken glyphs; current milestone M0 |
+| Brochure visual review | Three pages rendered and inspected | No clipping, overlap or broken glyphs; current milestone M0, bootstrap complete |
 | Original brochure preservation | Passed | SHA-256 `a3771a4072581b607303a337593f28cd0393b6add358a362db880dec3f00e0fb`, 80,365 bytes |
 
 The package verifier checks exact hashes, bytes, JSON syntax, schema fixtures, local Markdown links, dependencies and traceability. Its manifest is refreshed after reviewed changes. It is an integrity check, not a code-signing or security guarantee.
@@ -20,7 +20,7 @@ The installer tests use temporary local release artifacts and fake version-repor
 
 ## Compiler qualification
 
-The authoring environment has no Cargo or rustc. Twelve meaningful Rust foundation tests are included, but were not executed locally. The repository's [quality workflow](../.github/workflows/quality.yml) runs the workspace tests and release build with Rust 1.85.0. M0 must retain a pending compiler gate until that workflow or an equivalent local run supplies successful evidence on the published source revision.
+The authoring environment has no Cargo or rustc, so compiler qualification ran in GitHub Actions with Rust 1.85.0. [Quality run 46532185322](https://github.com/Geeboh/WEAVE/actions/runs/46532185322) passed on source commit `211a42c259af7aaffc74517d345fe76a21c8abf5`: **12 Rust tests passed**, the complete workspace release build succeeded, and the independent Python/package/brochure job passed. The subsequent qualification-record commit changes documentation, status, brochure and its integrity manifest; the qualified Rust and installer source remains unchanged. M0 is complete and M1-T01 is the next task.
 
 No formatting, clippy, vulnerability-scan or performance result is claimed unless separately recorded. Source inspection is not a substitute for compilation.
 
@@ -46,4 +46,4 @@ cargo test --workspace --locked --offline
 cargo build --workspace --release --locked --offline
 ```
 
-When the last two checks pass, retain their exact revision and run URL, update milestone evidence, regenerate the brochure if status changes, and refresh the manifest. Do not use a prior green workflow as evidence for newly changed source without assessing the difference.
+For subsequent changes, retain the exact revision and run URL, update milestone evidence, regenerate the brochure when its source status changes, and refresh the manifest. Re-run the relevant checks for changed implementation. Do not use a prior green workflow as evidence for newly changed source without assessing the difference.

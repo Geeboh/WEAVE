@@ -145,8 +145,8 @@
     },
     {
       "path": "bootstrap/status.json",
-      "bytes": 3051,
-      "sha256": "f196a99744b111a40cb614a184ca885b2f6ae83066a221af1d1e74f923fe8719"
+      "bytes": 3076,
+      "sha256": "dd91f56b2dd0de6658b8a753590eac9679ef4e95f99472bf7ade5e2b669491c0"
     },
     {
       "path": "config/defaults.json",

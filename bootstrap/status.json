@@ -53,8 +53,9 @@
  "M2-T02 fail-closed admission and verification commit 589ad99869",
  "M2-T03 policy-first indexed retrieval commit 27ea2d06fc",
  "M2-T04 bounded v1 transport commit 69965f4aca",
- "cargo test --workspace --locked --offline: 55 passed",
- "python3 scripts/verify-pack.py --root .: PASS, 167 files"
+ "M2-T05 token ledger and reuse baseline commit 92d448559c",
+ "cargo test --workspace --locked --offline: 58 passed",
+ "python3 scripts/verify-pack.py --root .: PASS, 169 files"
  ]
  },
     {
@@ -88,6 +89,6 @@
       "evidence": []
     }
   ],
- "next_task": "M2-T05",
- "note": "M2-T01 through M2-T04 are implemented and pushed. Native LAN dashboard routes remain unchanged. Versioned authenticated transport exposes bounded status, capabilities, find, get, assess, and reuse-policy operations; MCP and OMP remain explicit unavailable capabilities. M2-T05 token ledger and task harness is next. M1 remains qualified with the user-approved AC-097 second-host waiver; the waiver is not pass evidence. Tree-sitter structural parsing and useful indexed candidate population remain explicit gaps. MIT remains selected for original WEAVE code/docs."
+ "next_task": "M2-T06",
+ "note": "M2-T01 through M2-T05 are implemented and pushed. Token usage records persist exact payload budgets, measured or estimated tokens, model/tool calls, retries, cache counters, and wall time. The baseline harness records reuse-first, generation-first, and failed-reuse paths without inventing savings. M2-T06 qualification and alpha.2 release packaging is next. Useful indexed candidate population, Tree-sitter parsing, MCP, OMP, and stable second-host qualification remain open. MIT remains selected for original WEAVE code/docs."
 }

@@ -19,6 +19,7 @@ mod explorer;
 mod inventory;
 mod operations;
 mod recovery;
+mod syntax;
 
 pub use auth::{Actor, AuthorizedSession, SessionCredentials, SessionScope};
 pub use config::{
@@ -50,8 +51,12 @@ pub use recovery::{
     BackupManifest, BackupObject, BackupRecord, BackupRestorePrerequisites, BackupSecurity,
     CheckState, DoctorReport, DoctorState, RestoreReport,
 };
+pub use syntax::{
+    extract_syntax, CandidateFamily, SyntaxCoverage, SyntaxLanguage, SyntaxReport, SyntaxSymbol,
+    MAX_SYNTAX_INPUT_BYTES,
+};
 
-const SCHEMA_VERSION: u32 = 5;
+const SCHEMA_VERSION: u32 = 6;
 const MANIFEST_SCHEMA_VERSION: u32 = 1;
 const DATABASE_FILE: &str = "catalogue.sqlite3";
 static NEXT_STAGE_ID: AtomicU64 = AtomicU64::new(0);
@@ -1340,7 +1345,34 @@ fn run_migrations(connection: &Connection) -> Result<(), StoreError> {
  cleanup_succeeded INTEGER NOT NULL CHECK(cleanup_succeeded IN (0, 1)),
  started_at INTEGER NOT NULL,
  completed_at INTEGER
- );"
+ );
+ CREATE TABLE IF NOT EXISTS syntax_analyses(
+ analysis_id TEXT PRIMARY KEY,
+ revision_id TEXT NOT NULL UNIQUE REFERENCES asset_revisions(revision_id),
+ language TEXT NOT NULL,
+ coverage TEXT NOT NULL CHECK(coverage IN ('complete', 'degraded', 'unsupported')),
+ adapter TEXT NOT NULL,
+ raw_sha256 TEXT NOT NULL CHECK(length(raw_sha256) = 64 AND raw_sha256 NOT GLOB '*[^0-9a-f]*'),
+ normalized_fingerprint TEXT NOT NULL,
+ report_json TEXT NOT NULL,
+ created_at INTEGER NOT NULL
+ );
+ CREATE TABLE IF NOT EXISTS candidate_families(
+ family_id TEXT PRIMARY KEY,
+ language TEXT NOT NULL,
+ normalized_fingerprint TEXT NOT NULL,
+ created_at INTEGER NOT NULL,
+ UNIQUE(language, normalized_fingerprint)
+ );
+ CREATE TABLE IF NOT EXISTS syntax_family_members(
+ family_id TEXT NOT NULL REFERENCES candidate_families(family_id),
+ analysis_id TEXT NOT NULL REFERENCES syntax_analyses(analysis_id),
+ revision_id TEXT NOT NULL REFERENCES asset_revisions(revision_id),
+ PRIMARY KEY(family_id, analysis_id),
+ UNIQUE(family_id, revision_id)
+ );
+ CREATE INDEX IF NOT EXISTS syntax_family_members_revision
+ ON syntax_family_members(revision_id);"
     )?;
     transaction.execute(
         "INSERT INTO schema_migrations(version, applied_at) VALUES (?1, ?2)",

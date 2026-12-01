@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "pack_version": "1.0.0",
  "product_version": "0.1.0-alpha.1",
- "current_milestone": "M1",
+ "current_milestone": "M2",
   "milestones": [
     {
       "id": "M0",
@@ -45,10 +45,12 @@
  ]
  },
     {
-      "id": "M2",
-      "status": "planned",
-      "evidence": []
-    },
+ "id": "M2",
+ "status": "in_progress",
+ "evidence": [
+ "M2-T01 syntax extraction and candidate-family implementation in progress"
+ ]
+ },
     {
       "id": "M3",
       "status": "planned",
@@ -81,5 +83,5 @@
     }
   ],
  "next_task": "M2-T01",
- "note": "M1 is qualified for the 0.1.0-alpha.1 candidate with the user-approved AC-097 second-host waiver. The waiver is not pass evidence; retest before stable. MIT is selected for original WEAVE code/docs. Service-manager lifecycle and future M2 work remain."
+ "note": "M2 started after the published 0.1.0-alpha.1 release. M1 remains qualified with the user-approved AC-097 second-host waiver; the waiver is not pass evidence. M2-T01 uses a bounded lexical fallback until a versioned Tree-sitter adapter is available. MIT remains selected for original WEAVE code/docs."
 }

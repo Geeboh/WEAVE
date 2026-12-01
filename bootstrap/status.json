@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "pack_version": "1.0.0",
- "product_version": "0.2.0-alpha.1",
+ "product_version": "0.2.0-alpha.2",
  "current_milestone": "M3",
   "milestones": [
     {
@@ -81,7 +81,10 @@
  "PR #4 merged as d59b2655305f208762a112417d5ed7f7e88cbf40",
  "tag v0.2.0-alpha.1",
  "https://github.com/Geeboh/WEAVE/releases/tag/v0.2.0-alpha.1",
- "GitHub release assets and SHA256SUMS remote verification"
+ "GitHub release assets and SHA256SUMS remote verification",
+ "token ledger fix commit a5a3c15136",
+ "PR #6 merged as daa0a6e1e3ba4de966cbc4cfc672544f935bd2b3",
+ "cargo test --workspace --locked --offline: 78 passed"
  ]
  },
     {
@@ -110,6 +113,6 @@
       "evidence": []
     }
   ],
- "next_task": "M4-T01",
- "note": "M3 alpha.1 is published at https://github.com/Geeboh/WEAVE/releases/tag/v0.2.0-alpha.1. The second-LAN-host check remains an owner-approved alpha waiver and is not pass evidence. Context-specific escaping, filesystem execution adapters, verification execution results, MCP, OMP, service-manager lifecycle, and stable LAN qualification remain open. Native LAN dashboard remains mandatory and unchanged. MIT remains selected."
+ "next_task": "M3-T06",
+ "note": "M3 alpha.2 republishes the M3 line with verified token-savings accounting. Savings require completed, verified matching task paths; takeover attempts retain both totals. The second-LAN-host check remains an owner-approved alpha waiver and is not pass evidence. Native LAN dashboard remains mandatory and unchanged. MIT remains selected."
 }

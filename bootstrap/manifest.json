@@ -270,8 +270,8 @@
     },
     {
       "path": "crates/weave-core/src/ledger.rs",
-      "bytes": 3858,
-      "sha256": "761c15b9d444f2fce4ca68dc7affa5ddf5c83b73c06888175f43a67004288daf"
+      "bytes": 5822,
+      "sha256": "d1ca1558a8b09e001226a576e8f38b0400bf84e5c6d7dcb9ab2650fa13f9ad9b"
     },
     {
       "path": "crates/weave-core/src/lib.rs",

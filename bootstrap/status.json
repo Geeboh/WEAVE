@@ -46,7 +46,7 @@
  },
     {
  "id": "M2",
- "status": "in_progress",
+ "status": "done",
  "evidence": [
  "M2-T01 syntax extraction and candidate-family commit 7682a8ef18",
  "M2-T01 manifest commit 65e038ee56",
@@ -54,8 +54,13 @@
  "M2-T03 policy-first indexed retrieval commit 27ea2d06fc",
  "M2-T04 bounded v1 transport commit 69965f4aca",
  "M2-T05 token ledger and reuse baseline commit 92d448559c",
+ "M2-T06 qualification docs/m2-alpha2-qualification.md",
+ "PR #2 merged as eefac0ccabd7d74399f5517d891b1c49f85ce249",
+ "tag v0.1.0-alpha.2",
+ "https://github.com/Geeboh/WEAVE/releases/tag/v0.1.0-alpha.2",
+ "GitHub release assets and SHA256SUMS remote verification",
  "cargo test --workspace --locked --offline: 58 passed",
- "python3 scripts/verify-pack.py --root .: PASS, 169 files"
+ "python3 scripts/verify-pack.py --root .: PASS, 172 files on clean tree"
  ]
  },
     {
@@ -89,6 +94,6 @@
       "evidence": []
     }
   ],
- "next_task": "M2-T06",
- "note": "M2-T01 through M2-T05 are implemented and pushed. Token usage records persist exact payload budgets, measured or estimated tokens, model/tool calls, retries, cache counters, and wall time. The baseline harness records reuse-first, generation-first, and failed-reuse paths without inventing savings. M2-T06 qualification and alpha.2 release packaging is next. Useful indexed candidate population, Tree-sitter parsing, MCP, OMP, and stable second-host qualification remain open. MIT remains selected for original WEAVE code/docs."
+ "next_task": "M3-T01",
+ "note": "M2 alpha.2 is published at https://github.com/Geeboh/WEAVE/releases/tag/v0.1.0-alpha.2. The second-LAN-host check remains an owner-approved alpha waiver and is not pass evidence. Useful indexed candidate population, Tree-sitter parsing, MCP, OMP, service-manager lifecycle, and stable LAN qualification remain open. MIT remains selected for original WEAVE code/docs."
 }

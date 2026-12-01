@@ -7,7 +7,7 @@ import re
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
-IGNORED_DIRS = {".git", ".venv", "venv", "node_modules", "target", "__pycache__", ".pytest_cache", ".cache", "reports", "artifacts", "dist", ".build", "tmp"}
+IGNORED_DIRS = {".git", ".venv", "venv", "node_modules", "target", "__pycache__", ".pytest_cache", ".cache", "reports", "artifacts", "dist", ".build", "tmp", ".codegraph"}
 IGNORED_FILES = {".DS_Store", "bootstrap/manifest.json"}
 
 

@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "pack_version": "1.0.0",
   "product_version": "0.0.0",
-  "current_milestone": "M0",
+ "current_milestone": "M1",
   "milestones": [
     {
       "id": "M0",
@@ -13,10 +13,15 @@
       ]
     },
     {
-      "id": "M1",
-      "status": "planned",
-      "evidence": []
-    },
+ "id": "M1",
+ "status": "in_progress",
+ "evidence": [
+ "crates/weave-store/src/lib.rs",
+ "cargo test -p weave-store --locked --offline",
+ "python3 scripts/verify-pack.py --root .",
+ "bootstrap/manifest.json"
+ ]
+ },
     {
       "id": "M2",
       "status": "planned",
@@ -53,6 +58,6 @@
       "evidence": []
     }
   ],
-  "next_task": "M1-T01",
-  "note": "M0 bootstrap is qualified. M1 is ready to begin; no production dashboard or ingestion service is implemented yet."
+ "next_task": "M1-T02",
+ "note": "M1-T01 canonical store is implemented and focused checks pass. M1-T02 is next; native LAN dashboard, auth, inventory and backup remain unimplemented."
 }

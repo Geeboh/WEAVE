@@ -45,13 +45,13 @@
     },
     {
       "path": "Cargo.lock",
-      "bytes": 327,
-      "sha256": "ff4e0a55d8ce956c691afd550e89b374856be73faba2dbde5d41313b33969101"
+      "bytes": 8129,
+      "sha256": "eac2c42f717c55d49cdf3657f1bdacccd15f2b186b822a515622ad85fe77bb05"
     },
     {
       "path": "Cargo.toml",
-      "bytes": 347,
-      "sha256": "c4f1e84cd122ecf5e94561800f8f1c59e3b5fa058f66f581bc2068d13d33a697"
+      "bytes": 369,
+      "sha256": "e99bd256e3f462c1eee86f6ecf6aa139faa92477151796dad4bd1c840a866c5a"
     },
     {
       "path": "LICENSE-DECISION.md",
@@ -105,8 +105,8 @@
     },
     {
       "path": "bootstrap/status.json",
-      "bytes": 1102,
-      "sha256": "262cae8ae8308c5c2f343a0cb96f5d63eefee00e282306019597a6dc88bd701c"
+      "bytes": 1277,
+      "sha256": "58c64677a716dc90b6661754b7a31a8bb8d4f24f4a13fc05ec76444daba6dd77"
     },
     {
       "path": "config/defaults.json",
@@ -244,9 +244,19 @@
       "sha256": "d167b8c1c5ea691a6658f788af1adbb92eee2248c6c0e628f00de56887350dd7"
     },
     {
+      "path": "crates/weave-store/Cargo.toml",
+      "bytes": 330,
+      "sha256": "78b683de12b1a712538ea5f733be84801c355667028dda155ba9f7026d6a82c5"
+    },
+    {
+      "path": "crates/weave-store/src/lib.rs",
+      "bytes": 37867,
+      "sha256": "ebba3a026ec38c5c6bd2953c9d46c44090cbcbdae7d2d35e5e5a27fe1fd593e5"
+    },
+    {
       "path": "docs/WEAVE_Project_Overview.pdf",
-      "bytes": 57761,
-      "sha256": "f8eddbb00d8813e18ac79296819d1b7e9f78c394b299dc41361ebf6e1e5949ec"
+      "bytes": 57786,
+      "sha256": "ff29bf15c1509416d97cc44a60632ce1647cf7f41a41bcaff7b91019ef6e84ca"
     },
     {
       "path": "docs/acceptance.md",
@@ -356,7 +366,7 @@
     {
       "path": "docs/overview-build.json",
       "bytes": 1124,
-      "sha256": "fa346eed5a68e2c1bf55370bf5e02383f10425571a54fbfa618e2c83cd3b0711"
+      "sha256": "c3b8655003e372d9be61a6e33c23ac2a6fb2b0711956875aea55a835b82b7879"
     },
     {
       "path": "docs/overview-content.json",
@@ -635,8 +645,8 @@
     },
     {
       "path": "scripts/packlib.py",
-      "bytes": 11740,
-      "sha256": "ccf8884508d301a6528cc696bf385e13c87bc9f295d126e69054015d44d3c2ad"
+      "bytes": 11754,
+      "sha256": "495d246b4864fe4873c9f07d5ced0a5b44a0ef64934439777fd2ae687cb5549b"
     },
     {
       "path": "scripts/update-manifest.py",

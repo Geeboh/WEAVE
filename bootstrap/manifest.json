@@ -145,8 +145,8 @@
     },
     {
       "path": "bootstrap/status.json",
-      "bytes": 2350,
-      "sha256": "a551e52ba68fe9a57227bd317e32bc499e910f15c30801b2fafd49fffb080f12"
+      "bytes": 2462,
+      "sha256": "1036f6009b56d41fbbe71457bf807322d84d63345cd626a5b826cb0a59af39a3"
     },
     {
       "path": "config/defaults.json",
@@ -350,8 +350,8 @@
     },
     {
       "path": "crates/weave-store/src/lib.rs",
-      "bytes": 68429,
-      "sha256": "03bbebe288410d1235f8248570a2f48cff22f4379de3a7ba9ad7a1e2691d4a41"
+      "bytes": 69711,
+      "sha256": "785003a1e78bc20dfad821f52c34ce7af5bc66589508a1045c8074d390aefc7c"
     },
     {
       "path": "crates/weave-store/src/operations.rs",
@@ -362,6 +362,11 @@
       "path": "crates/weave-store/src/recovery.rs",
       "bytes": 49578,
       "sha256": "38b6b45ad037fd1e18a22e54fe6adc06bc391a4af0c9d07534bc99dd90bcbc9b"
+    },
+    {
+      "path": "crates/weave-store/src/syntax.rs",
+      "bytes": 18250,
+      "sha256": "ab26884b7c0259e489787cf3bf87e999d6512ded5459e8b60e7587dcbaa8249b"
     },
     {
       "path": "docs/WEAVE_Project_Overview.pdf",
@@ -507,6 +512,11 @@
       "path": "docs/release-engineering.md",
       "bytes": 11469,
       "sha256": "4c283cc5c25bdcff421b40896a4a127fc4e24e1790098b9b1b76bd30161b2720"
+    },
+    {
+      "path": "docs/release-notes-v0.1.0-alpha.1.md",
+      "bytes": 1292,
+      "sha256": "b3b456b0abb4fbbe9a6fd46badf8d6593a54ea96897ca473a47ef1e98b0e8a77"
     },
     {
       "path": "docs/roadmap.md",

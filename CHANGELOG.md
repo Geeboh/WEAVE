@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.0-alpha.1 M3 candidate
+
+- Adds scoped standard packs, authorized exceptions, and requirement drift detection.
+- Adds strict typed templates, deterministic rendering, redacted provenance, and three-way update decisions.
+- Adds revision-pinned reconciliation plans, structural recipe ordering, stale guards, and apply receipts.
+- Adds bounded verification admission and extraction-free diagnostic archive analysis.
+
+This alpha retains the M2 second-LAN-host waiver as an explicit non-pass exception. Context-specific escaping, filesystem execution adapters, MCP, OMP, service-manager lifecycle, and stable qualification remain open.
+
 ## 0.1.0-alpha.2 M2 candidate
 
 - Adds bounded JavaScript and TypeScript syntax summaries with degraded coverage, raw hashes, normalized fingerprints, and candidate families.

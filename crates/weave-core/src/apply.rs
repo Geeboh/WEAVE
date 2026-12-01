@@ -1,6 +1,6 @@
 use std::collections::BTreeMap;
 
-use crate::reconcile::{check_stale, PlanStatus, ReconcilePlan};
+use crate::reconcile::{PlanStatus, ReconcilePlan};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ApplyState {

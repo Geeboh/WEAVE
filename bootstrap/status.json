@@ -84,7 +84,11 @@
  "GitHub release assets and SHA256SUMS remote verification",
  "token ledger fix commit a5a3c15136",
  "PR #6 merged as daa0a6e1e3ba4de966cbc4cfc672544f935bd2b3",
- "cargo test --workspace --locked --offline: 78 passed"
+ "cargo test --workspace --locked --offline: 78 passed",
+ "PR #7 merged as 91b46a05cff3e6ce85fb32c76517ec2864c4c408",
+ "tag v0.2.0-alpha.2",
+ "https://github.com/Geeboh/WEAVE/releases/tag/v0.2.0-alpha.2",
+ "GitHub release assets, metadata, and SHA256SUMS remote verification"
  ]
  },
     {
@@ -113,6 +117,6 @@
       "evidence": []
     }
   ],
- "next_task": "M3-T06",
- "note": "M3 alpha.2 republishes the M3 line with verified token-savings accounting. Savings require completed, verified matching task paths; takeover attempts retain both totals. The second-LAN-host check remains an owner-approved alpha waiver and is not pass evidence. Native LAN dashboard remains mandatory and unchanged. MIT remains selected."
+ "next_task": "M4-T01",
+ "note": "M3 alpha.2 is published at https://github.com/Geeboh/WEAVE/releases/tag/v0.2.0-alpha.2. Savings require completed, verified matching task paths; takeover attempts retain both totals. The second-LAN-host check remains an owner-approved alpha waiver and is not pass evidence. Native LAN dashboard remains mandatory and unchanged. MIT remains selected."
 }

@@ -69,7 +69,7 @@
  "evidence": [
  "M3-T01 standard core commit 33addcb526",
  "cargo test --workspace --locked --offline: 63 passed"
- ],
+ ]
  },
     {
       "id": "M4",

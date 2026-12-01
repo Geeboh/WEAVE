@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "pack_version": "1.0.0",
  "product_version": "0.1.0-alpha.1",
- "current_milestone": "M2",
+ "current_milestone": "M3",
   "milestones": [
     {
       "id": "M0",
@@ -65,9 +65,12 @@
  },
     {
       "id": "M3",
-      "status": "planned",
-      "evidence": []
-    },
+ "status": "in_progress",
+ "evidence": [
+ "M3-T01 standard core commit 33addcb526",
+ "cargo test --workspace --locked --offline: 63 passed"
+ ],
+ },
     {
       "id": "M4",
       "status": "planned",
@@ -94,6 +97,6 @@
       "evidence": []
     }
   ],
- "next_task": "M3-T01",
- "note": "M2 alpha.2 is published at https://github.com/Geeboh/WEAVE/releases/tag/v0.1.0-alpha.2. The second-LAN-host check remains an owner-approved alpha waiver and is not pass evidence. Useful indexed candidate population, Tree-sitter parsing, MCP, OMP, service-manager lifecycle, and stable LAN qualification remain open. MIT remains selected for original WEAVE code/docs."
+ "next_task": "M3-T02",
+ "note": "M3-T01 adds versioned standard packs, monotonic scoped inheritance, authorized exceptions, and drift reporting with immutable store records. M3-T02 template schemas and deterministic rendering is next. Product remains 0.1.0-alpha.2 until M3 qualification. Native LAN dashboard remains mandatory and unchanged. MIT remains selected. Second-LAN-host waiver remains alpha-only non-pass evidence."
 }

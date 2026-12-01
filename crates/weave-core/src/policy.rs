@@ -42,6 +42,34 @@ pub enum Check {
     NotRun,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum VerificationKind {
+    Contract,
+    Static,
+    Security,
+    Dependency,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct VerificationEvidence {
+    pub subject_revision: String,
+    pub contract_revision: String,
+    pub context_digest: String,
+    pub kind: VerificationKind,
+    pub status: Check,
+    pub observed_at: u64,
+    pub expires_at: u64,
+    pub tested_scope: String,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct AdmissionInput<'a> {
+    pub asset: &'a AssetCandidate,
+    pub policy: &'a ReusePolicy,
+    pub verification: Option<&'a VerificationEvidence>,
+    pub now: u64,
+}
+
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Evidence {
     pub subject_revision: String,
@@ -94,6 +122,9 @@ pub enum Rejection {
     EvidenceWrongContext,
     EvidenceStaleOrFuture,
     ContractNotPassed,
+    ContractVerificationMissing,
+    ContractVerificationInvalid,
+    ContractVerificationIncomplete,
     SecurityNotPassed,
     FunctionalNotPassed,
     DependenciesNotPassed,
@@ -202,4 +233,37 @@ pub fn assess_reuse(asset: &AssetCandidate, policy: &ReusePolicy, now: u64) -> E
         }
     }
     Eligibility { reasons }
+}
+
+/// Admission adds the contract-evidence gate without weakening legacy policy checks.
+pub fn assess_admission(input: AdmissionInput<'_>) -> Eligibility {
+    let mut eligibility = assess_reuse(input.asset, input.policy, input.now);
+    if !input.asset.is_code {
+        return eligibility;
+    }
+    let Some(verification) = input.verification else {
+        eligibility
+            .reasons
+            .push(Rejection::ContractVerificationMissing);
+        return eligibility;
+    };
+    if verification.kind != VerificationKind::Contract
+        || verification.status != Check::Passed
+        || verification.subject_revision != input.asset.revision
+        || verification.contract_revision.trim().is_empty()
+        || verification.context_digest != input.policy.context_digest
+        || verification.observed_at > input.now
+        || verification.expires_at <= input.now
+        || verification.expires_at <= verification.observed_at
+    {
+        eligibility
+            .reasons
+            .push(Rejection::ContractVerificationInvalid);
+    }
+    if verification.tested_scope.trim().is_empty() {
+        eligibility
+            .reasons
+            .push(Rejection::ContractVerificationIncomplete);
+    }
+    eligibility
 }

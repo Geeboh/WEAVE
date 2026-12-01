@@ -270,13 +270,18 @@
     },
     {
       "path": "crates/weave-core/src/policy.rs",
-      "bytes": 5994,
-      "sha256": "2ae2cdd75a9b8f2dad82d577c2ebfdf163192eef151c72738830837588e5e39f"
+      "bytes": 7999,
+      "sha256": "9aab7bdee43e4032afb0f9e72ba6ee29c21bf25a4bc0bc9337db35ad4f352dfc"
     },
     {
       "path": "crates/weave-core/src/retrieval.rs",
       "bytes": 4640,
       "sha256": "c57adbf3aa1a2724ceaf1e0d9ecf23a776a80a6af3e497652da8bc98f18feccf"
+    },
+    {
+      "path": "crates/weave-core/tests/admission.rs",
+      "bytes": 4173,
+      "sha256": "99006d99b94329cf698474992b220e6862bd9c331e4f19b1d403045077fd7d84"
     },
     {
       "path": "crates/weave-core/tests/policy.rs",
@@ -350,8 +355,8 @@
     },
     {
       "path": "crates/weave-store/src/lib.rs",
-      "bytes": 69711,
-      "sha256": "785003a1e78bc20dfad821f52c34ce7af5bc66589508a1045c8074d390aefc7c"
+      "bytes": 71605,
+      "sha256": "3e925fd247ea2ce17a4c49db825e3707b474c6be3bf8d9f3ce8674edb6af14a4"
     },
     {
       "path": "crates/weave-store/src/operations.rs",
@@ -367,6 +372,11 @@
       "path": "crates/weave-store/src/syntax.rs",
       "bytes": 18250,
       "sha256": "ab26884b7c0259e489787cf3bf87e999d6512ded5459e8b60e7587dcbaa8249b"
+    },
+    {
+      "path": "crates/weave-store/src/verification.rs",
+      "bytes": 13594,
+      "sha256": "ee8e1634e3b094ce1680b8c0b1982af9a4c45d6b6a564a2d9b92c4e5bec3f596"
     },
     {
       "path": "docs/WEAVE_Project_Overview.pdf",

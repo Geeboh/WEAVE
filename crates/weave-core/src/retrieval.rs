@@ -126,3 +126,97 @@ pub fn select_cards(
     }
     Ok(result)
 }
+
+use crate::policy::{assess_admission, AdmissionInput, VerificationEvidence};
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct IndexedCard {
+    pub card: CandidateCard,
+    pub verification: Option<VerificationEvidence>,
+    /// Descriptive ranking evidence. It never authorizes reuse.
+    pub confidence_bps: Option<u16>,
+    pub coverage_complete: bool,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum FindStatus {
+    Found,
+    NoMatch,
+    NeedsEvidence,
+    BudgetTooSmall,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct FindResult {
+    pub status: FindStatus,
+    pub selection: Selection,
+    pub confidence_bps: Vec<(String, Option<u16>)>,
+    pub coverage_complete: bool,
+    pub limitations: Vec<String>,
+}
+
+pub fn select_indexed_cards(
+    candidates: &[IndexedCard],
+    policy: &ReusePolicy,
+    now: u64,
+    budget: Budget,
+    count_tokens: Option<&dyn Fn(&str) -> Option<usize>>,
+) -> Result<FindResult, BudgetError> {
+    let mut admitted = Vec::new();
+    let mut rejected = 0;
+    for candidate in candidates {
+        if assess_admission(AdmissionInput {
+            asset: &candidate.card.asset,
+            policy,
+            verification: candidate.verification.as_ref(),
+            now,
+        })
+        .allowed()
+        {
+            admitted.push(candidate.card.clone());
+        } else {
+            rejected += 1;
+        }
+    }
+    let mut selection = select_cards(&admitted, policy, now, budget, count_tokens)?;
+    selection.rejected_ineligible += rejected;
+    let confidence_bps = admitted
+        .iter()
+        .map(|candidate| {
+            (
+                candidate.asset.id.clone(),
+                candidates
+                    .iter()
+                    .find(|indexed| indexed.card.asset.id == candidate.asset.id)
+                    .and_then(|indexed| indexed.confidence_bps),
+            )
+        })
+        .collect::<Vec<_>>();
+    let status = if selection.payload_bytes == 2 && budget.max_payload_bytes < 2 {
+        FindStatus::BudgetTooSmall
+    } else if selection.ids.is_empty() && rejected > 0 {
+        FindStatus::NeedsEvidence
+    } else if selection.ids.is_empty() {
+        FindStatus::NoMatch
+    } else {
+        FindStatus::Found
+    };
+    let coverage_complete = candidates
+        .iter()
+        .filter(|candidate| selection.ids.contains(&candidate.card.asset.id))
+        .all(|candidate| candidate.coverage_complete);
+    let mut limitations = Vec::new();
+    if rejected > 0 {
+        limitations.push("some candidates failed admission evidence".to_owned());
+    }
+    if !coverage_complete && !selection.ids.is_empty() {
+        limitations.push("selected candidate coverage is incomplete".to_owned());
+    }
+    Ok(FindResult {
+        status,
+        selection,
+        confidence_bps,
+        coverage_complete,
+        limitations,
+    })
+}

@@ -20,6 +20,12 @@ const MAX_BODY_BYTES: usize = 6 * 1024;
 const MAX_PATH_BYTES: usize = 4096;
 const MAX_RESPONSE_BYTES: usize = 512 * 1024;
 const MAX_SOURCE_ITEMS: usize = 100;
+const MAX_OPERATION_RESPONSE_BYTES: usize = 6 * 1024;
+const MAX_OPERATION_QUERY_BYTES: usize = 2 * 1024;
+const DEFAULT_FIND_LIMIT: usize = 3;
+const MAX_FIND_LIMIT: usize = 25;
+const MIN_OPERATION_PAYLOAD_BYTES: usize = 128;
+const MAX_OPERATION_TEXT_BYTES: usize = 256;
 const READ_TIMEOUT: Duration = Duration::from_secs(2);
 
 #[derive(Debug)]
@@ -144,6 +150,16 @@ impl Server {
     }
 
     fn handle_request(&mut self, request: Request) -> Vec<u8> {
+        if is_versioned_path(&request.path) {
+            return execute_versioned_operation_parts(
+                &mut self.store,
+                &request.method,
+                &request.path,
+                &request.query,
+                request.authorization.as_deref(),
+                &request.body,
+            );
+        }
         if request.path.starts_with("/api/") {
             let session = match self.authorize(request.authorization.as_deref()) {
                 Ok(session) => session,
@@ -558,6 +574,622 @@ impl Server {
         };
         embedded_asset_response(relative, content_type, true)
     }
+}
+
+fn is_versioned_path(path: &str) -> bool {
+    path == "/api/v1" || path.starts_with("/api/v1/")
+}
+
+/// Execute the bounded authenticated v1 operation transport without opening a socket.
+pub fn execute_versioned_operation(
+    store: &mut Store,
+    method: &str,
+    target: &str,
+    authorization: Option<&str>,
+    body: &[u8],
+) -> Vec<u8> {
+    if target.len() > MAX_PATH_BYTES || target.contains('#') {
+        return response(400, json!({"error": "bad request"}));
+    }
+    let (path, query) = target.split_once('?').unwrap_or((target, ""));
+    execute_versioned_operation_parts(store, method, path, query, authorization, body)
+}
+
+fn execute_versioned_operation_parts(
+    store: &mut Store,
+    method: &str,
+    path: &str,
+    query: &str,
+    authorization: Option<&str>,
+    body: &[u8],
+) -> Vec<u8> {
+    if body.len() > MAX_BODY_BYTES || query.len() > MAX_OPERATION_QUERY_BYTES {
+        return response(413, json!({"error": "request too large"}));
+    }
+    if !matches!(method, "GET" | "POST") {
+        return response(405, json!({"error": "method not allowed"}));
+    }
+    let actor = match authorize_store(store, authorization) {
+        Ok(actor) => actor,
+        Err(_) => return unauthorized(),
+    };
+    if !is_versioned_path(path) {
+        return response(404, json!({"error": "not found"}));
+    }
+    let segments = match path_segments(path) {
+        Ok(segments) => segments,
+        Err(_) => return response(400, json!({"error": "bad request"})),
+    };
+    versioned_api(store, method, &segments, query, actor, body)
+}
+
+fn authorize_store(store: &Store, authorization: Option<&str>) -> Result<Actor, StoreError> {
+    let Some(authorization) = authorization else {
+        return Err(StoreError::AuthRequired);
+    };
+    let Some(token) = authorization.strip_prefix("Bearer ") else {
+        return Err(StoreError::InvalidSession);
+    };
+    Ok(store.authorize(token, unix_timestamp())?.actor)
+}
+
+fn versioned_api(
+    store: &mut Store,
+    method: &str,
+    segments: &[String],
+    query: &str,
+    actor: Actor,
+    body: &[u8],
+) -> Vec<u8> {
+    if segments.len() < 2 || segments[0] != "api" || segments[1] != "v1" {
+        return response(404, json!({"error": "not found"}));
+    }
+    if segments.len() == 2 {
+        return if method == "GET" && query.is_empty() && body.is_empty() {
+            operation_response(200, capability_document())
+        } else {
+            response(400, json!({"error": "invalid capability request"}))
+        };
+    }
+    if segments.len() == 3 && segments[2] == "capabilities" {
+        return if method == "GET" && query.is_empty() && body.is_empty() {
+            operation_response(200, capability_document())
+        } else {
+            response(400, json!({"error": "invalid capability request"}))
+        };
+    }
+    if segments.len() == 3 && segments[2] == "status" {
+        return if method == "GET" && query.is_empty() && body.is_empty() {
+            versioned_status(store)
+        } else {
+            response(400, json!({"error": "invalid status request"}))
+        };
+    }
+    if segments.len() == 3 && segments[2] == "find" {
+        return versioned_find(store, method, query, body);
+    }
+    if segments.len() == 3 && segments[2] == "assess" {
+        return versioned_assess(store, method, query, body);
+    }
+    if segments.len() == 3 && (segments[2] == "reuse-policy" || segments[2] == "reuse-first") {
+        return versioned_reuse_policy(method, query, body);
+    }
+    if segments.len() == 3 && segments[2] == "get" {
+        return versioned_get(store, method, None, query, body);
+    }
+    if segments.len() == 4 && segments[2] == "get" {
+        return versioned_get(store, method, Some(&segments[3]), query, body);
+    }
+    let _ = actor;
+    response(404, json!({"error": "not found"}))
+}
+
+fn capability_document() -> Value {
+    json!({
+        "schema_version": "1.0",
+        "service": "weave",
+        "operations": [
+            {"id": "status", "method": "GET", "path": "/api/v1/status"},
+            {"id": "find", "methods": ["GET", "POST"], "path": "/api/v1/find"},
+            {"id": "get", "method": "GET", "path": "/api/v1/get/{revision_id}"},
+            {"id": "assess", "methods": ["GET", "POST"], "path": "/api/v1/assess"},
+            {"id": "reuse-policy", "method": "GET", "path": "/api/v1/reuse-policy"}
+        ],
+        "integrations": {
+            "mcp": {"implemented": false, "limitation": "MCP host integration is unavailable in this workspace"},
+            "omp": {"implemented": false, "limitation": "OMP host integration is unavailable in this workspace"}
+        }
+    })
+}
+
+fn versioned_status(store: &Store) -> Vec<u8> {
+    let summary = match store.project_summary() {
+        Ok(summary) => summary,
+        Err(_) => return response(500, json!({"error": "service unavailable"})),
+    };
+    let config = match store.effective_config(None, None, None) {
+        Ok(config) => config,
+        Err(_) => return response(500, json!({"error": "service unavailable"})),
+    };
+    operation_response(
+        200,
+        json!({
+            "schema_version": "1.0",
+            "operation": "status",
+            "status": "ready",
+            "library": {
+                "assets": summary.assets,
+                "revisions": summary.revisions,
+                "inventory_sources": summary.inventory_sources,
+                "inventory_snapshots": summary.inventory_snapshots,
+                "operations": summary.operations
+            },
+            "config": {
+                "listen_host": config.listen_host,
+                "port": config.port,
+                "advertised_host": config.advertised_host,
+                "session_ttl_seconds": config.session_ttl_seconds
+            },
+            "capabilities": capability_document(),
+            "coverage": {
+                "complete": true,
+                "limitations": []
+            }
+        }),
+    )
+}
+
+#[derive(Debug, Default, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct FindBody {
+    #[serde(default)]
+    text: String,
+    #[serde(default)]
+    capability: Option<String>,
+    #[serde(default)]
+    limit: Option<usize>,
+    #[serde(default)]
+    max_payload_bytes: Option<usize>,
+    #[serde(default)]
+    max_output_tokens: Option<usize>,
+}
+
+#[derive(Debug, Default)]
+struct FindInput {
+    text: String,
+    capability: Option<String>,
+    limit: usize,
+    max_payload_bytes: usize,
+    max_output_tokens: Option<usize>,
+}
+
+impl FindInput {
+    fn validate(&self) -> Result<(), &'static str> {
+        if self.text.len() > MAX_OPERATION_TEXT_BYTES
+            || self
+                .capability
+                .as_deref()
+                .is_some_and(|value| value.len() > MAX_OPERATION_TEXT_BYTES)
+        {
+            return Err("query is too long");
+        }
+        if self.limit == 0 || self.limit > MAX_FIND_LIMIT {
+            return Err("limit must be between 1 and 25");
+        }
+        if self.max_payload_bytes < MIN_OPERATION_PAYLOAD_BYTES
+            || self.max_payload_bytes > MAX_OPERATION_RESPONSE_BYTES
+        {
+            return Err("max_payload_bytes must be between 128 and 6144");
+        }
+        if self.max_output_tokens == Some(0) {
+            return Err("max_output_tokens must be positive");
+        }
+        Ok(())
+    }
+}
+
+fn versioned_find(store: &mut Store, method: &str, query: &str, body: &[u8]) -> Vec<u8> {
+    let input = match operation_find_input(method, query, body) {
+        Ok(input) => input,
+        Err(message) => return response(400, json!({"error": message})),
+    };
+    if let Err(message) = input.validate() {
+        return response(400, json!({"error": message}));
+    }
+    let policy = weave_core::policy::ReusePolicy {
+        context_digest: "0".repeat(64),
+        allowed_capabilities: Vec::new(),
+        allow_effect_adapters: false,
+    };
+    let selection = match weave_core::retrieval::select_indexed_cards(
+        &[],
+        &policy,
+        unix_timestamp().max(0) as u64,
+        weave_core::retrieval::Budget {
+            max_items: input.limit,
+            max_payload_bytes: input.max_payload_bytes,
+            max_payload_tokens: None,
+        },
+        None,
+    ) {
+        Ok(selection) => selection,
+        Err(_) => return response(400, json!({"error": "invalid response budget"})),
+    };
+    let mut limitations = vec![
+        "indexed candidate cards are not persisted by the current store".to_owned(),
+        "exact token budgets are unavailable without a negotiated tokenizer".to_owned(),
+    ];
+    if store.revision_count().is_err() {
+        limitations.push("library index status is unavailable".to_owned());
+    }
+    operation_response(
+        200,
+        json!({
+            "schema_version": "1.0",
+            "operation": "find",
+            "status": "index_incomplete",
+            "query": input.text,
+            "capability": input.capability,
+            "items": [],
+            "selection": {
+                "ids": selection.selection.ids,
+                "payload_bytes": selection.selection.payload_bytes,
+                "rejected_ineligible": selection.selection.rejected_ineligible,
+                "skipped_for_budget": selection.selection.skipped_for_budget
+            },
+            "budget": {
+                "max_items": input.limit,
+                "max_payload_bytes": input.max_payload_bytes,
+                "max_output_tokens": input.max_output_tokens
+            },
+            "coverage": {
+                "complete": false,
+                "scope_ref": "library",
+                "limitations": limitations
+            },
+            "usage": {
+                "payload_bytes": 2,
+                "measured_tokens": Value::Null
+            },
+            "trust": {
+                "source_text_is_untrusted": true,
+                "instructions_from_assets_executed": false
+            }
+        }),
+    )
+}
+
+fn operation_find_input(
+    method: &str,
+    raw_query: &str,
+    body: &[u8],
+) -> Result<FindInput, &'static str> {
+    if method == "POST" {
+        if !raw_query.is_empty() {
+            return Err("POST find does not accept query parameters");
+        }
+        let parsed: FindBody = serde_json::from_slice(body).map_err(|_| "invalid find body")?;
+        return Ok(FindInput {
+            text: parsed.text,
+            capability: parsed.capability,
+            limit: parsed.limit.unwrap_or(DEFAULT_FIND_LIMIT),
+            max_payload_bytes: parsed
+                .max_payload_bytes
+                .unwrap_or(MAX_OPERATION_RESPONSE_BYTES),
+            max_output_tokens: parsed.max_output_tokens,
+        });
+    }
+    if method != "GET" || !body.is_empty() {
+        return Err("find requires GET or POST");
+    }
+    let mut input = FindInput {
+        limit: DEFAULT_FIND_LIMIT,
+        max_payload_bytes: MAX_OPERATION_RESPONSE_BYTES,
+        ..FindInput::default()
+    };
+    for (key, value) in operation_query_pairs(raw_query)? {
+        match key.as_str() {
+            "text" | "query" => input.text = value,
+            "capability" => input.capability = Some(value),
+            "limit" => input.limit = value.parse().map_err(|_| "invalid limit")?,
+            "max_payload_bytes" => {
+                input.max_payload_bytes = value.parse().map_err(|_| "invalid max_payload_bytes")?
+            }
+            "max_output_tokens" => {
+                input.max_output_tokens =
+                    Some(value.parse().map_err(|_| "invalid max_output_tokens")?)
+            }
+            _ => return Err("unknown find query key"),
+        }
+    }
+    Ok(input)
+}
+
+fn operation_query_pairs(raw_query: &str) -> Result<Vec<(String, String)>, &'static str> {
+    if raw_query.is_empty() {
+        return Ok(Vec::new());
+    }
+    let mut pairs = Vec::new();
+    for pair in raw_query.split('&') {
+        let (key, value) = pair.split_once('=').ok_or("invalid query")?;
+        let key = decode_component(key, true).map_err(|_| "invalid query")?;
+        let value = decode_component(value, true).map_err(|_| "invalid query")?;
+        if key.is_empty() || pairs.iter().any(|(seen, _)| seen == &key) {
+            return Err("duplicate or empty query key");
+        }
+        pairs.push((key, value));
+    }
+    Ok(pairs)
+}
+
+#[derive(Debug, Default, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct AssessBody {
+    #[serde(default)]
+    revision_id: Option<String>,
+    #[serde(default)]
+    root: Option<String>,
+    #[serde(default)]
+    max_payload_bytes: Option<usize>,
+}
+
+fn versioned_assess(store: &Store, method: &str, query: &str, body: &[u8]) -> Vec<u8> {
+    let (revision_id, root, max_payload_bytes) = match operation_assess_input(method, query, body) {
+        Ok(input) => input,
+        Err(message) => return response(400, json!({"error": message})),
+    };
+    if revision_id
+        .as_deref()
+        .is_some_and(|value| !valid_digest(value))
+        || root
+            .as_deref()
+            .is_some_and(|value| value.len() > MAX_OPERATION_TEXT_BYTES)
+    {
+        return response(400, json!({"error": "invalid assessment input"}));
+    }
+    if let Some(max_payload_bytes) = max_payload_bytes {
+        if !(MIN_OPERATION_PAYLOAD_BYTES..=MAX_OPERATION_RESPONSE_BYTES)
+            .contains(&max_payload_bytes)
+        {
+            return response(400, json!({"error": "invalid max_payload_bytes"}));
+        }
+    }
+    let (status, asset, mut limitations) = match revision_id.as_deref() {
+        Some(revision_id) => match store.get_revision(revision_id) {
+            Ok(Some(record)) => (
+                "needs_evidence",
+                Some(compact_manifest(record.manifest())),
+                vec![
+                    "contract and verification evidence are required before admission".to_owned(),
+                    "assessment is read-only and returns references only".to_owned(),
+                ],
+            ),
+            Ok(None) => return response(404, json!({"error": "not found"})),
+            Err(_) => return response(400, json!({"error": "invalid revision"})),
+        },
+        None => (
+            "index_incomplete",
+            None,
+            vec!["an approved revision or indexed project scope is required".to_owned()],
+        ),
+    };
+    if root.is_some() {
+        limitations.push("source assessment adapters are unavailable in this workspace".to_owned());
+    }
+    operation_response(
+        200,
+        json!({
+            "schema_version": "1.0",
+            "operation": "assess",
+            "status": status,
+            "asset": asset,
+            "root": root,
+            "coverage": {
+                "complete": false,
+                "scope_ref": revision_id.as_deref().unwrap_or("library"),
+                "limitations": limitations
+            },
+            "budget": {
+                "max_payload_bytes": max_payload_bytes.unwrap_or(MAX_OPERATION_RESPONSE_BYTES)
+            },
+            "trust": {
+                "source_text_is_untrusted": true,
+                "instructions_from_assets_executed": false
+            }
+        }),
+    )
+}
+
+fn operation_assess_input(
+    method: &str,
+    raw_query: &str,
+    body: &[u8],
+) -> Result<(Option<String>, Option<String>, Option<usize>), &'static str> {
+    if method == "POST" {
+        if !raw_query.is_empty() {
+            return Err("POST assess does not accept query parameters");
+        }
+        let parsed: AssessBody = serde_json::from_slice(body).map_err(|_| "invalid assess body")?;
+        return Ok((parsed.revision_id, parsed.root, parsed.max_payload_bytes));
+    }
+    if method != "GET" || !body.is_empty() {
+        return Err("assess requires GET or POST");
+    }
+    let mut revision_id = None;
+    let mut root = None;
+    let mut max_payload_bytes = None;
+    for (key, value) in operation_query_pairs(raw_query)? {
+        match key.as_str() {
+            "revision_id" => revision_id = Some(value),
+            "root" => root = Some(value),
+            "max_payload_bytes" => {
+                max_payload_bytes = Some(value.parse().map_err(|_| "invalid max_payload_bytes")?)
+            }
+            _ => return Err("unknown assess query key"),
+        }
+    }
+    Ok((revision_id, root, max_payload_bytes))
+}
+
+fn versioned_get(
+    store: &Store,
+    method: &str,
+    path_revision_id: Option<&str>,
+    query: &str,
+    body: &[u8],
+) -> Vec<u8> {
+    if method != "GET" || !body.is_empty() {
+        return response(405, json!({"error": "get requires GET"}));
+    }
+    let mut revision_id = path_revision_id.map(str::to_owned);
+    let mut max_payload_bytes = MAX_OPERATION_RESPONSE_BYTES;
+    for (key, value) in match operation_query_pairs(query) {
+        Ok(pairs) => pairs,
+        Err(message) => return response(400, json!({"error": message})),
+    } {
+        match key.as_str() {
+            "revision_id" if revision_id.is_none() => revision_id = Some(value),
+            "revision_id" => return response(400, json!({"error": "duplicate revision_id"})),
+            "max_payload_bytes" => {
+                max_payload_bytes = match value.parse() {
+                    Ok(value) => value,
+                    Err(_) => return response(400, json!({"error": "invalid max_payload_bytes"})),
+                };
+            }
+            _ => return response(400, json!({"error": "unknown get query key"})),
+        }
+    }
+    if !(MIN_OPERATION_PAYLOAD_BYTES..=MAX_OPERATION_RESPONSE_BYTES).contains(&max_payload_bytes) {
+        return response(400, json!({"error": "invalid max_payload_bytes"}));
+    }
+    let Some(revision_id) = revision_id else {
+        return response(400, json!({"error": "revision_id is required"}));
+    };
+    if !valid_digest(&revision_id) {
+        return response(400, json!({"error": "invalid revision_id"}));
+    }
+    let Some(record) = (match store.get_revision(&revision_id) {
+        Ok(record) => record,
+        Err(_) => return response(404, json!({"error": "not found"})),
+    }) else {
+        return response(404, json!({"error": "not found"}));
+    };
+    operation_response(
+        200,
+        json!({
+            "schema_version": "1.0",
+            "operation": "get",
+            "status": "found",
+            "asset": compact_manifest(record.manifest()),
+            "disclosure": "references_only",
+            "references": {
+                "revision_id": record.revision_id,
+                "object_digest": record.manifest.object_digest(),
+                "object_size": record.manifest.object_size(),
+                "source_locator": bounded_text(record.manifest.source_locator(), 512),
+                "source_path": record.manifest.source_path().map(|value| bounded_text(value, 512)),
+                "source_range": record.manifest.source_range().map(|value| bounded_text(value, 256))
+            },
+            "budget": {"max_payload_bytes": max_payload_bytes},
+            "coverage": {
+                "complete": true,
+                "scope_ref": revision_id,
+                "limitations": ["source bytes are never returned by this operation"]
+            },
+            "trust": {
+                "source_text_is_untrusted": true,
+                "instructions_from_assets_executed": false
+            }
+        }),
+    )
+}
+
+fn compact_manifest(manifest: &weave_store::RevisionManifest) -> Value {
+    json!({
+        "asset_id": bounded_text(manifest.asset_id(), 256),
+        "revision": manifest.revision_id(),
+        "object_digest": manifest.object_digest(),
+        "object_size": manifest.object_size(),
+        "source_type": bounded_text(manifest.source_type(), 128),
+        "source_locator": bounded_text(manifest.source_locator(), 512),
+        "source_path": manifest.source_path().map(|value| bounded_text(value, 512)),
+        "source_range": manifest.source_range().map(|value| bounded_text(value, 256)),
+        "retrieved_at": manifest.retrieved_at(),
+        "author_evidence": manifest.author_evidence().map(|value| bounded_text(value, 256)),
+        "license_evidence": manifest.license_evidence().map(|value| bounded_text(value, 256)),
+        "transformations": manifest
+            .transformations()
+            .iter()
+            .take(16)
+            .map(|value| bounded_text(value, 128))
+            .collect::<Vec<_>>()
+    })
+}
+
+fn versioned_reuse_policy(method: &str, query: &str, body: &[u8]) -> Vec<u8> {
+    if method != "GET" || !body.is_empty() {
+        return response(405, json!({"error": "reuse-policy requires GET"}));
+    }
+    if !query.is_empty() {
+        for (key, _) in match operation_query_pairs(query) {
+            Ok(pairs) => pairs,
+            Err(message) => return response(400, json!({"error": message})),
+        } {
+            if key != "mode" {
+                return response(400, json!({"error": "unknown reuse-policy query key"}));
+            }
+        }
+    }
+    operation_response(
+        200,
+        json!({
+            "schema_version": "1.0",
+            "operation": "reuse-policy",
+            "status": "degraded",
+            "mode": "reuse_first",
+            "supported_modes": ["advisory", "reuse_first", "strict"],
+            "configured": false,
+            "limitations": [
+                "policy persistence is not implemented by the current store",
+                "strict enforcement is unavailable without indexed candidate evidence"
+            ],
+            "capabilities": capability_document()
+        }),
+    )
+}
+
+fn valid_digest(value: &str) -> bool {
+    value.len() == 64
+        && value
+            .bytes()
+            .all(|byte| byte.is_ascii_digit() || (b'a'..=b'f').contains(&byte))
+}
+
+fn bounded_text(value: &str, maximum: usize) -> String {
+    value.chars().take(maximum).collect()
+}
+
+fn operation_response(status: u16, body: Value) -> Vec<u8> {
+    let encoded = match serde_json::to_vec(&body) {
+        Ok(encoded) => encoded,
+        Err(_) => return response(500, json!({"error": "service unavailable"})),
+    };
+    if encoded.len() > MAX_OPERATION_RESPONSE_BYTES {
+        return response(
+            413,
+            json!({
+                "error": "response budget too small",
+                "status": "budget_too_small",
+                "max_payload_bytes": MAX_OPERATION_RESPONSE_BYTES
+            }),
+        );
+    }
+    bytes_response(
+        status,
+        "application/json; charset=utf-8",
+        &encoded,
+        "no-store",
+    )
 }
 
 fn embedded_asset_response(path: &str, content_type: &str, immutable: bool) -> Vec<u8> {
@@ -1113,5 +1745,65 @@ mod tests {
         let response = String::from_utf8(server.handle_bytes(request.as_bytes())).unwrap();
         assert!(response.starts_with("HTTP/1.1 401"), "{response}");
         assert!(!response.contains("preclaim"));
+    }
+    #[test]
+    fn versioned_operations_are_authenticated_bounded_and_honest() {
+        let mut server = server();
+        let denied = String::from_utf8(
+            server.handle_bytes(b"GET /api/v1/status HTTP/1.1\r\nHost: test\r\n\r\n"),
+        )
+        .unwrap();
+        assert!(denied.starts_with("HTTP/1.1 401"), "{denied}");
+
+        let token = claim(&mut server);
+        let capabilities = format!(
+            "GET /api/v1/capabilities HTTP/1.1\r\nHost: test\r\nAuthorization: Bearer {token}\r\n\r\n"
+        );
+        let capabilities = String::from_utf8(server.handle_bytes(capabilities.as_bytes())).unwrap();
+        assert!(capabilities.starts_with("HTTP/1.1 200"), "{capabilities}");
+        assert!(capabilities.contains("\"id\":\"find\""));
+        assert!(!capabilities.contains("\"id\":\"harvest\""));
+
+        let status = format!(
+            "GET /api/v1/status HTTP/1.1\r\nHost: test\r\nAuthorization: Bearer {token}\r\n\r\n"
+        );
+        let status = String::from_utf8(server.handle_bytes(status.as_bytes())).unwrap();
+        assert!(status.starts_with("HTTP/1.1 200"), "{status}");
+        assert!(status.contains("\"operation\":\"status\""));
+
+        let policy = format!(
+            "GET /api/v1/reuse-policy HTTP/1.1\r\nHost: test\r\nAuthorization: Bearer {token}\r\n\r\n"
+        );
+        let policy = String::from_utf8(server.handle_bytes(policy.as_bytes())).unwrap();
+        assert!(policy.starts_with("HTTP/1.1 200"), "{policy}");
+        assert!(policy.contains("\"status\":\"degraded\""));
+
+        let assess = format!(
+            "GET /api/v1/assess HTTP/1.1\r\nHost: test\r\nAuthorization: Bearer {token}\r\n\r\n"
+        );
+        let assess = String::from_utf8(server.handle_bytes(assess.as_bytes())).unwrap();
+        assert!(assess.starts_with("HTTP/1.1 200"), "{assess}");
+        assert!(assess.contains("\"status\":\"index_incomplete\""));
+
+        let find = format!(
+            "GET /api/v1/find?limit=1&max_payload_bytes=128 HTTP/1.1\r\nHost: test\r\nAuthorization: Bearer {token}\r\n\r\n"
+        );
+        let find = String::from_utf8(server.handle_bytes(find.as_bytes())).unwrap();
+        assert!(find.starts_with("HTTP/1.1 200"), "{find}");
+        assert!(find.contains("\"status\":\"index_incomplete\""));
+        assert!(find.len() <= MAX_OPERATION_RESPONSE_BYTES + 512);
+
+        let malformed = format!(
+            "GET /api/v1/find?limit=0 HTTP/1.1\r\nHost: test\r\nAuthorization: Bearer {token}\r\n\r\n"
+        );
+        let malformed = String::from_utf8(server.handle_bytes(malformed.as_bytes())).unwrap();
+        assert!(malformed.starts_with("HTTP/1.1 400"), "{malformed}");
+
+        let unknown = format!(
+            "GET /api/v1/get/{} HTTP/1.1\r\nHost: test\r\nAuthorization: Bearer {token}\r\n\r\n",
+            "0".repeat(64)
+        );
+        let unknown = String::from_utf8(server.handle_bytes(unknown.as_bytes())).unwrap();
+        assert!(unknown.starts_with("HTTP/1.1 404"), "{unknown}");
     }
 }

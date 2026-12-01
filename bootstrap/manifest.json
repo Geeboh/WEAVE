@@ -45,8 +45,8 @@
     },
     {
       "path": "Cargo.lock",
-      "bytes": 8800,
-      "sha256": "4dc80dfea78bc5e4834c73275d8d7ed90f5bb553638a0feb214880068d3db955"
+      "bytes": 8815,
+      "sha256": "2ec7610440d936c698637009619a644724b6ec9ba86acbfe538614ff9cff40f3"
     },
     {
       "path": "Cargo.toml",
@@ -250,8 +250,8 @@
     },
     {
       "path": "crates/weave-cli/src/main.rs",
-      "bytes": 3559,
-      "sha256": "628e82e7e2fd26f61e813177cb89b713f202e47988d4915af5127d33ce327a0c"
+      "bytes": 9837,
+      "sha256": "70b2af6eddd133f831193870504806fd8fcc7535712bfa42c8feac629ecb2e7d"
     },
     {
       "path": "crates/weave-core/Cargo.toml",
@@ -295,8 +295,8 @@
     },
     {
       "path": "crates/weave-service/Cargo.toml",
-      "bytes": 300,
-      "sha256": "a98010bece1784e921597235b6c8d46ae9de54023759e66efdf59f348cab5590"
+      "bytes": 340,
+      "sha256": "761b020972b52fb4bec742b4712ea9ac05c2ec06194fb054080747e64454afbd"
     },
     {
       "path": "crates/weave-service/build.rs",
@@ -305,8 +305,8 @@
     },
     {
       "path": "crates/weave-service/src/lib.rs",
-      "bytes": 41775,
-      "sha256": "bd0d99107edfc00ce71b775255002dc52a2bd58d2b811e31b6206197733d11c2"
+      "bytes": 67715,
+      "sha256": "31848bd522ffa1bde6a9bcee395945c2b25fb45dfb7edfb2afa5b8d690493de7"
     },
     {
       "path": "crates/weave-service/static/assets/app-COPMMRva.js",

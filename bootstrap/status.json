@@ -77,7 +77,11 @@
  "python3 -m unittest discover -s tests -v: 26 passed",
  "clean verify-pack: PASS, 179 files",
  "brochure build/check passed",
- "native LAN dashboard smoke passed"
+ "native LAN dashboard smoke passed",
+ "PR #4 merged as d59b2655305f208762a112417d5ed7f7e88cbf40",
+ "tag v0.2.0-alpha.1",
+ "https://github.com/Geeboh/WEAVE/releases/tag/v0.2.0-alpha.1",
+ "GitHub release assets and SHA256SUMS remote verification"
  ]
  },
     {
@@ -107,5 +111,5 @@
     }
   ],
  "next_task": "M4-T01",
- "note": "M3 implementation and local qualification are complete for the 0.2.0-alpha.1 candidate. Open gates carried into the alpha include context-specific escaping, filesystem execution adapters, verification execution results, MCP, OMP, service-manager lifecycle, and the owner-approved second-LAN-host waiver. Native LAN dashboard remains mandatory and unchanged. MIT remains selected."
+ "note": "M3 alpha.1 is published at https://github.com/Geeboh/WEAVE/releases/tag/v0.2.0-alpha.1. The second-LAN-host check remains an owner-approved alpha waiver and is not pass evidence. Context-specific escaping, filesystem execution adapters, verification execution results, MCP, OMP, service-manager lifecycle, and stable LAN qualification remain open. Native LAN dashboard remains mandatory and unchanged. MIT remains selected."
 }

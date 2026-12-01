@@ -80,8 +80,8 @@
     },
     {
       "path": "api/operations.json",
-      "bytes": 5426,
-      "sha256": "3946a0aa9746926d0f1304300b169b5fadf3af548eeac33c1922e5cf71963abf"
+      "bytes": 5412,
+      "sha256": "d6c3bcc3ccd23efb7d01f6047212b577c5b5352937a76c205905cffdcc5ec8fe"
     },
     {
       "path": "apps/README.md",
@@ -145,8 +145,8 @@
     },
     {
       "path": "bootstrap/status.json",
-      "bytes": 2785,
-      "sha256": "fc16bc96649b0ecacdcb335d69ea5d72abed0414550e5031528c152cc365a55d"
+      "bytes": 3051,
+      "sha256": "f196a99744b111a40cb614a184ca885b2f6ae83066a221af1d1e74f923fe8719"
     },
     {
       "path": "config/defaults.json",

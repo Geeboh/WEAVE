@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "status": "design_contract_not_implemented",
+  "status": "partially_implemented",
   "default_mcp_tools": [
     "weave_find",
     "weave_resolve",
@@ -16,7 +16,7 @@
       "alias": "weave_find",
       "effect_class": "read",
       "description": "Find eligible assets with compact summaries and explicit coverage.",
-      "implemented": false
+      "implemented": true
     },
     {
       "id": "asset.resolve",
@@ -30,7 +30,7 @@
       "alias": "weave_get",
       "effect_class": "read",
       "description": "Retrieve a bounded excerpt, diff or evidence handle on demand.",
-      "implemented": false
+      "implemented": true
     },
     {
       "id": "standard.effective",
@@ -65,7 +65,7 @@
       "alias": "weave_assess",
       "effect_class": "job",
       "description": "Assess source coverage and relevant reuse opportunities.",
-      "implemented": false
+      "implemented": true
     },
     {
       "id": "project.reconcile",
@@ -114,7 +114,7 @@
       "alias": "weave_status",
       "effect_class": "read",
       "description": "Return bounded status, blockers, progress and result handles.",
-      "implemented": false
+      "implemented": true
     },
     {
       "id": "job.verify",

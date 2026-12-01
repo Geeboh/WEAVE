@@ -51,8 +51,10 @@
  "M2-T01 syntax extraction and candidate-family commit 7682a8ef18",
  "M2-T01 manifest commit 65e038ee56",
  "M2-T02 fail-closed admission and verification commit 589ad99869",
- "cargo test --workspace --locked --offline: 50 passed",
- "python3 scripts/verify-pack.py --root .: PASS, 166 files"
+ "M2-T03 policy-first indexed retrieval commit 27ea2d06fc",
+ "M2-T04 bounded v1 transport commit 69965f4aca",
+ "cargo test --workspace --locked --offline: 55 passed",
+ "python3 scripts/verify-pack.py --root .: PASS, 167 files"
  ]
  },
     {
@@ -86,6 +88,6 @@
       "evidence": []
     }
   ],
- "next_task": "M2-T03",
- "note": "M2-T01 syntax extraction and candidate families are committed and pushed. M2-T02 now enforces exact contract evidence and persists immutable verification records. M2-T03 indexed retrieval is next. M1 remains qualified with the user-approved AC-097 second-host waiver; the waiver is not pass evidence. Tree-sitter structural parsing remains an explicit gap. MIT remains selected for original WEAVE code/docs."
+ "next_task": "M2-T05",
+ "note": "M2-T01 through M2-T04 are implemented and pushed. Native LAN dashboard routes remain unchanged. Versioned authenticated transport exposes bounded status, capabilities, find, get, assess, and reuse-policy operations; MCP and OMP remain explicit unavailable capabilities. M2-T05 token ledger and task harness is next. M1 remains qualified with the user-approved AC-097 second-host waiver; the waiver is not pass evidence. Tree-sitter structural parsing and useful indexed candidate population remain explicit gaps. MIT remains selected for original WEAVE code/docs."
 }

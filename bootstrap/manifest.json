@@ -20,8 +20,8 @@
     },
     {
       "path": ".github/workflows/quality.yml",
-      "bytes": 1584,
-      "sha256": "663039cba13330f6756693bba7b35a114ad671e4e4496e30d6439c6b4a796058"
+      "bytes": 1536,
+      "sha256": "2375e0b93bec0a9a4e97c0788eaaeabd3de41ab10b35b9d5b67b20fa2c92d4d2"
     },
     {
       "path": ".gitignore",
@@ -260,8 +260,8 @@
     },
     {
       "path": "crates/weave-core/src/jobs.rs",
-      "bytes": 2458,
-      "sha256": "da99e04a504d570c08824cdd1701bf7ee453b3aba2f70e300743aee1296cbb7b"
+      "bytes": 2255,
+      "sha256": "9106230ebe10cffa5f9acc01a110a49d3560b3c4e7a31c9329f3670b489d7a68"
     },
     {
       "path": "crates/weave-core/src/ledger.rs",
@@ -290,8 +290,8 @@
     },
     {
       "path": "crates/weave-core/tests/policy.rs",
-      "bytes": 7517,
-      "sha256": "17a380fcc289209bfe576bbae64695de9ede161ab8bbb5296678ea5dbb5c7972"
+      "bytes": 7098,
+      "sha256": "d167b8c1c5ea691a6658f788af1adbb92eee2248c6c0e628f00de56887350dd7"
     },
     {
       "path": "crates/weave-core/tests/retrieval_indexed.rs",
@@ -554,6 +554,11 @@
       "sha256": "b3b456b0abb4fbbe9a6fd46badf8d6593a54ea96897ca473a47ef1e98b0e8a77"
     },
     {
+      "path": "docs/release-notes-v0.1.0-alpha.2.md",
+      "bytes": 1275,
+      "sha256": "33ce852c4d2774fcd7f7e0a1764c4670be505c250e3688ea51c135190d8e0aa4"
+    },
+    {
       "path": "docs/roadmap.md",
       "bytes": 17457,
       "sha256": "0f529ee9b6158839341d000aaab723aaf42493f0e1aec688741a8bf9fce1e1b7"
@@ -800,8 +805,8 @@
     },
     {
       "path": "scripts/install.sh",
-      "bytes": 15386,
-      "sha256": "d84a8d73a2d41dda6bd2e8e86777c0d853d16c2ca9ea09b11c5334fd83738e86"
+      "bytes": 15438,
+      "sha256": "52f4a5082b3a3f1ccf497c2b8a93fec1e22b3f2f7ec2bbef6adf3a21b8f232a3"
     },
     {
       "path": "scripts/package-release.py",

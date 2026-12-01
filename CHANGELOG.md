@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.1.0-alpha.2 M2 candidate
+
+- Adds bounded JavaScript and TypeScript syntax summaries with degraded coverage, raw hashes, normalized fingerprints, and candidate families.
+- Adds exact contract verification records and fail-closed admission checks.
+- Adds policy-first indexed retrieval with bounded budgets, explicit coverage, and descriptive confidence.
+- Adds authenticated `/api/v1/` status, capabilities, find, get, assess, and reuse-policy operations.
+- Adds deterministic CLI forms for find, get, assess, reuse-first, and reuse-policy.
+- Adds immutable token usage records and a baseline harness for reuse-first, generation-first, and failed-reuse paths.
+
+This alpha preserves the user-approved second-LAN-host waiver. The waiver is not pass evidence. Tree-sitter, useful candidate population, MCP, OMP, service-manager lifecycle, and stable LAN qualification remain open.
+
 ## 0.1.0-alpha.1 M1 candidate
 
 - Adds a persistent SQLite/CAS catalogue with immutable revision identity.

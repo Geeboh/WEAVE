@@ -51,8 +51,8 @@
       "items": [
         "Compact IDs, contracts, evidence and integration recipes; retrieve full code only when needed.",
         "Local indexing, deterministic rendering/patches, caching, batch requests and reusable decisions.",
-        "CLI, REST, MCP and OMP share one backend. Advisory, reuse-first and strict modes.",
-        "Measure real tokens, failed reuse, retries, background model cost and verified work completed."
+        "CLI and REST expose bounded status, find, get and assess; MCP and OMP remain planned.",
+        "Ledger records budgets, retries, cache counters, model calls and verified work."
       ]
     },
     {

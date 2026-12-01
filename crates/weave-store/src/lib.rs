@@ -17,8 +17,11 @@ mod curation;
 mod diagnostics;
 mod explorer;
 mod inventory;
+mod ledger;
 mod operations;
 mod recovery;
+mod syntax;
+mod verification;
 
 pub use auth::{Actor, AuthorizedSession, SessionCredentials, SessionScope};
 pub use config::{
@@ -42,6 +45,7 @@ pub use inventory::{
     ApprovedRoot, CoverageRecord, InventoryCheckpoint, InventoryMember, InventoryMemberKind,
     InventoryOutcome, InventoryRequest, InventorySnapshot, SnapshotStatus,
 };
+pub use ledger::{TokenLedgerEntry, TokenUsageRecord};
 pub use operations::{
     OperationEvent, OperationEventRecord, OperationKind, OperationRecord, OperationState,
 };
@@ -50,8 +54,16 @@ pub use recovery::{
     BackupManifest, BackupObject, BackupRecord, BackupRestorePrerequisites, BackupSecurity,
     CheckState, DoctorReport, DoctorState, RestoreReport,
 };
+pub use syntax::{
+    extract_syntax, CandidateFamily, SyntaxCoverage, SyntaxLanguage, SyntaxReport, SyntaxSymbol,
+    MAX_SYNTAX_INPUT_BYTES,
+};
+pub use verification::{
+    ContractRecord, VerificationKind as StoreVerificationKind, VerificationRecord,
+    VerificationStatus,
+};
 
-const SCHEMA_VERSION: u32 = 5;
+const SCHEMA_VERSION: u32 = 8;
 const MANIFEST_SCHEMA_VERSION: u32 = 1;
 const DATABASE_FILE: &str = "catalogue.sqlite3";
 static NEXT_STAGE_ID: AtomicU64 = AtomicU64::new(0);
@@ -1340,7 +1352,95 @@ fn run_migrations(connection: &Connection) -> Result<(), StoreError> {
  cleanup_succeeded INTEGER NOT NULL CHECK(cleanup_succeeded IN (0, 1)),
  started_at INTEGER NOT NULL,
  completed_at INTEGER
- );"
+ );
+ CREATE TABLE IF NOT EXISTS syntax_analyses(
+ analysis_id TEXT PRIMARY KEY,
+ revision_id TEXT NOT NULL UNIQUE REFERENCES asset_revisions(revision_id),
+ language TEXT NOT NULL,
+ coverage TEXT NOT NULL CHECK(coverage IN ('complete', 'degraded', 'unsupported')),
+ adapter TEXT NOT NULL,
+ raw_sha256 TEXT NOT NULL CHECK(length(raw_sha256) = 64 AND raw_sha256 NOT GLOB '*[^0-9a-f]*'),
+ normalized_fingerprint TEXT NOT NULL,
+ report_json TEXT NOT NULL,
+ created_at INTEGER NOT NULL
+ );
+ CREATE TABLE IF NOT EXISTS candidate_families(
+ family_id TEXT PRIMARY KEY,
+ language TEXT NOT NULL,
+ normalized_fingerprint TEXT NOT NULL,
+ created_at INTEGER NOT NULL,
+ UNIQUE(language, normalized_fingerprint)
+ );
+ CREATE TABLE IF NOT EXISTS syntax_family_members(
+ family_id TEXT NOT NULL REFERENCES candidate_families(family_id),
+ analysis_id TEXT NOT NULL REFERENCES syntax_analyses(analysis_id),
+ revision_id TEXT NOT NULL REFERENCES asset_revisions(revision_id),
+ PRIMARY KEY(family_id, analysis_id),
+ UNIQUE(family_id, revision_id)
+ );
+ CREATE INDEX IF NOT EXISTS syntax_family_members_revision
+ ON syntax_family_members(revision_id);
+ CREATE TABLE IF NOT EXISTS capability_contracts(
+ contract_id TEXT PRIMARY KEY,
+ revision_id TEXT NOT NULL REFERENCES asset_revisions(revision_id),
+ contract_revision TEXT NOT NULL CHECK(length(contract_revision) = 64 AND contract_revision NOT GLOB '*[^0-9a-f]*'),
+ context_digest TEXT NOT NULL CHECK(length(context_digest) = 64 AND context_digest NOT GLOB '*[^0-9a-f]*'),
+ contract_json TEXT NOT NULL,
+ created_at INTEGER NOT NULL
+ );
+ CREATE TABLE IF NOT EXISTS verification_records(
+ verification_id TEXT PRIMARY KEY,
+ revision_id TEXT NOT NULL REFERENCES asset_revisions(revision_id),
+ contract_id TEXT NOT NULL REFERENCES capability_contracts(contract_id),
+ contract_revision TEXT NOT NULL CHECK(length(contract_revision) = 64 AND contract_revision NOT GLOB '*[^0-9a-f]*'),
+ context_digest TEXT NOT NULL CHECK(length(context_digest) = 64 AND context_digest NOT GLOB '*[^0-9a-f]*'),
+ kind TEXT NOT NULL CHECK(kind IN ('contract', 'static', 'security', 'dependency')),
+ status TEXT NOT NULL CHECK(status IN ('passed', 'failed', 'incomplete', 'skipped')),
+ observed_at INTEGER NOT NULL,
+ expires_at INTEGER NOT NULL CHECK(expires_at > observed_at),
+ tested_scope TEXT NOT NULL,
+ limitations_json TEXT NOT NULL,
+ created_at INTEGER NOT NULL
+ );
+ CREATE INDEX IF NOT EXISTS verification_records_revision_context
+ ON verification_records(revision_id, context_digest, expires_at);
+ CREATE TRIGGER IF NOT EXISTS immutable_verification_records_update
+ BEFORE UPDATE ON verification_records BEGIN
+ SELECT RAISE(ABORT, 'verification records are append-only');
+ END;
+ CREATE TRIGGER IF NOT EXISTS immutable_verification_records_delete
+ BEFORE DELETE ON verification_records BEGIN
+ SELECT RAISE(ABORT, 'verification records are append-only');
+ END;
+ CREATE TABLE IF NOT EXISTS token_ledger(
+ ledger_id TEXT PRIMARY KEY,
+ operation_id TEXT NOT NULL,
+ stage TEXT NOT NULL,
+ payload_bytes INTEGER NOT NULL CHECK(payload_bytes >= 0),
+ measured_tokens INTEGER CHECK(measured_tokens IS NULL OR measured_tokens >= 0),
+ estimated_tokens INTEGER CHECK(estimated_tokens IS NULL OR estimated_tokens >= 0),
+ tokenizer TEXT,
+ max_payload_bytes INTEGER NOT NULL CHECK(max_payload_bytes > 0),
+ requested_max_tokens INTEGER CHECK(requested_max_tokens IS NULL OR requested_max_tokens > 0),
+ truncated INTEGER NOT NULL CHECK(truncated IN (0, 1)),
+ backend_model_calls INTEGER NOT NULL CHECK(backend_model_calls >= 0),
+ tool_calls INTEGER NOT NULL CHECK(tool_calls >= 0),
+ retries INTEGER NOT NULL CHECK(retries >= 0),
+ cache_hits INTEGER NOT NULL CHECK(cache_hits >= 0),
+ cache_misses INTEGER NOT NULL CHECK(cache_misses >= 0),
+ wall_time_ms INTEGER NOT NULL CHECK(wall_time_ms >= 0),
+ created_at INTEGER NOT NULL
+ );
+ CREATE INDEX IF NOT EXISTS token_ledger_operation_stage
+ ON token_ledger(operation_id, stage, created_at);
+ CREATE TRIGGER IF NOT EXISTS immutable_token_ledger_update
+ BEFORE UPDATE ON token_ledger BEGIN
+ SELECT RAISE(ABORT, 'token ledger is append-only');
+ END;
+ CREATE TRIGGER IF NOT EXISTS immutable_token_ledger_delete
+ BEFORE DELETE ON token_ledger BEGIN
+ SELECT RAISE(ABORT, 'token ledger is append-only');
+ END;"
     )?;
     transaction.execute(
         "INSERT INTO schema_migrations(version, applied_at) VALUES (?1, ?2)",

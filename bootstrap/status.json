@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "pack_version": "1.0.0",
  "product_version": "0.1.0-alpha.1",
- "current_milestone": "M1",
+ "current_milestone": "M2",
   "milestones": [
     {
       "id": "M0",
@@ -45,10 +45,19 @@
  ]
  },
     {
-      "id": "M2",
-      "status": "planned",
-      "evidence": []
-    },
+ "id": "M2",
+ "status": "in_progress",
+ "evidence": [
+ "M2-T01 syntax extraction and candidate-family commit 7682a8ef18",
+ "M2-T01 manifest commit 65e038ee56",
+ "M2-T02 fail-closed admission and verification commit 589ad99869",
+ "M2-T03 policy-first indexed retrieval commit 27ea2d06fc",
+ "M2-T04 bounded v1 transport commit 69965f4aca",
+ "M2-T05 token ledger and reuse baseline commit 92d448559c",
+ "cargo test --workspace --locked --offline: 58 passed",
+ "python3 scripts/verify-pack.py --root .: PASS, 169 files"
+ ]
+ },
     {
       "id": "M3",
       "status": "planned",
@@ -80,6 +89,6 @@
       "evidence": []
     }
   ],
- "next_task": "M2-T01",
- "note": "M1 is qualified for the 0.1.0-alpha.1 candidate with the user-approved AC-097 second-host waiver. The waiver is not pass evidence; retest before stable. MIT is selected for original WEAVE code/docs. Service-manager lifecycle and future M2 work remain."
+ "next_task": "M2-T06",
+ "note": "M2-T01 through M2-T05 are implemented and pushed. Token usage records persist exact payload budgets, measured or estimated tokens, model/tool calls, retries, cache counters, and wall time. The baseline harness records reuse-first, generation-first, and failed-reuse paths without inventing savings. M2-T06 qualification and alpha.2 release packaging is next. Useful indexed candidate population, Tree-sitter parsing, MCP, OMP, and stable second-host qualification remain open. MIT remains selected for original WEAVE code/docs."
 }

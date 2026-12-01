@@ -2,24 +2,24 @@
 
 WEAVE must be simple to install once and use from the LAN. A product release must provide a version-pinned installer, one-line install/update/uninstall operations, a clear quickstart, authenticated first-run setup, a usable LAN URL and QR code, diagnostics, migration checks and supported rollback.
 
-**This repository currently contains a bootstrap package, not a published product release.** The installer and packager are implemented and exercised against synthetic local artifacts. No downloadable production release is asserted to exist. The Rust CLI is `0.0.0` and does not run the dashboard yet. Runtime/service launch is a mandatory product-release gate, not an optional future enhancement.
+The repository now contains a published M1 alpha and an M2 alpha candidate. The installer, native LAN service, authenticated dashboard, bounded M2 operations, diagnostics, and recovery code are implemented. Release qualification records identify the remaining gates.
 
 ## The intended user experience
 
 After an actual qualified version is published, installation has the form the user requested:
 
 ```bash
-curl -fsSL https://github.com/Geeboh/WEAVE/releases/download/v0.1.0/install.sh | sh -s -- install
+curl -fsSL https://github.com/Geeboh/WEAVE/releases/download/v0.1.0-alpha.2/install.sh | sh -s -- install
 ```
 
-Here `v0.1.0` is an illustrative pinned version, not a claim that this release is currently downloadable. The published `install.sh` embeds that exact version. Source-tree installers require `--version X.Y.Z` because their version placeholder is intentionally unresolved.
+Here `v0.1.0-alpha.2` is the pinned M2 candidate. The published `install.sh` embeds that exact version. Source-tree installers require `--version X.Y.Z` because their version placeholder is intentionally unresolved.
 
 The corresponding operations use the same version-pinned script:
 
 ```bash
-curl -fsSL https://github.com/Geeboh/WEAVE/releases/download/v0.2.0/install.sh | sh -s -- update
-curl -fsSL https://github.com/Geeboh/WEAVE/releases/download/v0.2.0/install.sh | sh -s -- rollback
-curl -fsSL https://github.com/Geeboh/WEAVE/releases/download/v0.2.0/install.sh | sh -s -- uninstall
+curl -fsSL https://github.com/Geeboh/WEAVE/releases/download/v0.1.0-alpha.2/install.sh | sh -s -- update
+curl -fsSL https://github.com/Geeboh/WEAVE/releases/download/v0.1.0-alpha.2/install.sh | sh -s -- rollback
+curl -fsSL https://github.com/Geeboh/WEAVE/releases/download/v0.1.0-alpha.2/install.sh | sh -s -- uninstall
 ```
 
 A release may also expose these through the authenticated dashboard and CLI, using the same lifecycle operation. Updates must show the target version, release notes, compatibility and recovery status. No system-wide upgrade happens merely because an update notification appears.
@@ -73,9 +73,9 @@ Build a qualified executable on a declared compatible Linux environment, update 
 cargo build --release --locked -p weave-cli
 python3 scripts/package-release.py \
   --binary target/release/weave \
-  --version 0.1.0 \
+  --version 0.1.0-alpha.2 \
   --target linux-x86_64 \
-  --output artifacts/v0.1.0
+  --output artifacts/v0.1.0-alpha.2
 ```
 
 The command refuses `0.0.0`, a mismatching executable version, a non-ELF/non-x86-64 production binary, unsupported targets and existing output artifacts. It records deterministic file ownership, modes and timestamps in the archive. Use a pinned build/compiler/compression environment to assess full reproducibility; packaging does not make an arbitrary binary reproducible.
@@ -123,4 +123,4 @@ The tests create synthetic versioned shell executables in temporary directories.
 
 Use a release branch or PR with recorded evidence and clean status. Confirm version consistency across Cargo metadata, installer embedding, artifact names, release notes and supported migration versions. Keep the approved Git commit immutable and tag it only when the gates pass.
 
-Publishing a release is a distinct action from pushing the bootstrap repository. The current task authorizes the bootstrap push; it does not call for a misleading `v0.1.0` product release or publication of fixture binaries. Once release publication is explicitly requested or covered by an applicable standing release policy, publish exactly the reviewed artifacts and verify the resulting URLs and checksums.
+Once release qualification passes, publish exactly the reviewed artifacts and verify the resulting URLs and checksums. Alpha publication may carry an explicit owner-approved waiver; stable promotion may not treat that waiver as pass evidence.

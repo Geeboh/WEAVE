@@ -45,8 +45,8 @@
     },
     {
       "path": "Cargo.lock",
-      "bytes": 8815,
-      "sha256": "ea0095781fbb3d8f3317cd96a6b71fb9d01b588721534ae8aea6a784e3e55a4f"
+      "bytes": 8838,
+      "sha256": "7bdfa67e1bd779b6e3c714a407bf16007d4821688f9e9d48ed565bdda4c5e291"
     },
     {
       "path": "Cargo.toml",
@@ -331,7 +331,7 @@
     {
       "path": "crates/weave-store/Cargo.toml",
       "bytes": 401,
-      "sha256": "b65f5468e9d0b9a30b4121847761dc4f33e8200054d08e01f980243538638f30"
+      "sha256": "2d8adda64343a300cd31db0a4cebc6320d9f8b3ad59a95369fd96e39dde1a79b"
     },
     {
       "path": "crates/weave-store/src/auth.rs",

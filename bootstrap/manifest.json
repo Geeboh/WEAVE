@@ -45,13 +45,13 @@
     },
     {
       "path": "Cargo.lock",
-      "bytes": 8129,
-      "sha256": "eac2c42f717c55d49cdf3657f1bdacccd15f2b186b822a515622ad85fe77bb05"
+      "bytes": 8750,
+      "sha256": "731ca5165c5d46362718c3a67d03a137838f23388f4f2512b9723c667924877b"
     },
     {
       "path": "Cargo.toml",
-      "bytes": 369,
-      "sha256": "e99bd256e3f462c1eee86f6ecf6aa139faa92477151796dad4bd1c840a866c5a"
+      "bytes": 393,
+      "sha256": "bee815a8d631409b7e5f78682eac5dd75cb296358fc6bde142e84372c3a670db"
     },
     {
       "path": "LICENSE-DECISION.md",
@@ -105,8 +105,8 @@
     },
     {
       "path": "bootstrap/status.json",
-      "bytes": 1277,
-      "sha256": "58c64677a716dc90b6661754b7a31a8bb8d4f24f4a13fc05ec76444daba6dd77"
+      "bytes": 1550,
+      "sha256": "64ff80b71b4f68e9b4603efc41d5e978efbb18bef5f453f4489f9f794fcca30b"
     },
     {
       "path": "config/defaults.json",
@@ -205,13 +205,13 @@
     },
     {
       "path": "crates/weave-cli/Cargo.toml",
-      "bytes": 261,
-      "sha256": "36850803eae6d80c9dc00c337c653bf5d5f56a94f04a04411a671997a256bde6"
+      "bytes": 348,
+      "sha256": "a27fe4e32993ab018a81dbb55643481871f8b88629c8c48bddf4ed6afc9b2a4c"
     },
     {
       "path": "crates/weave-cli/src/main.rs",
-      "bytes": 2270,
-      "sha256": "8235aa22977ed77b366e0773fc4f02ac836abf139390f8e8e90a2c19cf1922b6"
+      "bytes": 3460,
+      "sha256": "6f7b83d5398720a98d2ad0a38f53bcc6ac5f668c6565530099c60d53a84fda6d"
     },
     {
       "path": "crates/weave-core/Cargo.toml",
@@ -244,14 +244,39 @@
       "sha256": "d167b8c1c5ea691a6658f788af1adbb92eee2248c6c0e628f00de56887350dd7"
     },
     {
+      "path": "crates/weave-service/Cargo.toml",
+      "bytes": 245,
+      "sha256": "374567721b827a0b9df17c9bc42778d1695f04bbac18736169267c411810797f"
+    },
+    {
+      "path": "crates/weave-service/src/lib.rs",
+      "bytes": 14035,
+      "sha256": "f661c2992a57cbd8f3d92cbea9431b71309ec77a2e713fa9cfb0dd9d67bc0981"
+    },
+    {
       "path": "crates/weave-store/Cargo.toml",
-      "bytes": 330,
-      "sha256": "78b683de12b1a712538ea5f733be84801c355667028dda155ba9f7026d6a82c5"
+      "bytes": 391,
+      "sha256": "b8833ca9cb7282d3ca8b9031ab0a245db9bb8e275a0fccdd10b53d84df0e498f"
+    },
+    {
+      "path": "crates/weave-store/src/auth.rs",
+      "bytes": 9154,
+      "sha256": "1579b9b5ee5785f144639c6ecda538b30911f1266968aea3411032dc2c39f30d"
+    },
+    {
+      "path": "crates/weave-store/src/config.rs",
+      "bytes": 12798,
+      "sha256": "f385a97e2bdae17dae73893fe99df76e20c0b3c9819b3919fbb4e02079b52f53"
     },
     {
       "path": "crates/weave-store/src/lib.rs",
-      "bytes": 37867,
-      "sha256": "ebba3a026ec38c5c6bd2953c9d46c44090cbcbdae7d2d35e5e5a27fe1fd593e5"
+      "bytes": 53039,
+      "sha256": "bcf238110f8217ff372ccc8251520cd6c7f49448816063fee619b7da4cad2879"
+    },
+    {
+      "path": "crates/weave-store/src/operations.rs",
+      "bytes": 23084,
+      "sha256": "73f62e4ab9d457e2991b35b341ae06ef894e3511887670dd8072cd440d1f7cbd"
     },
     {
       "path": "docs/WEAVE_Project_Overview.pdf",
@@ -366,7 +391,7 @@
     {
       "path": "docs/overview-build.json",
       "bytes": 1124,
-      "sha256": "c3b8655003e372d9be61a6e33c23ac2a6fb2b0711956875aea55a835b82b7879"
+      "sha256": "f5651244fb65b6683ef41ed8e8db94f153acda8f15e6c4f07e4e5788610bbbe8"
     },
     {
       "path": "docs/overview-content.json",

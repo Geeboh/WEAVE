@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/weave-core", "crates/weave-adapters", "crates/weave-cli", "crates/weave-store"]
+members = ["crates/weave-core", "crates/weave-adapters", "crates/weave-cli", "crates/weave-store", "crates/weave-service"]
 resolver = "2"
 
 [workspace.package]

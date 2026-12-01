@@ -16,9 +16,14 @@
  "id": "M1",
  "status": "in_progress",
  "evidence": [
- "crates/weave-store/src/lib.rs",
+ "crates/weave-store/src/config.rs",
+ "crates/weave-store/src/auth.rs",
+ "crates/weave-store/src/operations.rs",
+ "crates/weave-service/src/lib.rs",
+ "crates/weave-cli/src/main.rs",
  "cargo test -p weave-store --locked --offline",
- "python3 scripts/verify-pack.py --root .",
+ "cargo test -p weave-service --locked --offline",
+ "curl http://127.0.0.1:8767/health /api/library /setup /claim",
  "bootstrap/manifest.json"
  ]
  },
@@ -58,6 +63,6 @@
       "evidence": []
     }
   ],
- "next_task": "M1-T02",
- "note": "M1-T01 canonical store is implemented and focused checks pass. M1-T02 is next; native LAN dashboard, auth, inventory and backup remain unimplemented."
+ "next_task": "M1-T03",
+ "note": "M1-T01 and M1-T02 are implemented with focused evidence. Native setup/auth works on the default port in local smoke; second-host LAN, inventory, explorer, backup and release lifecycle gates remain open."
 }

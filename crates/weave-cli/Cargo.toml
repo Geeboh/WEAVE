@@ -11,6 +11,7 @@ path = "src/main.rs"
 
 [dependencies]
 weave-core = { path = "../weave-core" }
-
+weave-service = { path = "../weave-service" }
+weave-store = { path = "../weave-store" }
 [lints]
 workspace = true

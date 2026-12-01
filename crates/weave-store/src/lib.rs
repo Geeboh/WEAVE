@@ -11,7 +11,21 @@ use rusqlite::{params, Connection, OptionalExtension};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 
-const SCHEMA_VERSION: u32 = 1;
+mod auth;
+mod config;
+mod operations;
+
+pub use auth::{Actor, AuthorizedSession, SessionCredentials, SessionScope};
+pub use config::{
+    ConfigOrigin, EffectiveConfig, Scope, SettingKey, SettingValue, DEFAULT_LISTEN_HOST,
+    DEFAULT_PORT, DEFAULT_SESSION_TTL_SECONDS, DEFAULT_SETUP_TTL_SECONDS,
+};
+pub use operations::{
+    OperationEvent, OperationEventRecord, OperationKind, OperationRecord, OperationState,
+};
+
+const SCHEMA_VERSION: u32 = 2;
+const MANIFEST_SCHEMA_VERSION: u32 = 1;
 const DATABASE_FILE: &str = "catalogue.sqlite3";
 static NEXT_STAGE_ID: AtomicU64 = AtomicU64::new(0);
 
@@ -51,6 +65,27 @@ pub enum StoreError {
     SizeOutOfRange(u64),
     CorruptStore(String),
     Clock,
+    Randomness,
+    InvalidScope(String),
+    InvalidSetting {
+        key: String,
+        reason: &'static str,
+    },
+    AuthRequired,
+    AlreadyClaimed,
+    SetupExpired,
+    AuthLocked,
+    InvalidSetupCode,
+    InvalidSession,
+    SessionExpired,
+    SessionRevoked,
+    OperationNotFound(String),
+    OperationIdempotencyConflict,
+    InvalidOperation {
+        field: &'static str,
+        reason: &'static str,
+    },
+    InvalidOperationTransition(String),
 }
 
 impl fmt::Display for StoreError {
@@ -81,12 +116,42 @@ impl fmt::Display for StoreError {
                 write!(formatter, "existing object conflicts with digest {digest}")
             }
             Self::RevisionConflict { revision_id } => {
-                write!(formatter, "revision {revision_id} already has a different manifest")
+                write!(
+                    formatter,
+                    "revision {revision_id} already has a different manifest"
+                )
             }
             Self::InvalidRevisionId(value) => write!(formatter, "invalid revision id: {value}"),
-            Self::SizeOutOfRange(size) => write!(formatter, "object size is out of SQLite range: {size}"),
+            Self::SizeOutOfRange(size) => {
+                write!(formatter, "object size is out of SQLite range: {size}")
+            }
             Self::CorruptStore(message) => write!(formatter, "corrupt store: {message}"),
             Self::Clock => formatter.write_str("system clock is before UNIX epoch"),
+            Self::Randomness => formatter.write_str("randomness unavailable"),
+            Self::InvalidScope(message) => write!(formatter, "invalid scope: {message}"),
+            Self::InvalidSetting { key, reason } => {
+                write!(formatter, "invalid setting {key}: {reason}")
+            }
+            Self::AuthRequired => formatter.write_str("authentication required"),
+            Self::AlreadyClaimed => formatter.write_str("owner is already claimed"),
+            Self::SetupExpired => formatter.write_str("setup is expired"),
+            Self::AuthLocked => formatter.write_str("authentication is temporarily locked"),
+            Self::InvalidSetupCode => formatter.write_str("invalid setup code"),
+            Self::InvalidSession => formatter.write_str("invalid session"),
+            Self::SessionExpired => formatter.write_str("session is expired"),
+            Self::SessionRevoked => formatter.write_str("session is revoked"),
+            Self::OperationNotFound(operation_id) => {
+                write!(formatter, "operation not found: {operation_id}")
+            }
+            Self::OperationIdempotencyConflict => {
+                formatter.write_str("idempotency key belongs to another operation kind")
+            }
+            Self::InvalidOperation { field, reason } => {
+                write!(formatter, "invalid operation {field}: {reason}")
+            }
+            Self::InvalidOperationTransition(message) => {
+                write!(formatter, "invalid operation transition: {message}")
+            }
         }
     }
 }
@@ -154,10 +219,10 @@ impl RevisionManifest {
         license_evidence: Option<String>,
         mut transformations: Vec<String>,
     ) -> Result<Self, StoreError> {
-        if schema_version != SCHEMA_VERSION {
+        if schema_version != MANIFEST_SCHEMA_VERSION {
             return Err(StoreError::UnsupportedSchemaVersion {
                 found: schema_version,
-                supported: SCHEMA_VERSION,
+                supported: MANIFEST_SCHEMA_VERSION,
             });
         }
 
@@ -338,7 +403,8 @@ impl RevisionRecord {
 /// Owns the SQLite catalogue and filesystem content-addressed object store.
 pub struct Store {
     root: PathBuf,
-    connection: Connection,
+    pub(crate) connection: Connection,
+    pub(crate) setup_code: Option<String>,
 }
 
 impl Store {
@@ -362,7 +428,13 @@ impl Store {
         connection.busy_timeout(Duration::from_secs(5))?;
         run_migrations(&connection)?;
 
-        Ok(Self { root, connection })
+        let mut store = Self {
+            root,
+            connection,
+            setup_code: None,
+        };
+        store.initialize_auth()?;
+        Ok(store)
     }
 
     pub fn root(&self) -> &Path {
@@ -517,7 +589,12 @@ impl Store {
         transaction.execute(
             "INSERT INTO audit_events(event_type, revision_id, event_json, created_at)
              VALUES (?1, ?2, ?3, ?4)",
-            params!["revision_published", &revision_id, &canonical_json, created_at],
+            params![
+                "revision_published",
+                &revision_id,
+                &canonical_json,
+                created_at
+            ],
         )?;
         transaction.commit()?;
 
@@ -603,19 +680,13 @@ impl Store {
         }))
     }
 
-
     fn create_staging_file(&self, digest: &str) -> Result<(File, PathBuf), StoreError> {
         for _ in 0..32 {
             let sequence = NEXT_STAGE_ID.fetch_add(1, Ordering::Relaxed);
-            let path = self.staging_path().join(format!(
-                "{digest}.{}.{sequence}.tmp",
-                std::process::id()
-            ));
-            match OpenOptions::new()
-                .write(true)
-                .create_new(true)
-                .open(&path)
-            {
+            let path = self
+                .staging_path()
+                .join(format!("{digest}.{}.{sequence}.tmp", std::process::id()));
+            match OpenOptions::new().write(true).create_new(true).open(&path) {
                 Ok(file) => return Ok((file, path)),
                 Err(error) if error.kind() == std::io::ErrorKind::AlreadyExists => continue,
                 Err(error) => return Err(StoreError::Io(error)),
@@ -716,6 +787,23 @@ fn sha256_hex(bytes: &[u8]) -> String {
     digest_hex(Sha256::digest(bytes))
 }
 
+pub(crate) fn random_hex(byte_count: usize) -> Result<String, StoreError> {
+    let mut bytes = vec![0u8; byte_count];
+    getrandom::getrandom(&mut bytes).map_err(|_| StoreError::Randomness)?;
+    Ok(digest_hex(bytes))
+}
+
+pub(crate) fn constant_time_equal(left: &[u8], right: &[u8]) -> bool {
+    let length = left.len().max(right.len());
+    let mut difference = left.len() ^ right.len();
+    for index in 0..length {
+        let left_byte = left.get(index).copied().unwrap_or(0);
+        let right_byte = right.get(index).copied().unwrap_or(0);
+        difference |= usize::from(left_byte ^ right_byte);
+    }
+    difference == 0
+}
+
 fn digest_hex(digest: impl AsRef<[u8]>) -> String {
     let digest = digest.as_ref();
     let mut output = String::with_capacity(digest.len() * 2);
@@ -765,7 +853,8 @@ fn remove_staging_file(path: &Path) -> Result<(), StoreError> {
 fn count_rows(connection: &Connection, table: &str) -> Result<usize, StoreError> {
     let sql = format!("SELECT COUNT(*) FROM {table}");
     let count: i64 = connection.query_row(&sql, [], |row| row.get(0))?;
-    usize::try_from(count).map_err(|_| StoreError::CorruptStore(format!("negative row count in {table}")))
+    usize::try_from(count)
+        .map_err(|_| StoreError::CorruptStore(format!("negative row count in {table}")))
 }
 
 fn run_migrations(connection: &Connection) -> Result<(), StoreError> {
@@ -775,11 +864,10 @@ fn run_migrations(connection: &Connection) -> Result<(), StoreError> {
             applied_at INTEGER NOT NULL
         );",
     )?;
-    let current: Option<i64> = connection.query_row(
-        "SELECT MAX(version) FROM schema_migrations",
-        [],
-        |row| row.get(0),
-    )?;
+    let current: Option<i64> =
+        connection.query_row("SELECT MAX(version) FROM schema_migrations", [], |row| {
+            row.get(0)
+        })?;
     if let Some(version) = current {
         if version > i64::from(SCHEMA_VERSION) {
             return Err(StoreError::CorruptStore(format!(
@@ -832,6 +920,65 @@ fn run_migrations(connection: &Connection) -> Result<(), StoreError> {
             event_json TEXT NOT NULL,
             created_at INTEGER NOT NULL
         );
+        CREATE TABLE IF NOT EXISTS settings_overrides(
+            scope TEXT NOT NULL,
+            key TEXT NOT NULL,
+            value_json TEXT NOT NULL,
+            PRIMARY KEY(scope, key),
+            CHECK(length(trim(scope)) > 0),
+            CHECK(length(trim(key)) > 0)
+        );
+        CREATE TABLE IF NOT EXISTS auth_state(
+            id INTEGER PRIMARY KEY CHECK(id = 1),
+            owner_digest BLOB,
+            setup_digest BLOB,
+            setup_expires_at INTEGER,
+            failed_attempts INTEGER NOT NULL DEFAULT 0 CHECK(failed_attempts >= 0),
+            locked_until INTEGER
+        );
+        CREATE TABLE IF NOT EXISTS sessions(
+            token_digest BLOB PRIMARY KEY,
+            actor TEXT NOT NULL,
+            issued_at INTEGER NOT NULL,
+            expires_at INTEGER NOT NULL,
+            revoked INTEGER NOT NULL DEFAULT 0 CHECK(revoked IN (0, 1))
+        );
+        CREATE TABLE IF NOT EXISTS operations(
+            operation_id TEXT PRIMARY KEY,
+            actor TEXT NOT NULL,
+            kind TEXT NOT NULL,
+            state TEXT NOT NULL,
+            idempotency_key TEXT NOT NULL,
+            progress INTEGER NOT NULL CHECK(progress BETWEEN 0 AND 100),
+            checkpoint TEXT,
+            verification_ref TEXT,
+            rollback_ref TEXT,
+            cancellation_requested INTEGER NOT NULL DEFAULT 0 CHECK(cancellation_requested IN (0, 1)),
+            created_at INTEGER NOT NULL,
+            updated_at INTEGER NOT NULL,
+            UNIQUE(actor, idempotency_key)
+        );
+        CREATE TABLE IF NOT EXISTS operation_events(
+            sequence INTEGER PRIMARY KEY AUTOINCREMENT,
+            operation_id TEXT NOT NULL REFERENCES operations(operation_id) ON DELETE CASCADE,
+            actor TEXT NOT NULL,
+            event_json TEXT NOT NULL,
+            from_state TEXT NOT NULL,
+            to_state TEXT NOT NULL,
+            progress INTEGER NOT NULL CHECK(progress BETWEEN 0 AND 100),
+            checkpoint TEXT,
+            verification_ref TEXT,
+            rollback_ref TEXT,
+            created_at INTEGER NOT NULL
+        );
+        CREATE TRIGGER IF NOT EXISTS immutable_operation_events_update
+            BEFORE UPDATE ON operation_events BEGIN
+                SELECT RAISE(ABORT, 'operation events are append-only');
+            END;
+        CREATE TRIGGER IF NOT EXISTS immutable_operation_events_delete
+            BEFORE DELETE ON operation_events BEGIN
+                SELECT RAISE(ABORT, 'operation events are append-only');
+            END;
         CREATE VIRTUAL TABLE IF NOT EXISTS asset_revisions_fts USING fts5(
             revision_id UNINDEXED,
             asset_id UNINDEXED,
@@ -897,7 +1044,7 @@ mod tests {
         transformations: Vec<&str>,
     ) -> RevisionManifest {
         RevisionManifest::new(
-            SCHEMA_VERSION,
+            MANIFEST_SCHEMA_VERSION,
             "asset-1",
             sha256_hex(bytes),
             bytes.len() as u64,
@@ -915,7 +1062,10 @@ mod tests {
 
     fn temp_root(label: &str) -> PathBuf {
         let sequence = NEXT_STAGE_ID.fetch_add(1, Ordering::Relaxed);
-        let root = std::env::temp_dir().join(format!("weave-store-{label}-{}-{sequence}", std::process::id()));
+        let root = std::env::temp_dir().join(format!(
+            "weave-store-{label}-{}-{sequence}",
+            std::process::id()
+        ));
         fs::create_dir_all(&root).expect("create temporary store root");
         root
     }
@@ -946,8 +1096,20 @@ mod tests {
         assert_ne!(first_record.revision_id, second_record.revision_id);
         assert_eq!(store.revision_count().expect("count revisions"), 2);
         assert_eq!(store.object_count().expect("count objects"), 1);
-        assert_eq!(store.source_observation_count().expect("count observations"), 2);
-        assert_eq!(store.get_revision(&first_record.revision_id).expect("get first").unwrap().manifest, first);
+        assert_eq!(
+            store
+                .source_observation_count()
+                .expect("count observations"),
+            2
+        );
+        assert_eq!(
+            store
+                .get_revision(&first_record.revision_id)
+                .expect("get first")
+                .unwrap()
+                .manifest,
+            first
+        );
         remove_root(&root);
     }
 
@@ -957,7 +1119,7 @@ mod tests {
         let mut store = Store::open(&root).expect("open store");
         let bytes = b"actual bytes";
         let wrong_digest = RevisionManifest::new(
-            SCHEMA_VERSION,
+            MANIFEST_SCHEMA_VERSION,
             "asset-1",
             "0000000000000000000000000000000000000000000000000000000000000000",
             bytes.len() as u64,
@@ -995,7 +1157,9 @@ mod tests {
         let bytes = b"same bytes";
         let manifest = manifest(bytes, None, Vec::new());
         let first = store.put_revision(&manifest, bytes).expect("publish first");
-        let second = store.put_revision(&manifest, bytes).expect("publish second");
+        let second = store
+            .put_revision(&manifest, bytes)
+            .expect("publish second");
         assert_eq!(first, second);
         assert_eq!(store.revision_count().expect("count revisions"), 1);
         assert_eq!(store.object_count().expect("count objects"), 1);
@@ -1011,11 +1175,29 @@ mod tests {
         let second_bytes = b"second";
         let first = manifest(first_bytes, None, Vec::new());
         let second = manifest(second_bytes, None, Vec::new());
-        let first_record = store.put_revision(&first, first_bytes).expect("publish first");
-        let second_record = store.put_revision(&second, second_bytes).expect("publish second");
+        let first_record = store
+            .put_revision(&first, first_bytes)
+            .expect("publish first");
+        let second_record = store
+            .put_revision(&second, second_bytes)
+            .expect("publish second");
         assert_ne!(first_record.revision_id, second_record.revision_id);
-        assert_eq!(store.get_revision(&first_record.revision_id).expect("get first").unwrap().manifest, first);
-        assert_eq!(store.get_revision(&second_record.revision_id).expect("get second").unwrap().manifest, second);
+        assert_eq!(
+            store
+                .get_revision(&first_record.revision_id)
+                .expect("get first")
+                .unwrap()
+                .manifest,
+            first
+        );
+        assert_eq!(
+            store
+                .get_revision(&second_record.revision_id)
+                .expect("get second")
+                .unwrap()
+                .manifest,
+            second
+        );
         assert_eq!(store.revision_count().expect("count revisions"), 2);
         remove_root(&root);
     }
@@ -1043,7 +1225,9 @@ mod tests {
         let mut store = Store::open(&root).expect("open store");
         let bytes = b"same bytes";
         let manifest = manifest(bytes, None, Vec::new());
-        let record = store.put_revision(&manifest, bytes).expect("publish revision");
+        let record = store
+            .put_revision(&manifest, bytes)
+            .expect("publish revision");
         assert!(store
             .connection
             .execute(
@@ -1058,6 +1242,235 @@ mod tests {
                 params![record.revision_id],
             )
             .is_err());
+        remove_root(&root);
+    }
+    #[test]
+    fn configuration_precedence_and_reset_are_scoped() {
+        let root = temp_root("config");
+        let mut store = Store::open(&root).expect("open store");
+        let defaults = store
+            .effective_config(None, None, None)
+            .expect("read defaults");
+        assert_eq!(defaults.listen_host, DEFAULT_LISTEN_HOST);
+        assert_eq!(defaults.port, DEFAULT_PORT);
+        assert_eq!(defaults.setup_ttl_seconds, DEFAULT_SETUP_TTL_SECONDS);
+        assert_eq!(defaults.session_ttl_seconds, DEFAULT_SESSION_TTL_SECONDS);
+
+        store
+            .set_setting(
+                Scope::Installation,
+                SettingKey::Port,
+                SettingValue::Port(9000),
+            )
+            .expect("set installation port");
+        store
+            .set_setting(
+                Scope::project("project-1"),
+                SettingKey::Port,
+                SettingValue::Port(9001),
+            )
+            .expect("set project port");
+        store
+            .set_setting(
+                Scope::source("source-1"),
+                SettingKey::Port,
+                SettingValue::Port(9002),
+            )
+            .expect("set source port");
+        store
+            .set_setting(
+                Scope::operation("operation-1"),
+                SettingKey::Port,
+                SettingValue::Port(9003),
+            )
+            .expect("set operation port");
+        assert!(matches!(
+            store.set_setting(
+                Scope::Installation,
+                SettingKey::ListenHost,
+                SettingValue::String("127.0.0.1".to_owned()),
+            ),
+            Err(StoreError::InvalidSetting { .. })
+        ));
+
+        let effective = store
+            .effective_config(Some("project-1"), Some("source-1"), Some("operation-1"))
+            .expect("merge config");
+        assert_eq!(effective.port, 9003);
+        assert_eq!(
+            effective.port_origin,
+            ConfigOrigin::Scope(Scope::operation("operation-1"))
+        );
+        assert!(store
+            .reset_setting(Scope::operation("operation-1"), SettingKey::Port)
+            .expect("reset operation port"));
+        let after_reset = store
+            .effective_config(Some("project-1"), Some("source-1"), Some("operation-1"))
+            .expect("merge after reset");
+        assert_eq!(after_reset.port, 9002);
+        assert!(store.audit_event_count().expect("audit count") >= 5);
+        remove_root(&root);
+    }
+
+    #[test]
+    fn owner_claim_is_one_time_and_preclaim_authorization_denies() {
+        let root = temp_root("auth");
+        let mut store = Store::open(&root).expect("open store");
+        let now = unix_timestamp().expect("timestamp");
+        assert!(matches!(
+            store.authorize("not-a-token", now),
+            Err(StoreError::AuthRequired)
+        ));
+        let code = store.take_setup_code().expect("setup code");
+        let credentials = store.claim_owner(&code, now).expect("claim owner");
+        let authorized = store
+            .authorize(&credentials.token, credentials.issued_at)
+            .expect("authorize session");
+        assert_eq!(authorized.actor, Actor::Owner);
+        assert_eq!(authorized.scope, SessionScope::Installation);
+        assert!(matches!(
+            store.claim_owner(&code, credentials.issued_at),
+            Err(StoreError::AlreadyClaimed)
+        ));
+        drop(store);
+        let mut reopened = Store::open(&root).expect("reopen store");
+        assert!(reopened.take_setup_code().is_none());
+        assert!(reopened
+            .authorize(&credentials.token, credentials.issued_at)
+            .is_ok());
+        remove_root(&root);
+    }
+
+    #[test]
+    fn unclaimed_restart_rotates_and_reprints_setup_code() {
+        let root = temp_root("auth-restart");
+        let mut store = Store::open(&root).expect("open store");
+        let old_code = store.take_setup_code().expect("initial setup code");
+        drop(store);
+
+        let mut reopened = Store::open(&root).expect("reopen store");
+        let new_code = reopened.take_setup_code().expect("reprinted setup code");
+        assert_ne!(old_code, new_code);
+        let now = unix_timestamp().expect("timestamp");
+        assert!(matches!(
+            reopened.claim_owner(&old_code, now),
+            Err(StoreError::InvalidSetupCode)
+        ));
+        reopened
+            .claim_owner(&new_code, now)
+            .expect("claim with new code");
+        remove_root(&root);
+    }
+
+    #[test]
+    fn expired_setup_code_is_rejected_without_claiming_owner() {
+        let root = temp_root("auth-expired");
+        let mut store = Store::open(&root).expect("open store");
+        let code = store.take_setup_code().expect("setup code");
+        let now = unix_timestamp().expect("timestamp");
+        assert!(matches!(
+            store.claim_owner(&code, now + 3600),
+            Err(StoreError::SetupExpired)
+        ));
+        assert!(!store.has_owner().expect("owner state"));
+        remove_root(&root);
+    }
+
+    #[test]
+    fn operation_idempotency_transition_and_recovery_are_durable() {
+        let root = temp_root("operations");
+        let mut store = Store::open(&root).expect("open store");
+        let first = store
+            .create_operation(Actor::Owner, OperationKind::Apply, "apply-1", 100)
+            .expect("create operation");
+        let repeated = store
+            .create_operation(Actor::Owner, OperationKind::Apply, "apply-1", 101)
+            .expect("repeat operation");
+        assert_eq!(first.operation_id, repeated.operation_id);
+        let started = store
+            .transition_operation(
+                Actor::Owner,
+                &first.operation_id,
+                OperationEvent::Start,
+                102,
+            )
+            .expect("start operation");
+        assert_eq!(started.state, OperationState::AwaitingApproval);
+        let approved = store
+            .transition_operation(
+                Actor::Owner,
+                &first.operation_id,
+                OperationEvent::Approve {
+                    scope_matches: true,
+                    inputs_fresh: true,
+                },
+                103,
+            )
+            .expect("approve operation");
+        assert_eq!(approved.state, OperationState::Running);
+        assert!(matches!(
+            store.transition_operation(
+                Actor::Owner,
+                &first.operation_id,
+                OperationEvent::Complete {
+                    checks_passed: true,
+                },
+                104,
+            ),
+            Err(StoreError::InvalidOperationTransition(_))
+        ));
+        let verifying = store
+            .transition_operation(
+                Actor::Owner,
+                &first.operation_id,
+                OperationEvent::BeginVerification,
+                105,
+            )
+            .expect("begin verification");
+        assert_eq!(verifying.state, OperationState::Verifying);
+        let succeeded = store
+            .transition_operation(
+                Actor::Owner,
+                &first.operation_id,
+                OperationEvent::Complete {
+                    checks_passed: true,
+                },
+                106,
+            )
+            .expect("complete operation");
+        assert_eq!(succeeded.state, OperationState::Succeeded);
+
+        let recoverable = store
+            .create_operation(Actor::Owner, OperationKind::Find, "find-1", 200)
+            .expect("create recoverable operation");
+        store
+            .transition_operation(
+                Actor::Owner,
+                &recoverable.operation_id,
+                OperationEvent::Start,
+                201,
+            )
+            .expect("start recoverable operation");
+        drop(store);
+        let mut reopened = Store::open(&root).expect("reopen store");
+        let recovered = reopened.recover_operations().expect("recover operations");
+        assert_eq!(recovered.len(), 1);
+        assert_eq!(recovered[0].operation_id, recoverable.operation_id);
+        let cancelled = reopened
+            .cancel_operation(Actor::Owner, &recoverable.operation_id, 202)
+            .expect("cancel operation");
+        assert_eq!(cancelled.state, OperationState::Cancelled);
+        let resumed = reopened
+            .resume_operation(Actor::Owner, &recoverable.operation_id, 203)
+            .expect("resume operation");
+        assert_eq!(resumed.state, OperationState::Queued);
+        assert!(
+            reopened
+                .operation_events(&recoverable.operation_id)
+                .expect("operation events")
+                .len()
+                >= 4
+        );
         remove_root(&root);
     }
 }

@@ -12,6 +12,7 @@ pub mod reconcile;
 pub mod retrieval;
 pub mod standards;
 pub mod templates;
+pub mod verify;
 
 /// Product version is intentionally distinct from the bootstrap pack version.
 pub const PRODUCT_VERSION: &str = env!("CARGO_PKG_VERSION");

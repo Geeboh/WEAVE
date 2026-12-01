@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0-alpha.2 M3 correction
+
+- Corrects token-savings reporting to require completed, verified matching task paths.
+- Preserves reuse and generation totals and counts failed-reuse takeover attempts with `attempt_total_tokens`.
+- Suppresses measured savings for incomplete or mismatched tasks.
+
+This alpha republishes M3 with the correction. The second-LAN-host waiver remains explicit non-pass evidence.
+
 ## 0.2.0-alpha.1 M3 candidate
 
 - Adds scoped standard packs, authorized exceptions, and requirement drift detection.

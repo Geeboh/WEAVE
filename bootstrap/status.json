@@ -68,7 +68,8 @@
  "status": "in_progress",
  "evidence": [
  "M3-T01 standard core commit 33addcb526",
- "cargo test --workspace --locked --offline: 63 passed"
+ "M3-T02 template core and persistence commit 130d98f812",
+ "cargo test --workspace --locked --offline: 69 passed"
  ]
  },
     {
@@ -97,6 +98,6 @@
       "evidence": []
     }
   ],
- "next_task": "M3-T02",
- "note": "M3-T01 adds versioned standard packs, monotonic scoped inheritance, authorized exceptions, and drift reporting with immutable store records. M3-T02 template schemas and deterministic rendering is next. Product remains 0.1.0-alpha.2 until M3 qualification. Native LAN dashboard remains mandatory and unchanged. MIT remains selected. Second-LAN-host waiver remains alpha-only non-pass evidence."
+ "next_task": "M3-T03",
+ "note": "M3-T01 standard packs and M3-T02 strict template schemas, deterministic rendering, redacted provenance, and three-way update decisions are implemented and pushed. M3-T03 reconciliation planning and structural recipes is next. Product remains 0.1.0-alpha.2 until M3 qualification. Native LAN dashboard remains mandatory and unchanged. MIT remains selected. Second-LAN-host waiver remains alpha-only non-pass evidence."
 }

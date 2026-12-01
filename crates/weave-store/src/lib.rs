@@ -13,6 +13,7 @@ use sha2::{Digest, Sha256};
 
 mod auth;
 mod config;
+mod curation;
 mod explorer;
 mod inventory;
 mod operations;
@@ -21,6 +22,10 @@ pub use auth::{Actor, AuthorizedSession, SessionCredentials, SessionScope};
 pub use config::{
     ConfigOrigin, EffectiveConfig, Scope, SettingKey, SettingValue, DEFAULT_LISTEN_HOST,
     DEFAULT_PORT, DEFAULT_SESSION_TTL_SECONDS, DEFAULT_SETUP_TTL_SECONDS,
+};
+pub use curation::{
+    AvailabilityState, CommentAuthorKind, CommentRecord, CurationSummary, LifecycleChange,
+    LifecycleHead, ProjectSummary, PromotionState, RatingDistribution, SecurityState,
 };
 pub use explorer::{
     ExplorerGroup, ExplorerGroupCount, ExplorerItem, ExplorerPage, ExplorerQuery, ExplorerSort,
@@ -35,7 +40,7 @@ pub use operations::{
     OperationEvent, OperationEventRecord, OperationKind, OperationRecord, OperationState,
 };
 
-const SCHEMA_VERSION: u32 = 3;
+const SCHEMA_VERSION: u32 = 4;
 const MANIFEST_SCHEMA_VERSION: u32 = 1;
 const DATABASE_FILE: &str = "catalogue.sqlite3";
 static NEXT_STAGE_ID: AtomicU64 = AtomicU64::new(0);
@@ -90,6 +95,16 @@ pub enum StoreError {
     InvalidSession,
     SessionExpired,
     SessionRevoked,
+    AssetNotFound(String),
+    CurationConflict {
+        expected: u64,
+        actual: u64,
+    },
+    CurationIdempotencyConflict,
+    InvalidCuration {
+        field: &'static str,
+        reason: &'static str,
+    },
     OperationNotFound(String),
     OperationIdempotencyConflict,
     InvalidOperation {
@@ -168,6 +183,19 @@ impl fmt::Display for StoreError {
             Self::InvalidSession => formatter.write_str("invalid session"),
             Self::SessionExpired => formatter.write_str("session is expired"),
             Self::SessionRevoked => formatter.write_str("session is revoked"),
+            Self::AssetNotFound(asset_id) => {
+                write!(formatter, "asset or revision not found: {asset_id}")
+            }
+            Self::CurationConflict { expected, actual } => write!(
+                formatter,
+                "curation sequence conflict: expected {expected}, actual {actual}"
+            ),
+            Self::CurationIdempotencyConflict => {
+                formatter.write_str("curation idempotency key conflicts with a prior request")
+            }
+            Self::InvalidCuration { field, reason } => {
+                write!(formatter, "invalid curation {field}: {reason}")
+            }
             Self::OperationNotFound(operation_id) => {
                 write!(formatter, "operation not found: {operation_id}")
             }
@@ -1033,6 +1061,138 @@ fn run_migrations(connection: &Connection) -> Result<(), StoreError> {
         CREATE TRIGGER IF NOT EXISTS immutable_operation_events_delete
             BEFORE DELETE ON operation_events BEGIN
                 SELECT RAISE(ABORT, 'operation events are append-only');
+            END;
+        CREATE TABLE IF NOT EXISTS curation_events(
+            sequence INTEGER PRIMARY KEY AUTOINCREMENT,
+            event_id TEXT NOT NULL UNIQUE,
+            asset_id TEXT NOT NULL REFERENCES assets(asset_id),
+            revision_id TEXT REFERENCES asset_revisions(revision_id),
+            actor TEXT NOT NULL CHECK(length(trim(actor)) > 0),
+            kind TEXT NOT NULL CHECK(kind IN ('star', 'rating', 'comment', 'lifecycle')),
+            idempotency_key TEXT NOT NULL CHECK(length(trim(idempotency_key)) > 0),
+            request_digest TEXT NOT NULL CHECK(length(request_digest) = 64 AND request_digest NOT GLOB '*[^0-9a-f]*'),
+            created_at INTEGER NOT NULL,
+            UNIQUE(actor, idempotency_key)
+        );
+        CREATE TABLE IF NOT EXISTS star_events(
+            event_id TEXT PRIMARY KEY REFERENCES curation_events(event_id),
+            asset_id TEXT NOT NULL REFERENCES assets(asset_id),
+            revision_id TEXT NOT NULL REFERENCES asset_revisions(revision_id),
+            actor TEXT NOT NULL CHECK(length(trim(actor)) > 0),
+            starred INTEGER NOT NULL CHECK(starred IN (0, 1)),
+            created_at INTEGER NOT NULL
+        );
+        CREATE TABLE IF NOT EXISTS star_heads(
+            actor TEXT NOT NULL CHECK(length(trim(actor)) > 0),
+            asset_id TEXT NOT NULL REFERENCES assets(asset_id),
+            revision_id TEXT NOT NULL REFERENCES asset_revisions(revision_id),
+            starred INTEGER NOT NULL CHECK(starred IN (0, 1)),
+            event_id TEXT NOT NULL UNIQUE REFERENCES star_events(event_id),
+            updated_at INTEGER NOT NULL,
+            PRIMARY KEY(actor, asset_id, revision_id)
+        );
+        CREATE TABLE IF NOT EXISTS rating_events(
+            event_id TEXT PRIMARY KEY REFERENCES curation_events(event_id),
+            asset_id TEXT NOT NULL REFERENCES assets(asset_id),
+            revision_id TEXT NOT NULL REFERENCES asset_revisions(revision_id),
+            actor TEXT NOT NULL CHECK(length(trim(actor)) > 0),
+            rating INTEGER NOT NULL CHECK(rating BETWEEN 1 AND 5),
+            created_at INTEGER NOT NULL
+        );
+        CREATE TABLE IF NOT EXISTS rating_heads(
+            actor TEXT NOT NULL CHECK(length(trim(actor)) > 0),
+            asset_id TEXT NOT NULL REFERENCES assets(asset_id),
+            revision_id TEXT NOT NULL REFERENCES asset_revisions(revision_id),
+            rating INTEGER NOT NULL CHECK(rating BETWEEN 1 AND 5),
+            event_id TEXT NOT NULL UNIQUE REFERENCES rating_events(event_id),
+            updated_at INTEGER NOT NULL,
+            PRIMARY KEY(actor, asset_id, revision_id)
+        );
+        CREATE TABLE IF NOT EXISTS comments(
+            comment_id TEXT PRIMARY KEY,
+            event_id TEXT NOT NULL UNIQUE REFERENCES curation_events(event_id),
+            asset_id TEXT NOT NULL REFERENCES assets(asset_id),
+            revision_id TEXT NOT NULL REFERENCES asset_revisions(revision_id),
+            actor TEXT NOT NULL CHECK(length(trim(actor)) > 0),
+            author_kind TEXT NOT NULL CHECK(author_kind IN ('human', 'ai')),
+            body TEXT NOT NULL CHECK(length(trim(body)) > 0 AND length(body) <= 4096),
+            evidence TEXT,
+            model TEXT,
+            created_at INTEGER NOT NULL,
+            CHECK(
+                (author_kind = 'ai' AND length(trim(evidence)) > 0 AND length(trim(model)) > 0)
+                OR
+                (author_kind = 'human' AND evidence IS NULL AND model IS NULL)
+            )
+        );
+        CREATE TABLE IF NOT EXISTS lifecycle_events(
+            event_id TEXT PRIMARY KEY REFERENCES curation_events(event_id),
+            asset_id TEXT NOT NULL REFERENCES assets(asset_id),
+            revision_id TEXT NOT NULL REFERENCES asset_revisions(revision_id),
+            actor TEXT NOT NULL CHECK(length(trim(actor)) > 0),
+            expected_sequence INTEGER NOT NULL CHECK(expected_sequence >= 0),
+            promotion TEXT NOT NULL CHECK(promotion IN ('discovered', 'candidate', 'approved')),
+            availability TEXT NOT NULL CHECK(availability IN ('active', 'deprecated', 'archived', 'removed')),
+            security TEXT NOT NULL CHECK(security IN ('unknown', 'clear', 'quarantined')),
+            reason TEXT CHECK(reason IS NULL OR length(reason) <= 1024),
+            created_at INTEGER NOT NULL
+        );
+        CREATE TABLE IF NOT EXISTS lifecycle_heads(
+            asset_id TEXT NOT NULL REFERENCES assets(asset_id),
+            revision_id TEXT NOT NULL REFERENCES asset_revisions(revision_id),
+            sequence INTEGER NOT NULL CHECK(sequence >= 0),
+            promotion TEXT NOT NULL CHECK(promotion IN ('discovered', 'candidate', 'approved')),
+            availability TEXT NOT NULL CHECK(availability IN ('active', 'deprecated', 'archived', 'removed')),
+            security TEXT NOT NULL CHECK(security IN ('unknown', 'clear', 'quarantined')),
+            reason TEXT CHECK(reason IS NULL OR length(reason) <= 1024),
+            actor TEXT NOT NULL CHECK(length(trim(actor)) > 0),
+            event_id TEXT NOT NULL UNIQUE REFERENCES lifecycle_events(event_id),
+            updated_at INTEGER NOT NULL,
+            PRIMARY KEY(asset_id, revision_id)
+        );
+        CREATE INDEX IF NOT EXISTS curation_events_asset_revision
+            ON curation_events(asset_id, revision_id, sequence);
+        CREATE INDEX IF NOT EXISTS comments_asset_revision
+            ON comments(asset_id, revision_id, created_at, comment_id);
+        CREATE TRIGGER IF NOT EXISTS immutable_curation_events_update
+            BEFORE UPDATE ON curation_events BEGIN
+                SELECT RAISE(ABORT, 'curation events are append-only');
+            END;
+        CREATE TRIGGER IF NOT EXISTS immutable_curation_events_delete
+            BEFORE DELETE ON curation_events BEGIN
+                SELECT RAISE(ABORT, 'curation events are append-only');
+            END;
+        CREATE TRIGGER IF NOT EXISTS immutable_star_events_update
+            BEFORE UPDATE ON star_events BEGIN
+                SELECT RAISE(ABORT, 'star events are append-only');
+            END;
+        CREATE TRIGGER IF NOT EXISTS immutable_star_events_delete
+            BEFORE DELETE ON star_events BEGIN
+                SELECT RAISE(ABORT, 'star events are append-only');
+            END;
+        CREATE TRIGGER IF NOT EXISTS immutable_rating_events_update
+            BEFORE UPDATE ON rating_events BEGIN
+                SELECT RAISE(ABORT, 'rating events are append-only');
+            END;
+        CREATE TRIGGER IF NOT EXISTS immutable_rating_events_delete
+            BEFORE DELETE ON rating_events BEGIN
+                SELECT RAISE(ABORT, 'rating events are append-only');
+            END;
+        CREATE TRIGGER IF NOT EXISTS immutable_comments_update
+            BEFORE UPDATE ON comments BEGIN
+                SELECT RAISE(ABORT, 'comments are append-only');
+            END;
+        CREATE TRIGGER IF NOT EXISTS immutable_comments_delete
+            BEFORE DELETE ON comments BEGIN
+                SELECT RAISE(ABORT, 'comments are append-only');
+            END;
+        CREATE TRIGGER IF NOT EXISTS immutable_lifecycle_events_update
+            BEFORE UPDATE ON lifecycle_events BEGIN
+                SELECT RAISE(ABORT, 'lifecycle events are append-only');
+            END;
+        CREATE TRIGGER IF NOT EXISTS immutable_lifecycle_events_delete
+            BEFORE DELETE ON lifecycle_events BEGIN
+                SELECT RAISE(ABORT, 'lifecycle events are append-only');
             END;
         CREATE VIRTUAL TABLE IF NOT EXISTS asset_revisions_fts USING fts5(
             revision_id UNINDEXED,

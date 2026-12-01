@@ -322,6 +322,7 @@ version = "0.0.0"
 name = "weave-service"
 version = "0.0.0"
 dependencies = [
+ "serde",
  "serde_json",
  "weave-store",
 ]

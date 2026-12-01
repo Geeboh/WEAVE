@@ -20,6 +20,20 @@ interface Library {
   revisions: number;
   planned: string[];
 }
+interface ProjectSummary {
+  projects: { project_id: string; asset_count: number; revision_count: number }[];
+  project_model_available: boolean;
+  assets: number;
+  revisions: number;
+  inventory_sources: number;
+  inventory_snapshots: number;
+  operations: number;
+  starred_assets: number;
+  ratings: number;
+  comments: number;
+  unknown: string[];
+  planned: string[];
+}
 
 interface Coverage {
   category: string;
@@ -106,6 +120,7 @@ function App() {
   const [claimError, setClaimError] = useState("");
   const [view, setView] = useState<View>("library");
   const [library, setLibrary] = useState<Library | null>(null);
+  const [projectSummary, setProjectSummary] = useState<ProjectSummary | null>(null);
   const [sources, setSources] = useState<Source[]>([]);
   const [selectedSource, setSelectedSource] = useState<Source | null>(null);
   const [selectedSnapshot, setSelectedSnapshot] = useState<Snapshot | null>(null);
@@ -124,10 +139,12 @@ function App() {
     setDataLoading(true);
     void Promise.all([
       api<Library>("/api/library", { headers: authHeaders(token) }),
-      api<{ items: Source[] }>("/api/sources", { headers: authHeaders(token) })
+      api<{ items: Source[] }>("/api/sources", { headers: authHeaders(token) }),
+      api<ProjectSummary>("/api/projects/summary", { headers: authHeaders(token) })
     ])
-      .then(([libraryResult, sourceResult]) => {
+      .then(([libraryResult, sourceResult, projectResult]) => {
         setLibrary(libraryResult);
+        setProjectSummary(projectResult);
         setSources(sourceResult.items);
         setSelectedSource((current) => current ?? sourceResult.items[0] ?? null);
         setSelectedSnapshot(
@@ -189,7 +206,7 @@ function App() {
       </header>
       {dataError && <Status kind="error">{dataError}</Status>}
       {view === "library" ? (
-        <LibraryView library={library} />
+        <LibraryView library={library} projectSummary={projectSummary} />
       ) : (
         <SourcesView
           token={token}
@@ -259,7 +276,13 @@ function SetupShell({
   );
 }
 
-function LibraryView({ library }: { library: Library | null }) {
+function LibraryView({
+  library,
+  projectSummary
+}: {
+  library: Library | null;
+  projectSummary: ProjectSummary | null;
+}) {
   if (!library) return <Status kind="loading">Loading library.</Status>;
   return (
     <main className="content-grid">
@@ -273,12 +296,37 @@ function LibraryView({ library }: { library: Library | null }) {
           <Stat label="Status" value={library.status} />
         </div>
       </section>
+      <section className="panel" aria-labelledby="curation-heading">
+        <h2 id="curation-heading">Curation signals</h2>
+        {!projectSummary ? (
+          <Status kind="loading">Loading curation summary.</Status>
+        ) : (
+          <>
+            <p className="muted">
+              Stars, ratings, and comments stay separate from immutable verification state.
+            </p>
+            <div className="stat-grid">
+              <Stat label="Starred assets" value={projectSummary.starred_assets} />
+              <Stat label="Ratings" value={projectSummary.ratings} />
+              <Stat label="Comments" value={projectSummary.comments} />
+            </div>
+            {!projectSummary.project_model_available && (
+              <Status kind="warning">
+                Project grouping is not modeled yet. No projects are invented from assets.
+              </Status>
+            )}
+          </>
+        )}
+      </section>
       <section className="panel" aria-labelledby="planned-heading">
         <h2 id="planned-heading">Planned actions</h2>
-        <p className="muted">These controls are visible without pretending they work.</p>
+        <p className="muted">Unsupported actions remain visible without pretending they work.</p>
         <div className="planned-list">
-          {(library.planned.length ? library.planned : ["stars", "ratings", "comments", "standards", "backup", "OMP"]).map(
+          {(library.planned.length ? library.planned : ["standards", "backup", "OMP"]).map(
             (action) => <span className="planned" key={action}>{action} · planned</span>
+          )}
+          {projectSummary?.planned.map(
+            (action) => <span className="planned" key={`project-${action}`}>{action} · planned</span>
           )}
         </div>
       </section>

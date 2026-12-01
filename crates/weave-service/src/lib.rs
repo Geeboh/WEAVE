@@ -3,10 +3,12 @@ use std::io::{Read, Write};
 use std::net::{TcpListener, TcpStream};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
+use serde::{de::DeserializeOwned, Deserialize};
 use serde_json::{json, Value};
 use weave_store::{
-    EffectiveConfig, ExplorerGroup, ExplorerQuery, ExplorerSort, InventoryOutcome, Store,
-    StoreError,
+    Actor, AuthorizedSession, AvailabilityState, CommentAuthorKind, EffectiveConfig, ExplorerGroup,
+    ExplorerQuery, ExplorerSort, InventoryOutcome, LifecycleChange, PromotionState, SecurityState,
+    Store, StoreError,
 };
 
 mod embedded {
@@ -14,7 +16,7 @@ mod embedded {
 }
 
 pub const DEFAULT_MAX_REQUEST_BYTES: usize = 8 * 1024;
-const MAX_BODY_BYTES: usize = 256;
+const MAX_BODY_BYTES: usize = 6 * 1024;
 const MAX_PATH_BYTES: usize = 4096;
 const MAX_RESPONSE_BYTES: usize = 512 * 1024;
 const MAX_SOURCE_ITEMS: usize = 100;
@@ -143,10 +145,11 @@ impl Server {
 
     fn handle_request(&mut self, request: Request) -> Vec<u8> {
         if request.path.starts_with("/api/") {
-            if self.authorize(request.authorization.as_deref()).is_err() {
-                return unauthorized();
-            }
-            return self.api(request);
+            let session = match self.authorize(request.authorization.as_deref()) {
+                Ok(session) => session,
+                Err(_) => return unauthorized(),
+            };
+            return self.api(request, session.actor);
         }
         match (request.method.as_str(), request.path.as_str()) {
             ("GET", "/health") if request.query.is_empty() => {
@@ -163,14 +166,17 @@ impl Server {
         }
     }
 
-    fn api(&self, request: Request) -> Vec<u8> {
-        if request.method != "GET" {
-            return response(405, json!({"error": "method not allowed"}));
-        }
+    fn api(&mut self, request: Request, actor: Actor) -> Vec<u8> {
         let segments = match path_segments(&request.path) {
             Ok(segments) => segments,
             Err(_) => return response(400, json!({"error": "bad request"})),
         };
+        if request.method == "POST" {
+            return self.curation_write(&segments, &request.query, actor, &request.body);
+        }
+        if request.method != "GET" {
+            return response(405, json!({"error": "method not allowed"}));
+        }
         if segments.len() == 2 && segments[0] == "api" && segments[1] == "library" {
             return if request.query.is_empty() {
                 self.library()
@@ -194,6 +200,17 @@ impl Server {
         }
         if segments.len() == 2 && segments[0] == "api" && segments[1] == "explorer" {
             return self.explorer(&request.query);
+        }
+        if segments.len() == 3
+            && segments[0] == "api"
+            && segments[1] == "projects"
+            && segments[2] == "summary"
+        {
+            return if request.query.is_empty() {
+                self.project_summary()
+            } else {
+                response(400, json!({"error": "unknown query key"}))
+            };
         }
         if segments.len() == 3 && segments[0] == "api" && segments[1] == "assets" {
             return if request.query.is_empty() {
@@ -220,6 +237,28 @@ impl Server {
                 response(400, json!({"error": "unknown query key"}))
             };
         }
+        if segments.len() == 4
+            && segments[0] == "api"
+            && segments[1] == "assets"
+            && matches!(segments[3].as_str(), "curation" | "summary")
+        {
+            return if request.query.is_empty() {
+                self.curation_summary(actor, &segments[2])
+            } else {
+                response(400, json!({"error": "unknown query key"}))
+            };
+        }
+        if segments.len() == 4
+            && segments[0] == "api"
+            && segments[1] == "revisions"
+            && matches!(segments[3].as_str(), "curation" | "summary")
+        {
+            return if request.query.is_empty() {
+                self.curation_summary(actor, &segments[2])
+            } else {
+                response(400, json!({"error": "unknown query key"}))
+            };
+        }
         if segments.len() >= 3 && segments[0] == "api" && segments[1] == "sources" {
             return self.source_api(&segments, &request.query);
         }
@@ -242,14 +281,14 @@ impl Server {
         }
     }
 
-    fn authorize(&self, authorization: Option<&str>) -> Result<(), StoreError> {
+    fn authorize(&self, authorization: Option<&str>) -> Result<AuthorizedSession, StoreError> {
         let Some(authorization) = authorization else {
             return Err(StoreError::AuthRequired);
         };
         let Some(token) = authorization.strip_prefix("Bearer ") else {
             return Err(StoreError::InvalidSession);
         };
-        self.store.authorize(token, unix_timestamp()).map(|_| ())
+        self.store.authorize(token, unix_timestamp())
     }
 
     fn library(&self) -> Vec<u8> {
@@ -260,10 +299,17 @@ impl Server {
                     "status": "ready",
                     "assets": assets,
                     "revisions": revisions,
-                    "planned": ["stars", "ratings", "comments", "standards", "backup", "OMP"]
+                    "planned": ["standards", "backup", "OMP"]
                 }),
             ),
             _ => response(500, json!({"error": "service unavailable"})),
+        }
+    }
+
+    fn project_summary(&self) -> Vec<u8> {
+        match self.store.project_summary() {
+            Ok(summary) => response(200, json!(summary)),
+            Err(_) => response(500, json!({"error": "service unavailable"})),
         }
     }
 
@@ -388,10 +434,105 @@ impl Server {
                 json!({
                     "revision_id": record.revision_id,
                     "manifest": record.manifest,
-                    "planned": ["stars", "ratings", "comments", "standards", "backup", "OMP"]
+                    "planned": ["standards", "backup", "OMP"]
                 }),
             ),
             Ok(None) | Err(_) => response(404, json!({"error": "not found"})),
+        }
+    }
+
+    fn curation_summary(&self, actor: Actor, revision_id: &str) -> Vec<u8> {
+        match self.store.curation_summary(actor, revision_id) {
+            Ok(summary) => response(200, json!(summary)),
+            Err(error) => curation_error(error),
+        }
+    }
+
+    fn curation_write(
+        &mut self,
+        segments: &[String],
+        raw_query: &str,
+        actor: Actor,
+        body: &[u8],
+    ) -> Vec<u8> {
+        if !raw_query.is_empty()
+            || segments.len() != 4
+            || segments[0] != "api"
+            || segments[1] != "assets"
+        {
+            return response(400, json!({"error": "invalid curation route"}));
+        }
+        let revision_id = &segments[2];
+        match segments[3].as_str() {
+            "star" => match parse_body::<StarRequest>(body) {
+                Ok(request) => match self.store.set_star(
+                    actor,
+                    revision_id,
+                    request.starred,
+                    &request.idempotency_key,
+                ) {
+                    Ok(summary) => response(200, json!(summary)),
+                    Err(error) => curation_error(error),
+                },
+                Err(error) => error,
+            },
+            "rating" => match parse_body::<RatingRequest>(body) {
+                Ok(request) => match self.store.set_rating(
+                    actor,
+                    revision_id,
+                    request.rating,
+                    &request.idempotency_key,
+                ) {
+                    Ok(summary) => response(200, json!(summary)),
+                    Err(error) => curation_error(error),
+                },
+                Err(error) => error,
+            },
+            "comments" => match parse_body::<CommentRequest>(body) {
+                Ok(request) => {
+                    let comment = match self.store.add_comment(
+                        actor,
+                        revision_id,
+                        request.author_kind,
+                        request.body,
+                        request.evidence,
+                        request.model,
+                        &request.idempotency_key,
+                    ) {
+                        Ok(comment) => comment,
+                        Err(error) => return curation_error(error),
+                    };
+                    match self.store.curation_summary(actor, revision_id) {
+                        Ok(summary) => {
+                            response(200, json!({"comment": comment, "summary": summary}))
+                        }
+                        Err(error) => curation_error(error),
+                    }
+                }
+                Err(error) => error,
+            },
+            "lifecycle" => match parse_body::<LifecycleRequest>(body) {
+                Ok(request) => {
+                    let change = LifecycleChange {
+                        promotion: request.promotion,
+                        availability: request.availability,
+                        security: request.security,
+                        reason: request.reason,
+                        expected_sequence: request.expected_sequence,
+                    };
+                    match self.store.update_lifecycle(
+                        actor,
+                        revision_id,
+                        change,
+                        &request.idempotency_key,
+                    ) {
+                        Ok(head) => response(200, json!(head)),
+                        Err(error) => curation_error(error),
+                    }
+                }
+                Err(error) => error,
+            },
+            _ => response(404, json!({"error": "not found"})),
         }
     }
 
@@ -437,6 +578,55 @@ struct Request {
     query: String,
     authorization: Option<String>,
     body: Vec<u8>,
+}
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct StarRequest {
+    starred: bool,
+    idempotency_key: String,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct RatingRequest {
+    rating: u8,
+    idempotency_key: String,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct CommentRequest {
+    author_kind: CommentAuthorKind,
+    body: String,
+    evidence: Option<String>,
+    model: Option<String>,
+    idempotency_key: String,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct LifecycleRequest {
+    promotion: Option<PromotionState>,
+    availability: Option<AvailabilityState>,
+    security: Option<SecurityState>,
+    reason: Option<String>,
+    expected_sequence: u64,
+    idempotency_key: String,
+}
+
+fn parse_body<T: DeserializeOwned>(body: &[u8]) -> Result<T, Vec<u8>> {
+    serde_json::from_slice(body)
+        .map_err(|_| response(400, json!({"error": "invalid curation body"})))
+}
+
+fn curation_error(error: StoreError) -> Vec<u8> {
+    let status = match &error {
+        StoreError::AssetNotFound(_) => 404,
+        StoreError::CurationConflict { .. } | StoreError::CurationIdempotencyConflict => 409,
+        StoreError::InvalidCuration { .. } | StoreError::InvalidDigest { .. } => 400,
+        _ => 500,
+    };
+    response(status, json!({"error": error.to_string()}))
 }
 
 fn read_request(stream: &mut TcpStream, max_bytes: usize) -> Result<Request, ServiceError> {
@@ -719,7 +909,7 @@ fn reason(status: u16) -> &'static str {
         400 => "Bad Request",
         401 => "Unauthorized",
         404 => "Not Found",
-        405 => "Method Not Allowed",
+        409 => "Conflict",
         413 => "Payload Too Large",
         500 => "Internal Server Error",
         _ => "Error",
@@ -741,7 +931,7 @@ mod tests {
     use std::sync::atomic::{AtomicU64, Ordering};
 
     use super::*;
-    use weave_store::InventoryRequest;
+    use weave_store::{InventoryRequest, RevisionManifest};
 
     static NEXT_TEST_ID: AtomicU64 = AtomicU64::new(0);
 
@@ -772,6 +962,29 @@ mod tests {
             .and_then(|value| value.split('"').next())
             .expect("token")
             .to_owned()
+    }
+    fn revision(server: &mut Server) -> String {
+        let bytes = b"service curation";
+        let manifest = RevisionManifest::new(
+            1,
+            "service-asset",
+            "dfa1a6ed631c96ea2a8a5018ae21e209f736d63bd017aafb6fcf01baf8507e42",
+            bytes.len() as u64,
+            "test",
+            "fixture",
+            None,
+            None,
+            1,
+            None,
+            None,
+            Vec::new(),
+        )
+        .expect("manifest");
+        server
+            .store
+            .put_revision(&manifest, bytes)
+            .expect("revision")
+            .revision_id
     }
 
     #[test]
@@ -851,5 +1064,54 @@ mod tests {
         let response = String::from_utf8(server.handle_bytes(request.as_bytes())).unwrap();
         assert!(response.starts_with("HTTP/1.1 404"));
         assert!(!response.contains("authenticated"));
+    }
+    #[test]
+    fn authenticated_curation_post_is_idempotent_and_rejects_actor_input() {
+        let mut server = server();
+        let revision_id = revision(&mut server);
+        let token = claim(&mut server);
+        let body = r#"{"starred":true,"idempotency_key":"service-star-1"}"#;
+        let request = format!(
+            "POST /api/assets/{revision_id}/star HTTP/1.1\r\nHost: test\r\nAuthorization: Bearer {token}\r\nContent-Type: application/json\r\nContent-Length: {}\r\n\r\n{body}",
+            body.len()
+        );
+        let response = String::from_utf8(server.handle_bytes(request.as_bytes())).unwrap();
+        assert!(response.starts_with("HTTP/1.1 200"), "{response}");
+        assert!(response.contains("\"starred\":true"));
+        let replay = String::from_utf8(server.handle_bytes(request.as_bytes())).unwrap();
+        assert!(replay.starts_with("HTTP/1.1 200"), "{replay}");
+        assert_eq!(
+            server
+                .store
+                .curation_summary(Actor::Owner, &revision_id)
+                .expect("summary")
+                .star_count,
+            1
+        );
+        let actor_body = r#"{"starred":true,"idempotency_key":"service-star-2","actor":"owner"}"#;
+        let actor_request = format!(
+            "POST /api/assets/{revision_id}/star HTTP/1.1\r\nHost: test\r\nAuthorization: Bearer {token}\r\nContent-Type: application/json\r\nContent-Length: {}\r\n\r\n{actor_body}",
+            actor_body.len()
+        );
+        let actor_response =
+            String::from_utf8(server.handle_bytes(actor_request.as_bytes())).unwrap();
+        assert!(
+            actor_response.starts_with("HTTP/1.1 400"),
+            "{actor_response}"
+        );
+    }
+
+    #[test]
+    fn curation_post_is_denied_before_claim() {
+        let mut server = server();
+        let body = r#"{"starred":true,"idempotency_key":"preclaim"}"#;
+        let request = format!(
+            "POST /api/assets/{}/star HTTP/1.1\r\nHost: test\r\nContent-Length: {}\r\n\r\n{body}",
+            "0".repeat(64),
+            body.len()
+        );
+        let response = String::from_utf8(server.handle_bytes(request.as_bytes())).unwrap();
+        assert!(response.starts_with("HTTP/1.1 401"), "{response}");
+        assert!(!response.contains("preclaim"));
     }
 }

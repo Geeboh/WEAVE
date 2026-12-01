@@ -18,10 +18,9 @@ Candidate commit: `1ed8623c101e8d502236d407426574b231860f2a`.
 
 ## Open gates
 
-- AC-097 is `not_run`. No distinct second LAN host was available for direct onboarding, pre-claim denial, owner claim, authenticated dashboard, and authorized-operation checks.
+- AC-097 second-host check is waived by the owner for `0.1.0-alpha.1`. It is not pass evidence and must run before a stable release.
 - No service-manager startup or update drain check is recorded.
 - The alpha uses local backup only. Remote transport, encryption-key recovery, and live restore are not implemented.
 - Source registration UI, OMP integration, and broader harvesting remain planned.
-- Release publication and final M1 qualification remain blocked until the mandatory external gates pass.
-
-Do not create a product release tag from this candidate while an open mandatory gate remains.
+- The MIT License covers original WEAVE code and documentation. Harvested material keeps separate rights and attribution.
+- This alpha is published with the owner-approved second-host exception. Stable promotion requires the direct second-host check.

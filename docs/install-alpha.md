@@ -58,7 +58,7 @@ The service listens on `0.0.0.0:8767` by default. Open the printed LAN URL from 
 ## Alpha limits
 
 - The alpha supports a local SQLite catalogue, immutable revisions, approved-root inventory, authenticated explorer, curation records, local backup, restore drills, and diagnostics.
-- The alpha does not provide a service manager, source registration UI, remote backup transport, encryption-key recovery, live restore, OMP integration, or second-host release qualification yet.
+- The alpha does not provide a service manager, source registration UI, remote backup transport, encryption-key recovery, live restore, OMP integration, or stable-release second-host qualification. The owner waived the second-host check for this alpha; the waiver is not pass evidence.
 - The installer lifecycle tests use synthetic artifacts. They do not prove service startup or LAN reachability.
 - Do not treat a public source as licensed for reuse. WEAVE preserves unknown rights as unknown.
 

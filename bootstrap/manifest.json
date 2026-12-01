@@ -35,8 +35,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 1680,
-      "sha256": "0d0aca6486b5218f2b42dcf1f6dd2576008d19d0482754e6009af5b386f3c66a"
+      "bytes": 1722,
+      "sha256": "1f9d62223015577aefb9caab3e5bc1a07bfefe675a5424cb95036c2c89269899"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -54,9 +54,14 @@
       "sha256": "168cec2a2c33b8a81bd2b9c1710058c9cf9ed0642af9f453c1a37aa846e3ec63"
     },
     {
+      "path": "LICENSE",
+      "bytes": 1070,
+      "sha256": "8a554dfa13596ea242753b5e384211fe8e216397bbe486b138226b8baee35ab9"
+    },
+    {
       "path": "LICENSE-DECISION.md",
-      "bytes": 982,
-      "sha256": "cc2b9cafab48f4d3d8d63c4a17a5b9ac310a66c6774ed65341748d08a57890b6"
+      "bytes": 769,
+      "sha256": "9774dd14c88c722a516b344eca577438de99fa7326f387c5fe6404c2733279c1"
     },
     {
       "path": "README.md",
@@ -140,8 +145,8 @@
     },
     {
       "path": "bootstrap/status.json",
-      "bytes": 2271,
-      "sha256": "3d170d85bcd46d8b430227606ef511373be1417ca8bef89cd7bde323e17932a5"
+      "bytes": 2350,
+      "sha256": "a551e52ba68fe9a57227bd317e32bc499e910f15c30801b2fafd49fffb080f12"
     },
     {
       "path": "config/defaults.json",
@@ -455,8 +460,8 @@
     },
     {
       "path": "docs/install-alpha.md",
-      "bytes": 2737,
-      "sha256": "ad647499c853e75b0c5e598e2094f673b672e57c99da2ed7b631b39b1ff559ec"
+      "bytes": 2828,
+      "sha256": "baaa82873f512c2d5564c178725f5f1bb56f6913938a3ebbbf0b3bad92886f1c"
     },
     {
       "path": "docs/integrations.md",
@@ -470,8 +475,8 @@
     },
     {
       "path": "docs/m1-alpha-qualification.md",
-      "bytes": 1787,
-      "sha256": "326e549a9a681fa0a6e5d272ba12a56da96f7f1fa43169f4168845402bc67334"
+      "bytes": 1794,
+      "sha256": "0e801ed351b03f87fcbb31183229a17a1b161051a68609bb96eb4533c762d1d6"
     },
     {
       "path": "docs/operations.md",
@@ -481,7 +486,7 @@
     {
       "path": "docs/overview-build.json",
       "bytes": 1124,
-      "sha256": "2383ee6bd01a742b05245f6e6144752a4fd9b21e56dd9520a36fa81dcdb5ff16"
+      "sha256": "2b5d6f02aae9d3e7ed1cb5e60869ab8fc3e05713b994cb5ba6bfdc7c0031f2c2"
     },
     {
       "path": "docs/overview-content.json",

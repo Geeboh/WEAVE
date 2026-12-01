@@ -9,7 +9,7 @@
 - Adds local backup manifests, isolated restore drills, read-only doctor observations, and redacted diagnostics.
 - Adds the pinned alpha install, update, rollback, and uninstall guide.
 
-This entry describes the implementation candidate. The second-host LAN check, service-manager lifecycle, remote backup transport, and final release qualification remain open.
+This entry describes the M1 alpha candidate. The owner waived the second-host LAN check for this alpha; it is not pass evidence. Service-manager lifecycle, remote backup, and stable-release qualification remain open.
 
 ## Bootstrap package 1.0.0 - 2026-12-01
 

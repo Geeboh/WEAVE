@@ -39,7 +39,9 @@
  "python3 -m unittest discover -s tests -p 'test_install.py' -v",
  "alpha artifact install/status/uninstall smoke",
  "T08 local qualification: 43 Rust tests, 26 Python tests, recovery drills",
- "T08 LAN probe 192.168.1.107: second-host check not_run"
+ "T08 LAN probe 192.168.1.107: second-host check waived for alpha",
+ "user decision: AC-097 waived for 0.1.0-alpha.1",
+ "LICENSE"
  ]
  },
     {
@@ -78,6 +80,6 @@
       "evidence": []
     }
   ],
- "next_task": "M1-T08",
- "note": "M1-T07 packaging and local T08 qualification checks pass for product 0.1.0-alpha.1. AC-097 remains not_run because no distinct second LAN host is available; service-manager lifecycle, release publication, and final M1 qualification remain open."
+ "next_task": "M2-T01",
+ "note": "M1 is qualified for the 0.1.0-alpha.1 candidate with the user-approved AC-097 second-host waiver. The waiver is not pass evidence; retest before stable. MIT is selected for original WEAVE code/docs. Service-manager lifecycle and future M2 work remain."
 }

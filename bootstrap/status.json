@@ -69,6 +69,7 @@
  "evidence": [
  "M3-T01 standard core commit 33addcb526",
  "M3-T02 template core and persistence commit 130d98f812",
+ "M3-T03 pinned reconciliation planner commit 733540ba9b",
  "cargo test --workspace --locked --offline: 69 passed"
  ]
  },
@@ -98,6 +99,6 @@
       "evidence": []
     }
   ],
- "next_task": "M3-T03",
- "note": "M3-T01 standard packs and M3-T02 strict template schemas, deterministic rendering, redacted provenance, and three-way update decisions are implemented and pushed. M3-T03 reconciliation planning and structural recipes is next. Product remains 0.1.0-alpha.2 until M3 qualification. Native LAN dashboard remains mandatory and unchanged. MIT remains selected. Second-LAN-host waiver remains alpha-only non-pass evidence."
+ "next_task": "M3-T04",
+ "note": "M3-T01 through M3-T03 are implemented and pushed. Reconciliation plans now pin source preimages, recipe revisions, standards, dependencies, and bounded changes while blocking stale or unsafe inputs. M3-T04 staged application and rollback is next. Product remains 0.1.0-alpha.2 until M3 qualification. Native LAN dashboard remains mandatory and unchanged. MIT remains selected. Second-LAN-host waiver remains alpha-only non-pass evidence."
 }

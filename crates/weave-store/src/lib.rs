@@ -13,6 +13,7 @@ use sha2::{Digest, Sha256};
 
 mod auth;
 mod config;
+mod inventory;
 mod operations;
 
 pub use auth::{Actor, AuthorizedSession, SessionCredentials, SessionScope};
@@ -20,11 +21,15 @@ pub use config::{
     ConfigOrigin, EffectiveConfig, Scope, SettingKey, SettingValue, DEFAULT_LISTEN_HOST,
     DEFAULT_PORT, DEFAULT_SESSION_TTL_SECONDS, DEFAULT_SETUP_TTL_SECONDS,
 };
+pub use inventory::{
+    ApprovedRoot, CoverageRecord, InventoryCheckpoint, InventoryMember, InventoryMemberKind,
+    InventoryOutcome, InventoryRequest, InventorySnapshot, SnapshotStatus,
+};
 pub use operations::{
     OperationEvent, OperationEventRecord, OperationKind, OperationRecord, OperationState,
 };
 
-const SCHEMA_VERSION: u32 = 2;
+const SCHEMA_VERSION: u32 = 3;
 const MANIFEST_SCHEMA_VERSION: u32 = 1;
 const DATABASE_FILE: &str = "catalogue.sqlite3";
 static NEXT_STAGE_ID: AtomicU64 = AtomicU64::new(0);
@@ -86,8 +91,25 @@ pub enum StoreError {
         reason: &'static str,
     },
     InvalidOperationTransition(String),
+    InvalidApprovedRoot {
+        reason: &'static str,
+    },
+    ApprovedRootUnavailable {
+        reason: &'static str,
+    },
+    UnknownApprovedRoot(String),
+    InvalidInventoryRequest {
+        field: &'static str,
+        reason: &'static str,
+    },
+    UnknownInventorySnapshot(String),
+    InventoryRequestConflict {
+        snapshot_id: String,
+    },
+    InventoryCheckpointConflict {
+        snapshot_id: String,
+    },
 }
-
 impl fmt::Display for StoreError {
     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
@@ -151,6 +173,33 @@ impl fmt::Display for StoreError {
             }
             Self::InvalidOperationTransition(message) => {
                 write!(formatter, "invalid operation transition: {message}")
+            }
+            Self::InvalidApprovedRoot { reason } => {
+                write!(formatter, "invalid approved root: {reason}")
+            }
+            Self::ApprovedRootUnavailable { reason } => {
+                write!(formatter, "approved root unavailable: {reason}")
+            }
+            Self::UnknownApprovedRoot(source_id) => {
+                write!(formatter, "unknown approved root: {source_id}")
+            }
+            Self::InvalidInventoryRequest { field, reason } => {
+                write!(formatter, "invalid inventory request {field}: {reason}")
+            }
+            Self::UnknownInventorySnapshot(snapshot_id) => {
+                write!(formatter, "unknown inventory snapshot: {snapshot_id}")
+            }
+            Self::InventoryRequestConflict { snapshot_id } => {
+                write!(
+                    formatter,
+                    "inventory request conflicts with snapshot: {snapshot_id}"
+                )
+            }
+            Self::InventoryCheckpointConflict { snapshot_id } => {
+                write!(
+                    formatter,
+                    "inventory checkpoint conflicts with snapshot: {snapshot_id}"
+                )
             }
         }
     }
@@ -1024,7 +1073,55 @@ fn run_migrations(connection: &Connection) -> Result<(), StoreError> {
         CREATE TRIGGER IF NOT EXISTS immutable_audit_events_delete
             BEFORE DELETE ON audit_events BEGIN
                 SELECT RAISE(ABORT, 'audit events are immutable');
-            END;",
+            END;
+        CREATE TABLE IF NOT EXISTS source_roots(
+            source_id TEXT PRIMARY KEY,
+            label TEXT NOT NULL CHECK(length(trim(label)) > 0),
+            canonical_path TEXT NOT NULL UNIQUE,
+            created_at INTEGER NOT NULL
+        );
+        CREATE TABLE IF NOT EXISTS source_snapshots(
+            snapshot_id TEXT PRIMARY KEY,
+            source_id TEXT NOT NULL REFERENCES source_roots(source_id),
+            request_digest TEXT NOT NULL CHECK(length(request_digest) = 64 AND request_digest NOT GLOB '*[^0-9a-f]*'),
+            max_files INTEGER NOT NULL CHECK(max_files >= 0),
+            max_bytes INTEGER NOT NULL CHECK(max_bytes >= 0),
+            max_depth INTEGER NOT NULL CHECK(max_depth >= 0),
+            follow_symlinks INTEGER NOT NULL CHECK(follow_symlinks IN (0, 1)),
+            status TEXT NOT NULL,
+            created_at INTEGER NOT NULL,
+            updated_at INTEGER NOT NULL,
+            UNIQUE(source_id, request_digest)
+        );
+        CREATE TABLE IF NOT EXISTS source_members(
+            snapshot_id TEXT NOT NULL REFERENCES source_snapshots(snapshot_id) ON DELETE CASCADE,
+            source_id TEXT NOT NULL REFERENCES source_roots(source_id),
+            relative_path TEXT NOT NULL,
+            kind TEXT NOT NULL,
+            outcome TEXT NOT NULL,
+            reason TEXT,
+            byte_size INTEGER CHECK(byte_size >= 0),
+            raw_sha256 TEXT CHECK(raw_sha256 IS NULL OR (length(raw_sha256) = 64 AND raw_sha256 NOT GLOB '*[^0-9a-f]*')),
+            format_hint TEXT,
+            PRIMARY KEY(snapshot_id, relative_path)
+        );
+        CREATE TABLE IF NOT EXISTS coverage_records(
+            snapshot_id TEXT NOT NULL REFERENCES source_snapshots(snapshot_id) ON DELETE CASCADE,
+            category TEXT NOT NULL,
+            entries INTEGER NOT NULL CHECK(entries >= 0),
+            bytes INTEGER NOT NULL CHECK(bytes >= 0),
+            PRIMARY KEY(snapshot_id, category)
+        );
+        CREATE TABLE IF NOT EXISTS inventory_checkpoints(
+            snapshot_id TEXT PRIMARY KEY REFERENCES source_snapshots(snapshot_id) ON DELETE CASCADE,
+            cursor TEXT,
+            complete INTEGER NOT NULL DEFAULT 0 CHECK(complete IN (0, 1)),
+            updated_at INTEGER NOT NULL
+        );
+        CREATE INDEX IF NOT EXISTS source_members_snapshot_path
+            ON source_members(snapshot_id, relative_path);
+        CREATE INDEX IF NOT EXISTS source_snapshots_source_digest
+            ON source_snapshots(source_id, request_digest);"
     )?;
     transaction.execute(
         "INSERT INTO schema_migrations(version, applied_at) VALUES (?1, ?2)",

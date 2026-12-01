@@ -35,8 +35,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 944,
-      "sha256": "c0cfedd4f6ee1570751689b52abe88322da08e2a7a71f1dbf69e646359ec1d4f"
+      "bytes": 1680,
+      "sha256": "0d0aca6486b5218f2b42dcf1f6dd2576008d19d0482754e6009af5b386f3c66a"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -45,13 +45,13 @@
     },
     {
       "path": "Cargo.lock",
-      "bytes": 8760,
-      "sha256": "e4c5b6daae0c71010736fb656fa47a73869d50e95508d4fd66bb5b3abf9f51d5"
+      "bytes": 8800,
+      "sha256": "4dc80dfea78bc5e4834c73275d8d7ed90f5bb553638a0feb214880068d3db955"
     },
     {
       "path": "Cargo.toml",
-      "bytes": 393,
-      "sha256": "bee815a8d631409b7e5f78682eac5dd75cb296358fc6bde142e84372c3a670db"
+      "bytes": 401,
+      "sha256": "168cec2a2c33b8a81bd2b9c1710058c9cf9ed0642af9f453c1a37aa846e3ec63"
     },
     {
       "path": "LICENSE-DECISION.md",
@@ -140,8 +140,8 @@
     },
     {
       "path": "bootstrap/status.json",
-      "bytes": 1912,
-      "sha256": "9bae7b601c69374eb6e209ec8c1575e11a1eed425b28945ed85a9f3cf57910b1"
+      "bytes": 2091,
+      "sha256": "9a3a97f97cec4bd63e4b6d32e1e78f771bfdd237fbd0ad36c50d39887ca47be0"
     },
     {
       "path": "config/defaults.json",
@@ -245,8 +245,8 @@
     },
     {
       "path": "crates/weave-cli/src/main.rs",
-      "bytes": 3542,
-      "sha256": "5159a273d164854532177ecc8ed045efe3418473c412fd702202bd8715c1df65"
+      "bytes": 3559,
+      "sha256": "628e82e7e2fd26f61e813177cb89b713f202e47988d4915af5127d33ce327a0c"
     },
     {
       "path": "crates/weave-core/Cargo.toml",
@@ -360,8 +360,8 @@
     },
     {
       "path": "docs/WEAVE_Project_Overview.pdf",
-      "bytes": 57786,
-      "sha256": "ff29bf15c1509416d97cc44a60632ce1647cf7f41a41bcaff7b91019ef6e84ca"
+      "bytes": 57813,
+      "sha256": "a810658ae452cb907cb2337b132bffa4ee813e3603304567db475548b0a4216f"
     },
     {
       "path": "docs/acceptance.md",
@@ -454,6 +454,11 @@
       "sha256": "e21423577f2546fd6a8945ab5d7a833430921d0478c56525cc7b56fad88f360a"
     },
     {
+      "path": "docs/install-alpha.md",
+      "bytes": 2737,
+      "sha256": "ad647499c853e75b0c5e598e2094f673b672e57c99da2ed7b631b39b1ff559ec"
+    },
+    {
       "path": "docs/integrations.md",
       "bytes": 13418,
       "sha256": "d21d7c011f21c1431af21ad119f6a1ae9cab4a6cf4a8688fb98e77b70d777958"
@@ -471,7 +476,7 @@
     {
       "path": "docs/overview-build.json",
       "bytes": 1124,
-      "sha256": "8fc0344a26193271ece279b109ac535b9a624176315c6c1404865daa7dec3cf3"
+      "sha256": "c7a8f59ff8be48956f8f7497739bbca8b758478b3e7f1ae29adb8c836da4e5be"
     },
     {
       "path": "docs/overview-content.json",
@@ -740,8 +745,8 @@
     },
     {
       "path": "scripts/install.sh",
-      "bytes": 15380,
-      "sha256": "f8e794ba3f95342cde368b7c5a80d580dab80ff4655703ad60f19c94de8da747"
+      "bytes": 15386,
+      "sha256": "d84a8d73a2d41dda6bd2e8e86777c0d853d16c2ca9ea09b11c5334fd83738e86"
     },
     {
       "path": "scripts/package-release.py",

@@ -276,4 +276,4 @@ fi
 switch_version
 say "Installed v$VERSION at $BIN_DIR/weave. Previous version: ${OLD_CURRENT:-none}."
 say 'Library, configuration and backups are preserved. Ensure the command directory is on PATH.'
-say 'A production release must start the authenticated LAN dashboard on port 8767; this bootstrap CLI does not implement the service yet.'
+say 'The M1 alpha includes the native authenticated LAN dashboard on port 8767. Final release qualification still requires a second-host check.'

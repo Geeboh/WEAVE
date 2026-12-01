@@ -50,7 +50,7 @@ fn main() -> ExitCode {
     }
     match command {
         "help" | "--help" | "-h" => help(),
-        "--version" | "version" => println!("{} (bootstrap, not a product release)", weave_core::PRODUCT_VERSION),
+        "--version" | "version" => println!("{} (M1 alpha candidate; release qualification pending)", weave_core::PRODUCT_VERSION),
         "serve" => return serve(),
         "status" if args.get(1).is_some() => println!(
             "{{\"product_version\":\"{}\",\"state\":\"m1_runtime_partial\",\"runtime_services\":\"native_lan_setup_auth_explorer\",\"implemented\":[\"pure_policy_core\",\"adapter_traits\",\"canonical_store\",\"native_lan_setup_auth\",\"authenticated_explorer\",\"operation_journal\"]}}",

@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.1.0-alpha.1 M1 candidate
+
+- Adds a persistent SQLite/CAS catalogue with immutable revision identity.
+- Adds authenticated native LAN setup and an explorer on port `8767`.
+- Adds approved-root inventory with raw-byte hashes, coverage, and resumable checkpoints.
+- Adds attributed stars, ratings, human and AI comments, reversible lifecycle state, and project summaries.
+- Adds local backup manifests, isolated restore drills, read-only doctor observations, and redacted diagnostics.
+- Adds the pinned alpha install, update, rollback, and uninstall guide.
+
+This entry describes the implementation candidate. The second-host LAN check, service-manager lifecycle, remote backup transport, and final release qualification remain open.
+
 ## Bootstrap package 1.0.0 - 2026-12-01
 
 - Consolidates the WEAVE planning thread into a traceable implementation package.

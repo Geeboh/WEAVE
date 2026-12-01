@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "pack_version": "1.0.0",
-  "product_version": "0.0.0",
+ "product_version": "0.1.0-alpha.1",
  "current_milestone": "M1",
   "milestones": [
     {
@@ -31,7 +31,13 @@
  "crates/weave-service/static/index.html",
  "cargo test -p weave-store -p weave-service -p weave-cli --locked --offline",
  "headless Chromium dashboard smoke",
- "bootstrap/manifest.json"
+ "bootstrap/manifest.json",
+ "docs/install-alpha.md",
+ "CHANGELOG.md",
+ "artifacts/v0.1.0-alpha.1/release-metadata.json",
+ "python3 scripts/package-release.py --version 0.1.0-alpha.1",
+ "python3 -m unittest discover -s tests -p 'test_install.py' -v",
+ "alpha artifact install/status/uninstall smoke"
  ]
  },
     {
@@ -70,6 +76,6 @@
       "evidence": []
     }
   ],
- "next_task": "M1-T07",
- "note": "M1-T01 through M1-T06 are implemented with focused, route, browser, backup, restore, and diagnostics evidence. Native setup/auth/explorer/curation works on default port in local smoke; backup is local-only with no live restore, service route, second-host LAN, packaging, or release lifecycle gate yet."
+ "next_task": "M1-T08",
+ "note": "M1-T07 alpha packaging and lifecycle tests pass. Product version is 0.1.0-alpha.1; final M1 qualification remains open for second-host LAN, service-manager lifecycle, and release artifact publication."
 }

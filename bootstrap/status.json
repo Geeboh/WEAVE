@@ -24,11 +24,12 @@
  "crates/weave-store/src/inventory.rs",
  "crates/weave-store/src/explorer.rs",
  "crates/weave-store/src/curation.rs",
+ "crates/weave-store/src/recovery.rs",
+ "crates/weave-store/src/diagnostics.rs",
  "apps/dashboard/src/main.tsx",
  "apps/dashboard/package-lock.json",
  "crates/weave-service/static/index.html",
  "cargo test -p weave-store -p weave-service -p weave-cli --locked --offline",
- "npm run typecheck && npm run build",
  "headless Chromium dashboard smoke",
  "bootstrap/manifest.json"
  ]
@@ -69,6 +70,6 @@
       "evidence": []
     }
   ],
- "next_task": "M1-T06",
- "note": "M1-T01 through M1-T05 are implemented with focused, route, and browser evidence. Native setup/auth/explorer/curation works on default port in local smoke; project identity, backup, packaging, second-host LAN, and release lifecycle gates remain open."
+ "next_task": "M1-T07",
+ "note": "M1-T01 through M1-T06 are implemented with focused, route, browser, backup, restore, and diagnostics evidence. Native setup/auth/explorer/curation works on default port in local smoke; backup is local-only with no live restore, service route, second-host LAN, packaging, or release lifecycle gate yet."
 }

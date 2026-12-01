@@ -14,9 +14,11 @@ use sha2::{Digest, Sha256};
 mod auth;
 mod config;
 mod curation;
+mod diagnostics;
 mod explorer;
 mod inventory;
 mod operations;
+mod recovery;
 
 pub use auth::{Actor, AuthorizedSession, SessionCredentials, SessionScope};
 pub use config::{
@@ -26,6 +28,10 @@ pub use config::{
 pub use curation::{
     AvailabilityState, CommentAuthorKind, CommentRecord, CurationSummary, LifecycleChange,
     LifecycleHead, ProjectSummary, PromotionState, RatingDistribution, SecurityState,
+};
+pub use diagnostics::{
+    DiagnosticError, DiagnosticEvent, DiagnosticLevel, DiagnosticLimits, DiagnosticRedaction,
+    DiagnosticResource, DiagnosticWriter,
 };
 pub use explorer::{
     ExplorerGroup, ExplorerGroupCount, ExplorerItem, ExplorerPage, ExplorerQuery, ExplorerSort,
@@ -39,8 +45,13 @@ pub use inventory::{
 pub use operations::{
     OperationEvent, OperationEventRecord, OperationKind, OperationRecord, OperationState,
 };
+pub use recovery::{
+    BackupCheckpoint, BackupEncryption, BackupInspection, BackupIntegrity, BackupLimits,
+    BackupManifest, BackupObject, BackupRecord, BackupRestorePrerequisites, BackupSecurity,
+    CheckState, DoctorReport, DoctorState, RestoreReport,
+};
 
-const SCHEMA_VERSION: u32 = 4;
+const SCHEMA_VERSION: u32 = 5;
 const MANIFEST_SCHEMA_VERSION: u32 = 1;
 const DATABASE_FILE: &str = "catalogue.sqlite3";
 static NEXT_STAGE_ID: AtomicU64 = AtomicU64::new(0);
@@ -129,6 +140,16 @@ pub enum StoreError {
     },
     InventoryCheckpointConflict {
         snapshot_id: String,
+    },
+    RecoveryLimitExceeded {
+        resource: &'static str,
+    },
+    RecoveryFailure {
+        code: &'static str,
+        detail: String,
+    },
+    DiagnosticLimitExceeded {
+        resource: &'static str,
     },
 }
 impl fmt::Display for StoreError {
@@ -234,6 +255,15 @@ impl fmt::Display for StoreError {
                     formatter,
                     "inventory checkpoint conflicts with snapshot: {snapshot_id}"
                 )
+            }
+            Self::RecoveryLimitExceeded { resource } => {
+                write!(formatter, "recovery limit exceeded: {resource}")
+            }
+            Self::RecoveryFailure { code, detail } => {
+                write!(formatter, "recovery failure {code}: {detail}")
+            }
+            Self::DiagnosticLimitExceeded { resource } => {
+                write!(formatter, "diagnostic limit exceeded: {resource}")
             }
         }
     }
@@ -898,7 +928,7 @@ fn digest_hex(digest: impl AsRef<[u8]>) -> String {
     output
 }
 
-fn sha256_file(path: &Path) -> Result<String, StoreError> {
+pub(crate) fn sha256_file(path: &Path) -> Result<String, StoreError> {
     let mut file = File::open(path)?;
     let mut hasher = Sha256::new();
     let mut buffer = [0u8; 64 * 1024];
@@ -920,7 +950,7 @@ fn unix_timestamp() -> Result<i64, StoreError> {
     i64::try_from(seconds).map_err(|_| StoreError::SizeOutOfRange(seconds))
 }
 
-fn sync_directory(path: &Path) -> Result<(), StoreError> {
+pub(crate) fn sync_directory(path: &Path) -> Result<(), StoreError> {
     File::open(path)?.sync_all()?;
     Ok(())
 }
@@ -1287,7 +1317,30 @@ fn run_migrations(connection: &Connection) -> Result<(), StoreError> {
         CREATE INDEX IF NOT EXISTS source_members_snapshot_path
             ON source_members(snapshot_id, relative_path);
         CREATE INDEX IF NOT EXISTS source_snapshots_source_digest
-            ON source_snapshots(source_id, request_digest);"
+ ON source_snapshots(source_id, request_digest);
+ CREATE TABLE IF NOT EXISTS backup_snapshots(
+ backup_id TEXT PRIMARY KEY,
+ destination_alias TEXT NOT NULL CHECK(length(trim(destination_alias)) > 0),
+ manifest_digest TEXT NOT NULL CHECK(length(manifest_digest) = 64 AND manifest_digest NOT GLOB '*[^0-9a-f]*'),
+ database_digest TEXT NOT NULL CHECK(length(database_digest) = 64 AND database_digest NOT GLOB '*[^0-9a-f]*'),
+ object_count INTEGER NOT NULL CHECK(object_count >= 0),
+ object_bytes INTEGER NOT NULL CHECK(object_bytes >= 0),
+ checkpoint_sequence INTEGER NOT NULL CHECK(checkpoint_sequence >= 0),
+ status TEXT NOT NULL CHECK(status IN ('completed', 'verified', 'failed')),
+ created_at INTEGER NOT NULL,
+ verified_at INTEGER
+ );
+ CREATE TABLE IF NOT EXISTS restore_runs(
+ run_id TEXT PRIMARY KEY,
+ backup_id TEXT,
+ status TEXT NOT NULL CHECK(status IN ('passed', 'failed')),
+ code TEXT NOT NULL,
+ object_count INTEGER NOT NULL CHECK(object_count >= 0),
+ object_bytes INTEGER NOT NULL CHECK(object_bytes >= 0),
+ cleanup_succeeded INTEGER NOT NULL CHECK(cleanup_succeeded IN (0, 1)),
+ started_at INTEGER NOT NULL,
+ completed_at INTEGER
+ );"
     )?;
     transaction.execute(
         "INSERT INTO schema_migrations(version, applied_at) VALUES (?1, ?2)",

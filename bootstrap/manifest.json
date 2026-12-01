@@ -140,8 +140,8 @@
     },
     {
       "path": "bootstrap/status.json",
-      "bytes": 2091,
-      "sha256": "9a3a97f97cec4bd63e4b6d32e1e78f771bfdd237fbd0ad36c50d39887ca47be0"
+      "bytes": 2271,
+      "sha256": "3d170d85bcd46d8b430227606ef511373be1417ca8bef89cd7bde323e17932a5"
     },
     {
       "path": "config/defaults.json",
@@ -469,6 +469,11 @@
       "sha256": "99997c21bfb440b99c0becd187ef75da500aaf069875acdc182c0fdb0328cfc9"
     },
     {
+      "path": "docs/m1-alpha-qualification.md",
+      "bytes": 1787,
+      "sha256": "326e549a9a681fa0a6e5d272ba12a56da96f7f1fa43169f4168845402bc67334"
+    },
+    {
       "path": "docs/operations.md",
       "bytes": 4899,
       "sha256": "15ed831a6d451d84ddd6a5d7dccca74689240fa8a08e48e2354e3de92466eac9"
@@ -476,7 +481,7 @@
     {
       "path": "docs/overview-build.json",
       "bytes": 1124,
-      "sha256": "c7a8f59ff8be48956f8f7497739bbca8b758478b3e7f1ae29adb8c836da4e5be"
+      "sha256": "2383ee6bd01a742b05245f6e6144752a4fd9b21e56dd9520a36fa81dcdb5ff16"
     },
     {
       "path": "docs/overview-content.json",

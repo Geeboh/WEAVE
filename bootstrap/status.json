@@ -37,7 +37,9 @@
  "artifacts/v0.1.0-alpha.1/release-metadata.json",
  "python3 scripts/package-release.py --version 0.1.0-alpha.1",
  "python3 -m unittest discover -s tests -p 'test_install.py' -v",
- "alpha artifact install/status/uninstall smoke"
+ "alpha artifact install/status/uninstall smoke",
+ "T08 local qualification: 43 Rust tests, 26 Python tests, recovery drills",
+ "T08 LAN probe 192.168.1.107: second-host check not_run"
  ]
  },
     {
@@ -77,5 +79,5 @@
     }
   ],
  "next_task": "M1-T08",
- "note": "M1-T07 alpha packaging and lifecycle tests pass. Product version is 0.1.0-alpha.1; final M1 qualification remains open for second-host LAN, service-manager lifecycle, and release artifact publication."
+ "note": "M1-T07 packaging and local T08 qualification checks pass for product 0.1.0-alpha.1. AC-097 remains not_run because no distinct second LAN host is available; service-manager lifecycle, release publication, and final M1 qualification remain open."
 }

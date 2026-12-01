@@ -17,6 +17,7 @@ mod curation;
 mod diagnostics;
 mod explorer;
 mod inventory;
+mod ledger;
 mod operations;
 mod recovery;
 mod syntax;
@@ -44,6 +45,7 @@ pub use inventory::{
     ApprovedRoot, CoverageRecord, InventoryCheckpoint, InventoryMember, InventoryMemberKind,
     InventoryOutcome, InventoryRequest, InventorySnapshot, SnapshotStatus,
 };
+pub use ledger::{TokenLedgerEntry, TokenUsageRecord};
 pub use operations::{
     OperationEvent, OperationEventRecord, OperationKind, OperationRecord, OperationState,
 };
@@ -61,7 +63,7 @@ pub use verification::{
     VerificationStatus,
 };
 
-const SCHEMA_VERSION: u32 = 7;
+const SCHEMA_VERSION: u32 = 8;
 const MANIFEST_SCHEMA_VERSION: u32 = 1;
 const DATABASE_FILE: &str = "catalogue.sqlite3";
 static NEXT_STAGE_ID: AtomicU64 = AtomicU64::new(0);
@@ -1409,6 +1411,35 @@ fn run_migrations(connection: &Connection) -> Result<(), StoreError> {
  CREATE TRIGGER IF NOT EXISTS immutable_verification_records_delete
  BEFORE DELETE ON verification_records BEGIN
  SELECT RAISE(ABORT, 'verification records are append-only');
+ END;
+ CREATE TABLE IF NOT EXISTS token_ledger(
+ ledger_id TEXT PRIMARY KEY,
+ operation_id TEXT NOT NULL,
+ stage TEXT NOT NULL,
+ payload_bytes INTEGER NOT NULL CHECK(payload_bytes >= 0),
+ measured_tokens INTEGER CHECK(measured_tokens IS NULL OR measured_tokens >= 0),
+ estimated_tokens INTEGER CHECK(estimated_tokens IS NULL OR estimated_tokens >= 0),
+ tokenizer TEXT,
+ max_payload_bytes INTEGER NOT NULL CHECK(max_payload_bytes > 0),
+ requested_max_tokens INTEGER CHECK(requested_max_tokens IS NULL OR requested_max_tokens > 0),
+ truncated INTEGER NOT NULL CHECK(truncated IN (0, 1)),
+ backend_model_calls INTEGER NOT NULL CHECK(backend_model_calls >= 0),
+ tool_calls INTEGER NOT NULL CHECK(tool_calls >= 0),
+ retries INTEGER NOT NULL CHECK(retries >= 0),
+ cache_hits INTEGER NOT NULL CHECK(cache_hits >= 0),
+ cache_misses INTEGER NOT NULL CHECK(cache_misses >= 0),
+ wall_time_ms INTEGER NOT NULL CHECK(wall_time_ms >= 0),
+ created_at INTEGER NOT NULL
+ );
+ CREATE INDEX IF NOT EXISTS token_ledger_operation_stage
+ ON token_ledger(operation_id, stage, created_at);
+ CREATE TRIGGER IF NOT EXISTS immutable_token_ledger_update
+ BEFORE UPDATE ON token_ledger BEGIN
+ SELECT RAISE(ABORT, 'token ledger is append-only');
+ END;
+ CREATE TRIGGER IF NOT EXISTS immutable_token_ledger_delete
+ BEFORE DELETE ON token_ledger BEGIN
+ SELECT RAISE(ABORT, 'token ledger is append-only');
  END;"
     )?;
     transaction.execute(

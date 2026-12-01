@@ -5,6 +5,7 @@
 //! decision remains a deterministic function of inputs, policy, and explicit time.
 
 pub mod jobs;
+pub mod ledger;
 pub mod policy;
 pub mod retrieval;
 

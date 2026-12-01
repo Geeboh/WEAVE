@@ -20,7 +20,9 @@ mod inventory;
 mod ledger;
 mod operations;
 mod recovery;
+mod standards;
 mod syntax;
+mod templates;
 mod verification;
 
 pub use auth::{Actor, AuthorizedSession, SessionCredentials, SessionScope};
@@ -54,16 +56,18 @@ pub use recovery::{
     BackupManifest, BackupObject, BackupRecord, BackupRestorePrerequisites, BackupSecurity,
     CheckState, DoctorReport, DoctorState, RestoreReport,
 };
+pub use standards::{StoredStandardException, StoredStandardPack};
 pub use syntax::{
     extract_syntax, CandidateFamily, SyntaxCoverage, SyntaxLanguage, SyntaxReport, SyntaxSymbol,
     MAX_SYNTAX_INPUT_BYTES,
 };
+pub use templates::StoredTemplate;
 pub use verification::{
     ContractRecord, VerificationKind as StoreVerificationKind, VerificationRecord,
     VerificationStatus,
 };
 
-const SCHEMA_VERSION: u32 = 8;
+const SCHEMA_VERSION: u32 = 10;
 const MANIFEST_SCHEMA_VERSION: u32 = 1;
 const DATABASE_FILE: &str = "catalogue.sqlite3";
 static NEXT_STAGE_ID: AtomicU64 = AtomicU64::new(0);
@@ -1440,7 +1444,54 @@ fn run_migrations(connection: &Connection) -> Result<(), StoreError> {
  CREATE TRIGGER IF NOT EXISTS immutable_token_ledger_delete
  BEFORE DELETE ON token_ledger BEGIN
  SELECT RAISE(ABORT, 'token ledger is append-only');
- END;"
+ END;
+ CREATE TABLE IF NOT EXISTS standard_packs(
+ standard_id TEXT NOT NULL,
+ revision TEXT NOT NULL,
+ scope TEXT NOT NULL,
+ owner TEXT NOT NULL,
+ requirements_json TEXT NOT NULL,
+ checks_json TEXT NOT NULL,
+ deprecated INTEGER NOT NULL CHECK(deprecated IN (0, 1)),
+ created_at INTEGER NOT NULL,
+ PRIMARY KEY(standard_id, revision)
+ );
+ CREATE TABLE IF NOT EXISTS standard_exceptions(
+ exception_id TEXT PRIMARY KEY,
+ standard_id TEXT NOT NULL,
+ scope TEXT NOT NULL,
+ weakened_requirement_ids_json TEXT NOT NULL,
+ rationale TEXT NOT NULL,
+ author TEXT NOT NULL,
+ expires_at INTEGER NOT NULL CHECK(expires_at >= 0),
+ authorized INTEGER NOT NULL CHECK(authorized IN (0, 1)),
+ created_at INTEGER NOT NULL
+ );
+ CREATE INDEX IF NOT EXISTS standard_packs_scope
+ ON standard_packs(scope, deprecated, standard_id, revision);
+ CREATE INDEX IF NOT EXISTS standard_exceptions_standard_scope
+ ON standard_exceptions(standard_id, scope, expires_at);
+ CREATE TABLE IF NOT EXISTS template_definitions(
+ template_id TEXT NOT NULL,
+ revision TEXT NOT NULL,
+ source_revision TEXT NOT NULL,
+ renderer_version TEXT NOT NULL,
+ output_path TEXT NOT NULL,
+ definition_json TEXT NOT NULL,
+ created_at INTEGER NOT NULL,
+ PRIMARY KEY(template_id, revision)
+ );
+ CREATE TABLE IF NOT EXISTS template_renders(
+ output_digest TEXT PRIMARY KEY,
+ template_id TEXT NOT NULL,
+ template_revision TEXT NOT NULL,
+ output_path TEXT NOT NULL,
+ provenance_json TEXT NOT NULL,
+ created_at INTEGER NOT NULL
+ );
+ CREATE INDEX IF NOT EXISTS template_definitions_source
+ ON template_definitions(source_revision, template_id, revision);
+ "
     )?;
     transaction.execute(
         "INSERT INTO schema_migrations(version, applied_at) VALUES (?1, ?2)",

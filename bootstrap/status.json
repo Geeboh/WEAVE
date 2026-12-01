@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "pack_version": "1.0.0",
- "product_version": "0.1.0-alpha.1",
- "current_milestone": "M2",
+ "product_version": "0.2.0-alpha.1",
+ "current_milestone": "M3",
   "milestones": [
     {
       "id": "M0",
@@ -65,9 +65,21 @@
  },
     {
       "id": "M3",
-      "status": "planned",
-      "evidence": []
-    },
+ "status": "done",
+ "evidence": [
+ "M3-T01 standard core commit 33addcb526",
+ "M3-T02 template core and persistence commit 130d98f812",
+ "M3-T03 pinned reconciliation planner commit 733540ba9b",
+ "M3-T04 staged apply receipt commit 30ec498c01",
+ "M3-T05 bounded verification admission commit 30e4126aa3",
+ "M3-T06 qualification docs/m3-alpha1-qualification.md",
+ "cargo test --workspace --locked --offline: 77 passed",
+ "python3 -m unittest discover -s tests -v: 26 passed",
+ "clean verify-pack: PASS, 179 files",
+ "brochure build/check passed",
+ "native LAN dashboard smoke passed"
+ ]
+ },
     {
       "id": "M4",
       "status": "planned",
@@ -94,6 +106,6 @@
       "evidence": []
     }
   ],
- "next_task": "M3-T01",
- "note": "M2 alpha.2 is published at https://github.com/Geeboh/WEAVE/releases/tag/v0.1.0-alpha.2. The second-LAN-host check remains an owner-approved alpha waiver and is not pass evidence. Useful indexed candidate population, Tree-sitter parsing, MCP, OMP, service-manager lifecycle, and stable LAN qualification remain open. MIT remains selected for original WEAVE code/docs."
+ "next_task": "M4-T01",
+ "note": "M3 implementation and local qualification are complete for the 0.2.0-alpha.1 candidate. Open gates carried into the alpha include context-specific escaping, filesystem execution adapters, verification execution results, MCP, OMP, service-manager lifecycle, and the owner-approved second-LAN-host waiver. Native LAN dashboard remains mandatory and unchanged. MIT remains selected."
 }

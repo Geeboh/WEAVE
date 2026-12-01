@@ -9,17 +9,17 @@ The repository now contains a published M1 alpha and an M2 alpha candidate. The 
 After an actual qualified version is published, installation has the form the user requested:
 
 ```bash
-curl -fsSL https://github.com/Geeboh/WEAVE/releases/download/v0.1.0-alpha.2/install.sh | sh -s -- install
+curl -fsSL https://github.com/Geeboh/WEAVE/releases/download/v0.2.0-alpha.1/install.sh | sh -s -- install
 ```
 
-Here `v0.1.0-alpha.2` is the pinned M2 candidate. The published `install.sh` embeds that exact version. Source-tree installers require `--version X.Y.Z` because their version placeholder is intentionally unresolved.
+Here `v0.2.0-alpha.1` is the pinned M3 candidate. The published `install.sh` embeds that exact version. Source-tree installers require `--version X.Y.Z` because their version placeholder is intentionally unresolved.
 
 The corresponding operations use the same version-pinned script:
 
 ```bash
-curl -fsSL https://github.com/Geeboh/WEAVE/releases/download/v0.1.0-alpha.2/install.sh | sh -s -- update
-curl -fsSL https://github.com/Geeboh/WEAVE/releases/download/v0.1.0-alpha.2/install.sh | sh -s -- rollback
-curl -fsSL https://github.com/Geeboh/WEAVE/releases/download/v0.1.0-alpha.2/install.sh | sh -s -- uninstall
+curl -fsSL https://github.com/Geeboh/WEAVE/releases/download/v0.2.0-alpha.1/install.sh | sh -s -- update
+curl -fsSL https://github.com/Geeboh/WEAVE/releases/download/v0.2.0-alpha.1/install.sh | sh -s -- rollback
+curl -fsSL https://github.com/Geeboh/WEAVE/releases/download/v0.2.0-alpha.1/install.sh | sh -s -- uninstall
 ```
 
 A release may also expose these through the authenticated dashboard and CLI, using the same lifecycle operation. Updates must show the target version, release notes, compatibility and recovery status. No system-wide upgrade happens merely because an update notification appears.
@@ -73,9 +73,9 @@ Build a qualified executable on a declared compatible Linux environment, update 
 cargo build --release --locked -p weave-cli
 python3 scripts/package-release.py \
   --binary target/release/weave \
-  --version 0.1.0-alpha.2 \
+  --version 0.2.0-alpha.1 \
   --target linux-x86_64 \
-  --output artifacts/v0.1.0-alpha.2
+  --output artifacts/v0.2.0-alpha.1
 ```
 
 The command refuses `0.0.0`, a mismatching executable version, a non-ELF/non-x86-64 production binary, unsupported targets and existing output artifacts. It records deterministic file ownership, modes and timestamps in the archive. Use a pinned build/compiler/compression environment to assess full reproducibility; packaging does not make an arbitrary binary reproducible.

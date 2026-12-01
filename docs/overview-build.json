@@ -1,5 +1,5 @@
 {
-  "current_milestone": "M2",
+  "current_milestone": "M3",
   "font_sha256": {
     "Vera.ttf": "c4c45690b345435b2cba52ecabe275f05e49b389b39fe68ad03afbb551288d3d",
     "VeraBd.ttf": "cc037385e4d55bfde89b13e03091ee93bf40c0c52ddd391ff031ab276f13b8e9"
@@ -7,14 +7,14 @@
   "generator": "scripts/build-overview.py",
   "input_sha256": {
     "bootstrap/roadmap.json": "a47668261f730aee69789cf59c3e6f25e5a23bf352734e23e9a0bb1c7b38dadd",
-    "bootstrap/status.json": "f069d13a4ac89dab025fc0113423bd20e0c791a9caef13e6168bb853f155fdd5",
+    "bootstrap/status.json": "5b1fb469c6a4ea51360301f1da8499a63f8c9456a4f4f376d013b1f22150cdb4",
     "docs/overview-content.json": "78894cd79396528f40f18d9a251a0cfe351a89b191b8e56bfd69c52400704e9a",
     "requirements-docs.txt": "e5e2bec1de3eb7ebfccad26f78d20002b101934adbd6bf415f7d3bbc7a62012a",
     "scripts/build-overview.py": "79b302405217e49bef2d5a4e17bdce2b95d31321ba0e9a004a79efef09e477f2"
   },
   "note": "Deterministic build metadata. Rendered visual inspection is a separate release check.",
   "output": "docs/WEAVE_Project_Overview.pdf",
-  "output_sha256": "752d0d8c2041d5ef4b9926856dc468d0f6aecf6b73655402e14fa7918fdee2e3",
+  "output_sha256": "342c1d9214eda0768df42fa448a38ce690b1af3439f451d14b43fb0e08e08573",
   "pages": 3,
   "reportlab_version": "4.4.9",
   "schema_version": "1.0",

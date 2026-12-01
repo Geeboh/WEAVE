@@ -276,4 +276,4 @@ fi
 switch_version
 say "Installed v$VERSION at $BIN_DIR/weave. Previous version: ${OLD_CURRENT:-none}."
 say 'Library, configuration and backups are preserved. Ensure the command directory is on PATH.'
-say 'The M2 alpha includes bounded authenticated operations and the native LAN dashboard on port 8767. The second-host check remains waived for this alpha and is required before stable promotion.'
+say 'The M3 alpha includes standards, templates, pinned reconciliation, and bounded verification with the native LAN dashboard on port 8767. The second-host check remains waived for this alpha and is required before stable promotion.'

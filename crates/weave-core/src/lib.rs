@@ -8,6 +8,7 @@ pub mod jobs;
 pub mod ledger;
 pub mod policy;
 pub mod retrieval;
+pub mod standards;
 
 /// Product version is intentionally distinct from the bootstrap pack version.
 pub const PRODUCT_VERSION: &str = env!("CARGO_PKG_VERSION");

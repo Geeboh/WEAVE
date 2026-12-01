@@ -7,6 +7,7 @@
 pub mod jobs;
 pub mod ledger;
 pub mod policy;
+pub mod reconcile;
 pub mod retrieval;
 pub mod standards;
 pub mod templates;

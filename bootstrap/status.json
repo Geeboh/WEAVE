@@ -22,10 +22,13 @@
  "crates/weave-service/src/lib.rs",
  "crates/weave-cli/src/main.rs",
  "crates/weave-store/src/inventory.rs",
- "cargo test -p weave-store --locked --offline",
- "cargo test -p weave-service --locked --offline",
- "cargo test -p weave-store --locked --offline limits_resume_without_duplicate_members",
- "curl http://127.0.0.1:8767/health /api/library /setup /claim",
+ "crates/weave-store/src/explorer.rs",
+ "apps/dashboard/src/main.tsx",
+ "apps/dashboard/package-lock.json",
+ "crates/weave-service/static/index.html",
+ "cargo test -p weave-store -p weave-service -p weave-cli --locked --offline",
+ "npm run typecheck && npm run build",
+ "headless Chromium dashboard smoke",
  "bootstrap/manifest.json"
  ]
  },
@@ -65,6 +68,6 @@
       "evidence": []
     }
   ],
- "next_task": "M1-T04",
- "note": "M1-T01 through M1-T03 are implemented with focused evidence. Native setup/auth works on default port in local smoke; inventory has no service/CLI route and source-change races remain a known limitation. Second-host LAN, explorer, backup and release lifecycle gates remain open."
+ "next_task": "M1-T05",
+ "note": "M1-T01 through M1-T04 are implemented with focused and browser evidence. Native setup/auth/explorer works on default port in local smoke; second-host LAN, source registration, social metadata, backup, packaging and release lifecycle gates remain open."
 }

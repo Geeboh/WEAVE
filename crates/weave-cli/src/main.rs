@@ -5,8 +5,8 @@ fn help() {
     println!("WEAVE {} - runtime shell", weave_core::PRODUCT_VERSION);
     println!("Implemented: help | --version | status [--json] | doctor [--json] | serve");
     println!("Planned: harvest find assess reconcile plan apply verify rollback");
-    println!("Catalogue, harvesting, explorer and backup remain unavailable.");
-    println!("serve uses WEAVE_STORE or .weave, binds the native LAN setup/auth service, and displays setup code once on stdout.");
+    println!("Catalogue inventory and authenticated explorer are available; harvesting and backup remain planned.");
+    println!("serve uses WEAVE_STORE or .weave, binds the native LAN setup/auth/explorer service, and displays setup code once on stdout.");
     println!("Start with START_HERE.md and python3 scripts/verify-pack.py.");
 }
 
@@ -53,15 +53,15 @@ fn main() -> ExitCode {
         "--version" | "version" => println!("{} (bootstrap, not a product release)", weave_core::PRODUCT_VERSION),
         "serve" => return serve(),
         "status" if args.get(1).is_some() => println!(
-            "{{\"product_version\":\"{}\",\"state\":\"m1_runtime_partial\",\"runtime_services\":\"native_lan_setup_auth\",\"implemented\":[\"pure_policy_core\",\"adapter_traits\",\"canonical_store\",\"native_lan_setup_auth\",\"operation_journal\"]}}",
+            "{{\"product_version\":\"{}\",\"state\":\"m1_runtime_partial\",\"runtime_services\":\"native_lan_setup_auth_explorer\",\"implemented\":[\"pure_policy_core\",\"adapter_traits\",\"canonical_store\",\"native_lan_setup_auth\",\"authenticated_explorer\",\"operation_journal\"]}}",
             weave_core::PRODUCT_VERSION
         ),
-        "status" => println!("M1 partial runtime: canonical store, native LAN setup/auth service and operation journal are available. Inventory, explorer and backup remain planned. See bootstrap/status.json for the build roadmap."),
+        "status" => println!("M1 partial runtime: canonical store, native LAN setup/authenticated explorer and operation journal are available. Harvesting and backup remain planned. See bootstrap/status.json for the build roadmap."),
         "doctor" => {
             if args.get(1).is_some() {
                 println!("{{\"status\":\"not_ready\",\"scope\":\"m1_partial_runtime\",\"runtime_checks_executed\":0,\"next\":\"weave serve\"}}");
             } else {
-                println!("NOT READY: WEAVE has native LAN setup/auth and operation services, but catalogue inventory, explorer, backup and OMP integration remain unavailable. Run weave serve to start the native service.");
+                println!("NOT READY: WEAVE has native LAN setup/authenticated explorer and operation services, but harvesting, backup and OMP integration remain unavailable. Run weave serve to start the native service.");
             }
             return ExitCode::from(3);
         }

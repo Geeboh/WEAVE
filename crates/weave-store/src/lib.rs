@@ -13,6 +13,7 @@ use sha2::{Digest, Sha256};
 
 mod auth;
 mod config;
+mod explorer;
 mod inventory;
 mod operations;
 
@@ -20,6 +21,11 @@ pub use auth::{Actor, AuthorizedSession, SessionCredentials, SessionScope};
 pub use config::{
     ConfigOrigin, EffectiveConfig, Scope, SettingKey, SettingValue, DEFAULT_LISTEN_HOST,
     DEFAULT_PORT, DEFAULT_SESSION_TTL_SECONDS, DEFAULT_SETUP_TTL_SECONDS,
+};
+pub use explorer::{
+    ExplorerGroup, ExplorerGroupCount, ExplorerItem, ExplorerPage, ExplorerQuery, ExplorerSort,
+    InventorySnapshotSummary, InventorySource, MAX_EXPLORER_LIMIT, MAX_EXPLORER_OFFSET,
+    MAX_EXPLORER_TEXT,
 };
 pub use inventory::{
     ApprovedRoot, CoverageRecord, InventoryCheckpoint, InventoryMember, InventoryMemberKind,

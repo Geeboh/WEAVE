@@ -3,12 +3,21 @@ use std::io::{Read, Write};
 use std::net::{TcpListener, TcpStream};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
-use serde_json::json;
-use weave_store::{EffectiveConfig, Store, StoreError};
+use serde_json::{json, Value};
+use weave_store::{
+    EffectiveConfig, ExplorerGroup, ExplorerQuery, ExplorerSort, InventoryOutcome, Store,
+    StoreError,
+};
+
+mod embedded {
+    include!(concat!(env!("OUT_DIR"), "/embedded_static.rs"));
+}
 
 pub const DEFAULT_MAX_REQUEST_BYTES: usize = 8 * 1024;
 const MAX_BODY_BYTES: usize = 256;
-const MAX_PATH_BYTES: usize = 256;
+const MAX_PATH_BYTES: usize = 4096;
+const MAX_RESPONSE_BYTES: usize = 512 * 1024;
+const MAX_SOURCE_ITEMS: usize = 100;
 const READ_TIMEOUT: Duration = Duration::from_secs(2);
 
 #[derive(Debug)]
@@ -82,15 +91,43 @@ impl Server {
     }
 
     pub fn serve_once(&mut self) -> Result<(), ServiceError> {
-        let (mut stream, _) = self.listener.accept()?;
+        let (mut stream, _) = match self.listener.accept() {
+            Ok(connection) => connection,
+            Err(error)
+                if matches!(
+                    error.kind(),
+                    std::io::ErrorKind::WouldBlock | std::io::ErrorKind::Interrupted
+                ) =>
+            {
+                return Ok(());
+            }
+            Err(error) => return Err(error.into()),
+        };
         stream.set_read_timeout(Some(READ_TIMEOUT))?;
         let response = match read_request(&mut stream, self.max_request_bytes) {
             Ok(request) => self.handle_request(request),
+            Err(ServiceError::Io(error))
+                if matches!(
+                    error.kind(),
+                    std::io::ErrorKind::WouldBlock
+                        | std::io::ErrorKind::TimedOut
+                        | std::io::ErrorKind::UnexpectedEof
+                ) =>
+            {
+                response(400, json!({"error": "bad request"}))
+            }
             Err(ServiceError::InvalidRequest) => response(400, json!({"error": "bad request"})),
             Err(error) => return Err(error),
         };
-        stream.write_all(&response)?;
-        stream.flush()?;
+        match stream.write_all(&response) {
+            Ok(()) => stream.flush()?,
+            Err(error)
+                if matches!(
+                    error.kind(),
+                    std::io::ErrorKind::BrokenPipe | std::io::ErrorKind::WouldBlock
+                ) => {}
+            Err(error) => return Err(error.into()),
+        }
         Ok(())
     }
 
@@ -105,36 +142,95 @@ impl Server {
     }
 
     fn handle_request(&mut self, request: Request) -> Vec<u8> {
+        if request.path.starts_with("/api/") {
+            if self.authorize(request.authorization.as_deref()).is_err() {
+                return unauthorized();
+            }
+            return self.api(request);
+        }
         match (request.method.as_str(), request.path.as_str()) {
-            ("GET", "/health") => response(200, json!({"status": "ok"})),
-            ("GET", "/setup") => match self.store.has_owner() {
+            ("GET", "/health") if request.query.is_empty() => {
+                response(200, json!({"status": "ok"}))
+            }
+            ("GET", "/setup") if request.query.is_empty() => match self.store.has_owner() {
                 Ok(true) => response(200, json!({"setup": "complete"})),
                 Ok(false) => response(200, json!({"setup": "required"})),
                 Err(_) => response(500, json!({"error": "service unavailable"})),
             },
-            ("POST", "/claim") => self.claim(request.body.as_slice()),
-            ("GET", "/api/library") => self.library(request.authorization.as_deref()),
-            ("GET", "/api/config") => self.config(request.authorization.as_deref()),
-            (method, path) if path.starts_with("/api/") => {
-                if self.authorize(request.authorization.as_deref()).is_err() {
-                    return unauthorized();
-                }
-                if method == "GET" || method == "POST" {
-                    response(200, json!({"status": "authenticated"}))
-                } else {
-                    response(405, json!({"error": "method not allowed"}))
-                }
-            }
+            ("POST", "/claim") if request.query.is_empty() => self.claim(request.body.as_slice()),
+            ("GET", _) if request.query.is_empty() => self.static_file(&request.path),
             _ => response(404, json!({"error": "not found"})),
         }
+    }
+
+    fn api(&self, request: Request) -> Vec<u8> {
+        if request.method != "GET" {
+            return response(405, json!({"error": "method not allowed"}));
+        }
+        let segments = match path_segments(&request.path) {
+            Ok(segments) => segments,
+            Err(_) => return response(400, json!({"error": "bad request"})),
+        };
+        if segments.len() == 2 && segments[0] == "api" && segments[1] == "library" {
+            return if request.query.is_empty() {
+                self.library()
+            } else {
+                response(400, json!({"error": "unknown query key"}))
+            };
+        }
+        if segments.len() == 2 && segments[0] == "api" && segments[1] == "config" {
+            return if request.query.is_empty() {
+                self.config()
+            } else {
+                response(400, json!({"error": "unknown query key"}))
+            };
+        }
+        if segments.len() == 2 && segments[0] == "api" && segments[1] == "sources" {
+            return if request.query.is_empty() {
+                self.sources()
+            } else {
+                response(400, json!({"error": "unknown query key"}))
+            };
+        }
+        if segments.len() == 2 && segments[0] == "api" && segments[1] == "explorer" {
+            return self.explorer(&request.query);
+        }
+        if segments.len() == 3 && segments[0] == "api" && segments[1] == "assets" {
+            return if request.query.is_empty() {
+                self.asset_detail(&segments[2])
+            } else {
+                response(400, json!({"error": "unknown query key"}))
+            };
+        }
+        if segments.len() == 3 && segments[0] == "api" && segments[1] == "revisions" {
+            return if request.query.is_empty() {
+                self.asset_detail(&segments[2])
+            } else {
+                response(400, json!({"error": "unknown query key"}))
+            };
+        }
+        if segments.len() == 4
+            && segments[0] == "api"
+            && segments[1] == "assets"
+            && segments[2] == "revisions"
+        {
+            return if request.query.is_empty() {
+                self.asset_detail(&segments[3])
+            } else {
+                response(400, json!({"error": "unknown query key"}))
+            };
+        }
+        if segments.len() >= 3 && segments[0] == "api" && segments[1] == "sources" {
+            return self.source_api(&segments, &request.query);
+        }
+        response(404, json!({"error": "not found"}))
     }
 
     fn claim(&mut self, body: &[u8]) -> Vec<u8> {
         let Some(code) = extract_code(body) else {
             return unauthorized();
         };
-        let now = unix_timestamp();
-        match self.store.claim_owner(&code, now) {
+        match self.store.claim_owner(&code, unix_timestamp()) {
             Ok(credentials) => response(
                 200,
                 json!({
@@ -156,23 +252,22 @@ impl Server {
         self.store.authorize(token, unix_timestamp()).map(|_| ())
     }
 
-    fn library(&self, authorization: Option<&str>) -> Vec<u8> {
-        if self.authorize(authorization).is_err() {
-            return unauthorized();
-        }
+    fn library(&self) -> Vec<u8> {
         match (self.store.asset_count(), self.store.revision_count()) {
             (Ok(assets), Ok(revisions)) => response(
                 200,
-                json!({"status": "ready", "assets": assets, "revisions": revisions}),
+                json!({
+                    "status": "ready",
+                    "assets": assets,
+                    "revisions": revisions,
+                    "planned": ["stars", "ratings", "comments", "standards", "backup", "OMP"]
+                }),
             ),
             _ => response(500, json!({"error": "service unavailable"})),
         }
     }
 
-    fn config(&self, authorization: Option<&str>) -> Vec<u8> {
-        if self.authorize(authorization).is_err() {
-            return unauthorized();
-        }
+    fn config(&self) -> Vec<u8> {
         match self.store.effective_config(None, None, None) {
             Ok(config) => response(
                 200,
@@ -187,11 +282,159 @@ impl Server {
             Err(_) => response(500, json!({"error": "service unavailable"})),
         }
     }
+
+    fn sources(&self) -> Vec<u8> {
+        let mut items = match self.store.inventory_sources() {
+            Ok(items) => items,
+            Err(_) => return response(500, json!({"error": "service unavailable"})),
+        };
+        let total = items.len();
+        let incomplete = total > MAX_SOURCE_ITEMS;
+        items.truncate(MAX_SOURCE_ITEMS);
+        response(
+            200,
+            json!({"items": items, "total": total, "incomplete": incomplete}),
+        )
+    }
+
+    fn source_api(&self, segments: &[String], raw_query: &str) -> Vec<u8> {
+        if segments.len() == 3 {
+            if !raw_query.is_empty() {
+                return response(400, json!({"error": "unknown query key"}));
+            }
+            let source_id = &segments[2];
+            let source = match self.store.inventory_sources() {
+                Ok(items) => items.into_iter().find(|item| item.source_id == *source_id),
+                Err(_) => return response(500, json!({"error": "service unavailable"})),
+            };
+            return match source {
+                Some(source) => response(200, json!(source)),
+                None => response(404, json!({"error": "not found"})),
+            };
+        }
+        if segments.len() < 5 || segments[3] != "snapshots" {
+            return response(404, json!({"error": "not found"}));
+        }
+        let source_id = &segments[2];
+        let snapshot_id = &segments[4];
+        if segments.len() == 5 {
+            if !raw_query.is_empty() {
+                return response(400, json!({"error": "unknown query key"}));
+            }
+            return match self
+                .store
+                .inventory_snapshot_summary(source_id, snapshot_id)
+            {
+                Ok(Some(summary)) => response(200, json!(summary)),
+                Ok(None) => response(404, json!({"error": "not found"})),
+                Err(_) => response(400, json!({"error": "invalid snapshot"})),
+            };
+        }
+        if segments.len() > 7 || segments[5] != "members" {
+            return response(404, json!({"error": "not found"}));
+        }
+        if let Some(relative_path) = segments.get(6) {
+            if !raw_query.is_empty() {
+                return response(400, json!({"error": "unknown query key"}));
+            }
+            return match self
+                .store
+                .inventory_member(source_id, snapshot_id, relative_path)
+            {
+                Ok(Some(member)) => response(200, json!(member)),
+                Ok(None) => response(404, json!({"error": "not found"})),
+                Err(_) => response(400, json!({"error": "invalid member"})),
+            };
+        }
+        let query = match parse_explorer_query(raw_query, false) {
+            Ok((query, _, _)) => query,
+            Err(_) => return response(400, json!({"error": "invalid explorer query"})),
+        };
+        match self.store.query_inventory(source_id, snapshot_id, &query) {
+            Ok(Some(page)) => response(200, json!(page)),
+            Ok(None) => response(404, json!({"error": "not found"})),
+            Err(StoreError::InvalidInventoryRequest { .. }) => {
+                response(400, json!({"error": "invalid explorer query"}))
+            }
+            Err(_) => response(500, json!({"error": "service unavailable"})),
+        }
+    }
+
+    fn explorer(&self, raw_query: &str) -> Vec<u8> {
+        let (query, source_id, snapshot_id) = match parse_explorer_query(raw_query, true) {
+            Ok(values) => values,
+            Err(_) => return response(400, json!({"error": "invalid explorer query"})),
+        };
+        let Some(source_id) = source_id else {
+            return response(400, json!({"error": "source_id is required"}));
+        };
+        let Some(snapshot_id) = snapshot_id else {
+            return response(400, json!({"error": "snapshot_id is required"}));
+        };
+        match self.store.query_inventory(&source_id, &snapshot_id, &query) {
+            Ok(Some(page)) => response(200, json!(page)),
+            Ok(None) => response(404, json!({"error": "not found"})),
+            Err(StoreError::InvalidInventoryRequest { .. }) => {
+                response(400, json!({"error": "invalid explorer query"}))
+            }
+            Err(_) => response(500, json!({"error": "service unavailable"})),
+        }
+    }
+
+    fn asset_detail(&self, revision_id: &str) -> Vec<u8> {
+        match self.store.get_revision(revision_id) {
+            Ok(Some(record)) => response(
+                200,
+                json!({
+                    "revision_id": record.revision_id,
+                    "manifest": record.manifest,
+                    "planned": ["stars", "ratings", "comments", "standards", "backup", "OMP"]
+                }),
+            ),
+            Ok(None) | Err(_) => response(404, json!({"error": "not found"})),
+        }
+    }
+
+    fn static_file(&self, path: &str) -> Vec<u8> {
+        if path == "/"
+            || path == "/index.html"
+            || (!path.contains('.') && !path.starts_with("/assets/"))
+        {
+            return embedded_asset_response("index.html", "text/html; charset=utf-8", false);
+        }
+        let Some(relative) = path.strip_prefix('/') else {
+            return response(404, json!({"error": "not found"}));
+        };
+        if !relative.starts_with("assets/") {
+            return response(404, json!({"error": "not found"}));
+        }
+        let content_type = match relative.rsplit('.').next() {
+            Some("css") => "text/css; charset=utf-8",
+            Some("js") => "text/javascript; charset=utf-8",
+            Some("svg") => "image/svg+xml",
+            Some("json") => "application/json",
+            _ => "application/octet-stream",
+        };
+        embedded_asset_response(relative, content_type, true)
+    }
+}
+
+fn embedded_asset_response(path: &str, content_type: &str, immutable: bool) -> Vec<u8> {
+    let Some((_, bytes)) = embedded::ASSETS.iter().find(|(name, _)| *name == path) else {
+        return response(404, json!({"error": "not found"}));
+    };
+    let cache = if immutable {
+        "public, max-age=31536000, immutable"
+    } else {
+        "no-store"
+    };
+    bytes_response(200, content_type, bytes, cache)
 }
 
 struct Request {
     method: String,
     path: String,
+    query: String,
     authorization: Option<String>,
     body: Vec<u8>,
 }
@@ -244,14 +487,18 @@ fn parse_request(bytes: &[u8], max_bytes: usize) -> Result<Request, ServiceError
     let request_line = lines.next().ok_or(ServiceError::InvalidRequest)?;
     let mut parts = request_line.split_ascii_whitespace();
     let method = parts.next().ok_or(ServiceError::InvalidRequest)?;
-    let path = parts.next().ok_or(ServiceError::InvalidRequest)?;
+    let target = parts.next().ok_or(ServiceError::InvalidRequest)?;
     let version = parts.next().ok_or(ServiceError::InvalidRequest)?;
     if parts.next().is_some()
         || !matches!(method, "GET" | "POST")
         || version != "HTTP/1.1"
-        || path.len() > MAX_PATH_BYTES
-        || path.contains('?')
+        || target.len() > MAX_PATH_BYTES
+        || target.contains('#')
     {
+        return Err(ServiceError::InvalidRequest);
+    }
+    let (path, query) = target.split_once('?').unwrap_or((target, ""));
+    if path.is_empty() || path.bytes().any(|byte| byte < 0x20 || byte == 0x7f) {
         return Err(ServiceError::InvalidRequest);
     }
     let mut authorization = None;
@@ -262,11 +509,14 @@ fn parse_request(bytes: &[u8], max_bytes: usize) -> Result<Request, ServiceError
         };
         let value = value.trim();
         if name.eq_ignore_ascii_case("authorization") {
-            if value.len() > 512 {
+            if value.len() > 512 || authorization.is_some() {
                 return Err(ServiceError::InvalidRequest);
             }
             authorization = Some(value.to_owned());
         } else if name.eq_ignore_ascii_case("content-length") {
+            if content_length != 0 {
+                return Err(ServiceError::InvalidRequest);
+            }
             content_length = value.parse().map_err(|_| ServiceError::InvalidRequest)?;
         }
     }
@@ -280,6 +530,7 @@ fn parse_request(bytes: &[u8], max_bytes: usize) -> Result<Request, ServiceError
     Ok(Request {
         method: method.to_owned(),
         path: path.to_owned(),
+        query: query.to_owned(),
         authorization,
         body: bytes[body_start..].to_vec(),
     })
@@ -292,6 +543,9 @@ fn parse_content_length(headers: &str) -> Result<usize, ServiceError> {
             return Err(ServiceError::InvalidRequest);
         };
         if name.eq_ignore_ascii_case("content-length") {
+            if content_length != 0 {
+                return Err(ServiceError::InvalidRequest);
+            }
             content_length = value
                 .trim()
                 .parse()
@@ -306,7 +560,7 @@ fn extract_code(body: &[u8]) -> Option<String> {
     let code = if let Some(value) = body.strip_prefix("code=") {
         value.to_owned()
     } else {
-        serde_json::from_str::<serde_json::Value>(body)
+        serde_json::from_str::<Value>(body)
             .ok()?
             .get("code")?
             .as_str()?
@@ -319,6 +573,117 @@ fn extract_code(body: &[u8]) -> Option<String> {
     Some(code)
 }
 
+fn path_segments(path: &str) -> Result<Vec<String>, ServiceError> {
+    path.split('/')
+        .skip(1)
+        .map(|value| decode_component(value, false))
+        .collect()
+}
+
+fn decode_component(value: &str, plus_as_space: bool) -> Result<String, ServiceError> {
+    let bytes = value.as_bytes();
+    let mut decoded = Vec::with_capacity(bytes.len());
+    let mut index = 0;
+    while index < bytes.len() {
+        match bytes[index] {
+            b'%' if index + 2 < bytes.len() => {
+                let high = hex_value(bytes[index + 1]).ok_or(ServiceError::InvalidRequest)?;
+                let low = hex_value(bytes[index + 2]).ok_or(ServiceError::InvalidRequest)?;
+                decoded.push(high * 16 + low);
+                index += 3;
+            }
+            b'%' => return Err(ServiceError::InvalidRequest),
+            byte => {
+                decoded.push(if plus_as_space && byte == b'+' {
+                    b' '
+                } else {
+                    byte
+                });
+                index += 1;
+            }
+        }
+    }
+    String::from_utf8(decoded).map_err(|_| ServiceError::InvalidRequest)
+}
+
+fn hex_value(value: u8) -> Option<u8> {
+    match value {
+        b'0'..=b'9' => Some(value - b'0'),
+        b'a'..=b'f' => Some(value - b'a' + 10),
+        b'A'..=b'F' => Some(value - b'A' + 10),
+        _ => None,
+    }
+}
+
+fn parse_explorer_query(
+    raw: &str,
+    allow_scope: bool,
+) -> Result<(ExplorerQuery, Option<String>, Option<String>), ServiceError> {
+    let mut query = ExplorerQuery::default();
+    let mut source_id = None;
+    let mut snapshot_id = None;
+    let mut seen = Vec::new();
+    if raw.is_empty() {
+        return Ok((query, source_id, snapshot_id));
+    }
+    for pair in raw.split('&') {
+        let (key, value) = pair.split_once('=').ok_or(ServiceError::InvalidRequest)?;
+        let key = decode_component(key, true)?;
+        let value = decode_component(value, true)?;
+        if key.is_empty() || seen.iter().any(|existing| existing == &key) {
+            return Err(ServiceError::InvalidRequest);
+        }
+        seen.push(key.clone());
+        match key.as_str() {
+            "text" => query.text = value,
+            "outcome" | "filter" => {
+                if query.outcome.is_some() {
+                    return Err(ServiceError::InvalidRequest);
+                }
+                query.outcome = Some(parse_outcome(&value).ok_or(ServiceError::InvalidRequest)?);
+            }
+            "sort" => {
+                query.sort = ExplorerSort::parse(&value).ok_or(ServiceError::InvalidRequest)?;
+            }
+            "descending" => {
+                query.descending = match value.as_str() {
+                    "true" => true,
+                    "false" => false,
+                    _ => return Err(ServiceError::InvalidRequest),
+                }
+            }
+            "offset" => {
+                query.offset = value.parse().map_err(|_| ServiceError::InvalidRequest)?;
+            }
+            "limit" => {
+                query.limit = value.parse().map_err(|_| ServiceError::InvalidRequest)?;
+            }
+            "group_by" => {
+                query.group_by =
+                    Some(ExplorerGroup::parse(&value).ok_or(ServiceError::InvalidRequest)?);
+            }
+            "source_id" if allow_scope => source_id = Some(value),
+            "snapshot_id" if allow_scope => snapshot_id = Some(value),
+            _ => return Err(ServiceError::InvalidRequest),
+        }
+    }
+    query.validate().map_err(|_| ServiceError::InvalidRequest)?;
+    Ok((query, source_id, snapshot_id))
+}
+
+fn parse_outcome(value: &str) -> Option<InventoryOutcome> {
+    match value {
+        "examined" => Some(InventoryOutcome::Examined),
+        "excluded" => Some(InventoryOutcome::Excluded),
+        "inaccessible" => Some(InventoryOutcome::Inaccessible),
+        "unsupported" => Some(InventoryOutcome::Unsupported),
+        "failed" => Some(InventoryOutcome::Failed),
+        "omitted" => Some(InventoryOutcome::Omitted),
+        "stale" => Some(InventoryOutcome::Stale),
+        _ => None,
+    }
+}
+
 fn find_header_end(bytes: &[u8]) -> Option<usize> {
     bytes.windows(4).position(|window| window == b"\r\n\r\n")
 }
@@ -327,14 +692,25 @@ fn unauthorized() -> Vec<u8> {
     response(401, json!({"error": "authentication required"}))
 }
 
-fn response(status: u16, body: serde_json::Value) -> Vec<u8> {
-    let body = body.to_string();
+fn response(status: u16, body: Value) -> Vec<u8> {
+    let body = serde_json::to_vec(&body)
+        .unwrap_or_else(|_| b"{\"error\":\"service unavailable\"}".to_vec());
+    if body.len() > MAX_RESPONSE_BYTES {
+        return response(500, json!({"error": "response too large"}));
+    }
+    bytes_response(status, "application/json; charset=utf-8", &body, "no-store")
+}
+
+fn bytes_response(status: u16, content_type: &str, body: &[u8], cache_control: &str) -> Vec<u8> {
     format!(
-        "HTTP/1.1 {status} {}\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}",
+        "HTTP/1.1 {status} {}\r\nContent-Type: {content_type}\r\nContent-Length: {}\r\nCache-Control: {cache_control}\r\nContent-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; frame-ancestors 'none'\r\nX-Content-Type-Options: nosniff\r\nReferrer-Policy: no-referrer\r\nConnection: close\r\n\r\n",
         reason(status),
-        body.len()
+        body.len(),
     )
     .into_bytes()
+    .into_iter()
+    .chain(body.iter().copied())
+    .collect()
 }
 
 fn reason(status: u16) -> &'static str {
@@ -365,6 +741,7 @@ mod tests {
     use std::sync::atomic::{AtomicU64, Ordering};
 
     use super::*;
+    use weave_store::InventoryRequest;
 
     static NEXT_TEST_ID: AtomicU64 = AtomicU64::new(0);
 
@@ -377,12 +754,28 @@ mod tests {
         let store = Store::open(&root).expect("open store");
         let listener = TcpListener::bind(("127.0.0.1", 0)).expect("bind test listener");
         let server = Server::with_listener(store, listener);
-        fs::remove_dir_all(root).ok();
         server
     }
 
+    fn claim(server: &mut Server) -> String {
+        let code = server.take_setup_code().expect("setup code");
+        let body = format!("{{\"code\":\"{code}\"}}");
+        let request = format!(
+            "POST /claim HTTP/1.1\r\nHost: test\r\nContent-Length: {}\r\n\r\n{body}",
+            body.len()
+        );
+        let response = String::from_utf8(server.handle_bytes(request.as_bytes())).unwrap();
+        assert!(response.starts_with("HTTP/1.1 200"), "{response}");
+        response
+            .split("\"token\":\"")
+            .nth(1)
+            .and_then(|value| value.split('"').next())
+            .expect("token")
+            .to_owned()
+    }
+
     #[test]
-    fn health_is_public_and_library_is_denied_before_claim() {
+    fn health_is_public_and_private_api_is_denied_before_claim() {
         let mut server = server();
         let health =
             String::from_utf8(server.handle_bytes(b"GET /health HTTP/1.1\r\nHost: test\r\n\r\n"))
@@ -394,18 +787,69 @@ mod tests {
         .unwrap();
         assert!(library.starts_with("HTTP/1.1 401"));
         assert!(!library.contains("setup"));
+        let detail = String::from_utf8(server.handle_bytes(
+            b"GET /api/sources/does-not-exist/snapshots/nope/members HTTP/1.1\r\nHost: test\r\n\r\n",
+        ))
+        .unwrap();
+        assert!(detail.starts_with("HTTP/1.1 401"));
+        assert!(!detail.contains("does-not-exist"));
     }
 
     #[test]
-    fn malformed_and_oversized_requests_are_bounded() {
+    fn malformed_queries_and_oversized_requests_are_bounded() {
         let mut server = server();
-        let malformed = server.handle_bytes(b"GET /health\r\n\r\n");
+        let malformed =
+            server.handle_bytes(b"GET /health?unknown=true HTTP/1.1\r\nHost: test\r\n\r\n");
         assert!(String::from_utf8(malformed)
             .unwrap()
-            .starts_with("HTTP/1.1 400"));
+            .starts_with("HTTP/1.1 404"));
         let oversized = server.handle_bytes(&vec![b'x'; DEFAULT_MAX_REQUEST_BYTES + 1]);
         assert!(String::from_utf8(oversized)
             .unwrap()
             .starts_with("HTTP/1.1 413"));
+    }
+
+    #[test]
+    fn authenticated_inventory_query_returns_authorized_members() {
+        let mut server = server();
+        let source_root = std::env::temp_dir().join(format!(
+            "weave-service-source-{}-{}",
+            std::process::id(),
+            NEXT_TEST_ID.fetch_add(1, Ordering::Relaxed)
+        ));
+        fs::create_dir_all(&source_root).expect("create source root");
+        fs::write(source_root.join("visible.rs"), b"fn visible() {}").expect("write source");
+        let source = server
+            .store
+            .register_approved_root(&source_root, "fixture")
+            .expect("register source");
+        let snapshot = server
+            .store
+            .inventory(InventoryRequest::new(source.source_id()))
+            .expect("inventory source");
+        let token = claim(&mut server);
+        let request = format!(
+            "GET /api/sources/{}/snapshots/{}/members?limit=1&sort=path HTTP/1.1\r\nHost: test\r\nAuthorization: Bearer {token}\r\n\r\n",
+            source.source_id(),
+            snapshot.snapshot_id
+        );
+        let response = String::from_utf8(server.handle_bytes(request.as_bytes())).unwrap();
+        assert!(response.starts_with("HTTP/1.1 200"));
+        assert!(response.contains("\"relative_path\":\"visible.rs\""));
+        assert!(!response.contains(&source_root.to_string_lossy().to_string()));
+        fs::remove_dir_all(source_root).expect("remove source root");
+    }
+
+    #[test]
+    fn authenticated_unknown_details_are_honest_404s() {
+        let mut server = server();
+        let token = claim(&mut server);
+        let request = format!(
+            "GET /api/assets/{} HTTP/1.1\r\nHost: test\r\nAuthorization: Bearer {token}\r\n\r\n",
+            "0".repeat(64)
+        );
+        let response = String::from_utf8(server.handle_bytes(request.as_bytes())).unwrap();
+        assert!(response.starts_with("HTTP/1.1 404"));
+        assert!(!response.contains("authenticated"));
     }
 }

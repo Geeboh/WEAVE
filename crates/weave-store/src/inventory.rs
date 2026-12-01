@@ -22,8 +22,8 @@ const INVENTORY_PROFILE: &str = "default";
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct ApprovedRoot {
-    source_id: String,
-    label: String,
+    pub(crate) source_id: String,
+    pub(crate) label: String,
 }
 
 impl ApprovedRoot {
@@ -83,6 +83,7 @@ impl InventoryRequest {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
 pub enum SnapshotStatus {
     InProgress,
     Complete,
@@ -114,6 +115,7 @@ impl SnapshotStatus {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
 pub enum InventoryMemberKind {
     File,
     Directory,
@@ -122,7 +124,7 @@ pub enum InventoryMemberKind {
 }
 
 impl InventoryMemberKind {
-    fn storage_name(self) -> &'static str {
+    pub(crate) fn storage_name(self) -> &'static str {
         match self {
             Self::File => "file",
             Self::Directory => "directory",
@@ -131,7 +133,7 @@ impl InventoryMemberKind {
         }
     }
 
-    fn from_storage(value: &str) -> Result<Self, StoreError> {
+    pub(crate) fn from_storage(value: &str) -> Result<Self, StoreError> {
         match value {
             "file" => Ok(Self::File),
             "directory" => Ok(Self::Directory),
@@ -145,6 +147,7 @@ impl InventoryMemberKind {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
 pub enum InventoryOutcome {
     Examined,
     Excluded,
@@ -156,7 +159,7 @@ pub enum InventoryOutcome {
 }
 
 impl InventoryOutcome {
-    fn storage_name(self) -> &'static str {
+    pub(crate) fn storage_name(self) -> &'static str {
         match self {
             Self::Examined => "examined",
             Self::Excluded => "excluded",
@@ -167,8 +170,7 @@ impl InventoryOutcome {
             Self::Stale => "stale",
         }
     }
-
-    fn from_storage(value: &str) -> Result<Self, StoreError> {
+    pub(crate) fn from_storage(value: &str) -> Result<Self, StoreError> {
         match value {
             "examined" => Ok(Self::Examined),
             "excluded" => Ok(Self::Excluded),

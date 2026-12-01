@@ -71,6 +71,7 @@
  "M3-T02 template core and persistence commit 130d98f812",
  "M3-T03 pinned reconciliation planner commit 733540ba9b",
  "M3-T04 staged apply receipt commit 30ec498c01",
+ "M3-T05 bounded verification admission commit 30e4126aa3",
  "cargo test --workspace --locked --offline: 69 passed"
  ]
  },
@@ -100,6 +101,6 @@
       "evidence": []
     }
   ],
- "next_task": "M3-T05",
- "note": "M3-T01 through M3-T04 are implemented and pushed. Staged application now revalidates plan identity, source preimages, authorization, and interruption/rollback state without filesystem effects. M3-T05 sandbox verification and diagnostic archive analysis is next. Product remains 0.1.0-alpha.2 until M3 qualification. Native LAN dashboard remains mandatory and unchanged. MIT remains selected. Second-LAN-host waiver remains alpha-only non-pass evidence."
+ "next_task": "M3-T06",
+ "note": "M3-T01 through M3-T05 are implemented and pushed. Bounded verification admission now rejects untrusted or unbounded execution before a result can claim pass; diagnostic ZIP analysis remains extraction-free and redacted. M3-T06 qualification is next. Product remains 0.1.0-alpha.2 until M3 qualification. Native LAN dashboard remains mandatory and unchanged. MIT remains selected. Second-LAN-host waiver remains alpha-only non-pass evidence."
 }

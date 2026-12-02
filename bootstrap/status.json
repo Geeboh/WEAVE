@@ -93,12 +93,20 @@
  },
     {
  "id": "M4",
- "status": "in_progress",
+ "status": "done",
  "evidence": [
  "M4-T01 archive containment commit 057a208ab2",
  "M4-T02 through M4-T06 pure source, web, document, graph, and closure adapter commit a8f857938f",
- "M4-T07 qualification in progress",
- "cargo test --workspace --locked --offline: 83 passed"
+ "M4-T07 qualification docs/m4-alpha1-qualification.md",
+ "cargo test --workspace --locked --offline: 83 passed",
+ "python3 -m unittest discover -s tests -v: 26 passed",
+ "clean verify-pack: PASS, 187 files",
+ "brochure build/check passed",
+ "native LAN dashboard smoke passed",
+ "PR #9 merged as 784842972ec1f765c736bad815769c7950d4d147",
+ "tag v0.3.0-alpha.1",
+ "https://github.com/Geeboh/WEAVE/releases/tag/v0.3.0-alpha.1",
+ "GitHub release assets, metadata, and SHA256SUMS remote verification"
  ]
     },
     {
@@ -122,6 +130,6 @@
       "evidence": []
     }
   ],
- "next_task": "M4-T07",
- "note": "M4 implementation is complete for the 0.3.0-alpha.1 candidate. Qualification is running. Open gates include network fetch, archive extraction, package registries, Git history retrieval, notebook parsing, SCIP/LSP enrichment, graph UI, and the owner-approved second-LAN-host waiver. Native LAN dashboard remains mandatory and unchanged. MIT remains selected."
+ "next_task": "M5-T01",
+ "note": "M4 alpha.1 is published at https://github.com/Geeboh/WEAVE/releases/tag/v0.3.0-alpha.1. The second-LAN-host check remains an owner-approved alpha waiver and is not pass evidence. Network fetch, archive extraction, package registries, Git history retrieval, notebook parsing, SCIP/LSP enrichment, graph UI, MCP, OMP, and stable qualification remain open. Native LAN dashboard remains mandatory and unchanged. MIT remains selected."
 }

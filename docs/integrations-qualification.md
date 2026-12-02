@@ -1,4 +1,4 @@
-# WEAVE 1.1.0 integration qualification
+# WEAVE 1.1.1 integration qualification
 
 ## MCP
 

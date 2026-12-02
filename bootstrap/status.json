@@ -128,10 +128,18 @@
     },
     {
  "id": "M6",
- "status": "in_progress",
+ "status": "done",
  "evidence": [
  "M6-T01 through M6-T05 safety evolution commit 01245e520f",
- "cargo test --workspace --locked --offline: 90 passed"
+ "M6-T06 qualification docs/m6-beta1-qualification.md",
+ "cargo test --workspace --locked --offline: 90 passed",
+ "python3 -m unittest discover -s tests -v: 26 passed",
+ "clean verify-pack: PASS, 194 files",
+ "brochure build/check passed",
+ "PR #13 merged as 6d4044099ee8759b4a224c65658beb6011854e40",
+ "tag v0.5.0-beta.1",
+ "https://github.com/Geeboh/WEAVE/releases/tag/v0.5.0-beta.1",
+ "GitHub release assets, metadata, and SHA256SUMS remote verification"
  ]
     },
     {
@@ -145,6 +153,6 @@
       "evidence": []
     }
   ],
- "next_task": "M6-T06",
- "note": "M6 implementation is complete for the 0.5.0-beta.1 candidate. Qualification is running. Open gates include external vulnerability feeds, execution adapters, automatic promotion, full synthesis runners, MCP, OMP, service-manager lifecycle, and the owner-approved second-LAN-host waiver. Native LAN dashboard remains mandatory and unchanged. MIT remains selected."
+ "next_task": "M7-T01",
+ "note": "M6 beta.1 is published at https://github.com/Geeboh/WEAVE/releases/tag/v0.5.0-beta.1. External feeds, execution adapters, automatic promotion, full synthesis runners, MCP, OMP, service-manager lifecycle, and stable qualification remain open. The second-LAN-host check remains an owner-approved alpha waiver and is not pass evidence. Native LAN dashboard remains mandatory and unchanged. MIT remains selected."
 }

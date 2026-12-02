@@ -164,6 +164,8 @@
  "MCP assess scope forwarding test passed",
  "production v1.1.1 package: fixture_only=false, SHA256SUMS verified",
  "v1.1.1 installer install/status/uninstall lifecycle passed",
+ "production v1.1.2 package: fixture_only=false, SHA256SUMS verified",
+ "v1.1.2 installer install/status/uninstall lifecycle passed",
  "user decision: defer AC-097 second-LAN-host test to final-product UAT; waive it for current development cycle"
  ]
     }

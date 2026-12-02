@@ -96,7 +96,8 @@
  "status": "in_progress",
  "evidence": [
  "M4-T01 archive containment commit 057a208ab2",
- "cargo test -p weave-core --locked --offline: 39 passed"
+ "M4-T02 through M4-T06 pure source, web, document, graph, and closure adapter commit a8f857938f",
+ "cargo test --workspace --locked --offline: 83 passed"
  ]
     },
     {
@@ -120,6 +121,6 @@
       "evidence": []
     }
   ],
- "next_task": "M4-T02",
- "note": "M4-T01 adds bounded extraction-free archive containment with strict path, symlink, duplicate, encryption, size, and compression checks. M4-T02 pinned Git/GitHub refs and history adapters is next. Product remains 0.2.0-alpha.2 until M4 qualification. Native LAN dashboard remains mandatory and unchanged. MIT remains selected. Second-LAN-host waiver remains alpha-only non-pass evidence."
+ "next_task": "M4-T07",
+ "note": "M4-T01 through M4-T06 are represented by bounded pure containment, pinned source, web selection, document summaries, graph normalization, and dependency closure models. M4-T07 cross-source qualification is next. Product remains 0.2.0-alpha.2 until M4 qualification. Native LAN dashboard remains mandatory and unchanged. MIT remains selected. Second-LAN-host waiver remains alpha-only non-pass evidence."
 }

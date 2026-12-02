@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0-alpha.1 M5 candidate
+
+- Adds functionalization candidates, workshop reports, reproducible benchmark comparisons, and conversion contract vectors.
+
+Execution adapters, promotion, full language runners, and stable qualification remain open. The second-LAN-host waiver remains non-pass evidence.
+
 ## 0.3.0-alpha.1 M4 candidate
 
 - Adds bounded extraction-free archive containment.

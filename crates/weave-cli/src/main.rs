@@ -206,7 +206,7 @@ fn main() -> ExitCode {
     match command {
         "help" | "--help" | "-h" if command_args.is_empty() => help(),
         "--version" | "version" if command_args.is_empty() => println!(
-            "{} (M4 alpha candidate; release qualification pending)",
+            "{} (M5 alpha candidate; release qualification pending)",
             weave_core::PRODUCT_VERSION
         ),
         "serve" if command_args.is_empty() => return serve(),

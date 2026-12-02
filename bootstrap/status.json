@@ -157,7 +157,13 @@
  "Stable 1.0.0 audit and lifecycle records",
  "MCP stdio JSON-RPC protocol fixture passed",
  "OMP public ExtensionAPI fixture passed",
- "cargo test --workspace --locked --offline: 96 passed"
+ "cargo test --workspace --locked --offline: 97 passed",
+ "python3 -m unittest discover -s tests -v: 26 passed",
+ "verify-pack: PASS, 213 files",
+ "brochure build/check: PASS, 3 pages",
+ "MCP assess scope forwarding test passed",
+ "production v1.1.1 package: fixture_only=false, SHA256SUMS verified",
+ "v1.1.1 installer install/status/uninstall lifecycle passed"
  ]
     }
   ],

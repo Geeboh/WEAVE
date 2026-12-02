@@ -145,8 +145,8 @@
     },
     {
       "path": "bootstrap/status.json",
-      "bytes": 6173,
-      "sha256": "c2045c88c711510d82298dbae95a6ac0c08d5b9c754a97db70509b689a43d2f4"
+      "bytes": 6480,
+      "sha256": "cd1bc6baacaa31e3ccdda5d44ce9131e211073e991cb2b7bd690effddba8ca07"
     },
     {
       "path": "config/defaults.json",
@@ -671,7 +671,7 @@
     {
       "path": "docs/overview-build.json",
       "bytes": 1124,
-      "sha256": "8ad37c05b53d944c6f6c1d84f73e2c8ee44113a1cebaad3d29ccd62f511b9747"
+      "sha256": "648312c2b7a7dad6ede0d2d4b4f91a0c98de3ceab2615c4853d5bf7f77f1638b"
     },
     {
       "path": "docs/overview-content.json",

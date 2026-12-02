@@ -161,6 +161,6 @@
  ]
     }
   ],
- "next_task": "maintenance",
+ "next_task": "M8-T05",
  "note": "MCP and OMP integrations are implemented, tested, documented, and optional. MCP uses protocol 2025-11-25 over newline-delimited stdio; OMP uses public ExtensionAPI registration. Core CLI, REST, native LAN dashboard, and recovery remain independent. MIT remains selected."
 }

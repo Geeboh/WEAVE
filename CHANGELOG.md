@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0-beta.1 M7 candidate
+
+- Adds portable pack manifests, bounded dependency closure, safe import conflicts, retention protection, and restore readiness.
+
+Archive transport, remote destinations, key recovery, replacement-machine restore, and stable qualification remain open. The second-LAN-host waiver remains non-pass evidence.
+
 ## 0.5.0-beta.1 M6 candidate
 
 - Adds finding deduplication, fail-closed repair candidates, evolution challenge comparisons, synthesis lineage, and repeated-error budget stops.

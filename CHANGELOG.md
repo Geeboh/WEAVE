@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.1 stable patch
+
+- Removes obsolete alpha qualification output from the version-pinned installer.
+- Preserves `root`, `revision_id`, and `max_payload_bytes` in MCP `weave_assess` requests.
+- Documents bounded read-only assessment limits.
+
 ## 1.1.0 MCP and OMP integrations
 
 - Adds the MCP 2025-11-25 newline-delimited stdio server.

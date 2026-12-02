@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_on": "2026-12-01",
+ "updated_on": "2026-12-02",
   "title": "WEAVE",
   "subtitle": "The Universal Reuse & Standards Engine",
   "tagline": "Find once. Improve once. Reuse everywhere.",
@@ -51,7 +51,7 @@
       "items": [
         "Compact IDs, contracts, evidence and integration recipes; retrieve full code only when needed.",
         "Local indexing, deterministic rendering/patches, caching, batch requests and reusable decisions.",
-        "CLI and REST expose bounded status, find, get and assess; MCP and OMP remain planned.",
+ "CLI and REST expose bounded status, find, get and assess; optional MCP and OMP integrations provide bounded agent access.",
         "Ledger records budgets, retries, cache counters, model calls and verified work."
       ]
     },

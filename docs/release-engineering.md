@@ -2,24 +2,24 @@
 
 WEAVE must be simple to install once and use from the LAN. A product release must provide a version-pinned installer, one-line install/update/uninstall operations, a clear quickstart, authenticated first-run setup, a usable LAN URL and QR code, diagnostics, migration checks and supported rollback.
 
-The repository now contains a published M1 alpha and an M2 alpha candidate. The installer, native LAN service, authenticated dashboard, bounded M2 operations, diagnostics, and recovery code are implemented. Release qualification records identify the remaining gates.
+The repository contains published stable core and integration releases. The installer, native LAN service, authenticated dashboard, bounded operations, diagnostics, and recovery code are implemented. Release qualification records identify remaining gates.
 
 ## The intended user experience
 
 After an actual qualified version is published, installation has the form the user requested:
 
 ```bash
-curl -fsSL https://github.com/Geeboh/WEAVE/releases/download/v0.2.0-alpha.1/install.sh | sh -s -- install
+curl -fsSL https://github.com/Geeboh/WEAVE/releases/download/v1.1.1/install.sh | sh -s -- install
 ```
 
-Here `v0.2.0-alpha.1` is the pinned M3 candidate. The published `install.sh` embeds that exact version. Source-tree installers require `--version X.Y.Z` because their version placeholder is intentionally unresolved.
+Here `v1.1.1` pins the stable patch release. The published `install.sh` embeds the exact version.
 
 The corresponding operations use the same version-pinned script:
 
 ```bash
-curl -fsSL https://github.com/Geeboh/WEAVE/releases/download/v0.2.0-alpha.1/install.sh | sh -s -- update
-curl -fsSL https://github.com/Geeboh/WEAVE/releases/download/v0.2.0-alpha.1/install.sh | sh -s -- rollback
-curl -fsSL https://github.com/Geeboh/WEAVE/releases/download/v0.2.0-alpha.1/install.sh | sh -s -- uninstall
+curl -fsSL https://github.com/Geeboh/WEAVE/releases/download/v1.1.1/install.sh | sh -s -- update
+curl -fsSL https://github.com/Geeboh/WEAVE/releases/download/v1.1.1/install.sh | sh -s -- rollback
+curl -fsSL https://github.com/Geeboh/WEAVE/releases/download/v1.1.1/install.sh | sh -s -- uninstall
 ```
 
 A release may also expose these through the authenticated dashboard and CLI, using the same lifecycle operation. Updates must show the target version, release notes, compatibility and recovery status. No system-wide upgrade happens merely because an update notification appears.

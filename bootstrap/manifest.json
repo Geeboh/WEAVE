@@ -255,8 +255,8 @@
     },
     {
       "path": "crates/weave-cli/src/mcp.rs",
-      "bytes": 5054,
-      "sha256": "92b12f7acff7e30d7ff7c6acae2be2fd21ca6b92d58d361255824db7755e388a"
+      "bytes": 6172,
+      "sha256": "cad644c8c1a41a1da48b6b70eed8f15931e00889d888da45b4a049db4a4d01b9"
     },
     {
       "path": "crates/weave-core/Cargo.toml",
@@ -660,8 +660,8 @@
     },
     {
       "path": "docs/mcp-omp.md",
-      "bytes": 986,
-      "sha256": "c181a0b1e29713096847c23fdb0e8d7aa1699b068f1ea4dcac361058bdc53228"
+      "bytes": 1190,
+      "sha256": "0651c00bcc6a61b1c7ffb1e86102f0fbf93a77afd1c355e951ac3374f4635b5e"
     },
     {
       "path": "docs/operations.md",
@@ -1005,8 +1005,8 @@
     },
     {
       "path": "scripts/install.sh",
-      "bytes": 15476,
-      "sha256": "8a48862da2c112a26470c388d6acc2a4f2fbf35fbd78ae263c5f4b35683006da"
+      "bytes": 15241,
+      "sha256": "a5a0377ef192cf2c92016aed04c47eb8cce23edcf71d9f801f75a977cc792be0"
     },
     {
       "path": "scripts/package-release.py",

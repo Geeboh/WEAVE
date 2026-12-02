@@ -88,7 +88,7 @@ fn call_tool(store: &mut weave_store::Store, token: &str, id: Value, params: &Va
                     .unwrap_or_default()
             )
         ),
-        "weave_assess" => "/api/v1/assess".to_owned(),
+        "weave_assess" => assess_target(&args),
         _ => {
             return json!({"jsonrpc":"2.0","id":id,"error":{"code":-32602,"message":"unknown WEAVE tool"}})
         }
@@ -105,6 +105,29 @@ fn call_tool(store: &mut weave_store::Store, token: &str, id: Value, params: &Va
     let parsed: Value = serde_json::from_slice(body)
         .unwrap_or_else(|_| json!({"error":"invalid service response"}));
     json!({"jsonrpc":"2.0","id":id,"result":{"content":[{"type":"text","text":text}],"structuredContent":parsed,"isError":!response.starts_with(b"HTTP/1.1 2")}})
+}
+
+fn assess_target(args: &Value) -> String {
+    let mut target = "/api/v1/assess".to_owned();
+    let mut first = true;
+    for (key, value) in [
+        ("revision_id", args.get("revision_id").and_then(Value::as_str)),
+        ("root", args.get("root").and_then(Value::as_str)),
+    ] {
+        if let Some(value) = value {
+            target.push(if first { '?' } else { '&' });
+            first = false;
+            target.push_str(key);
+            target.push('=');
+            target.push_str(&encode(value));
+        }
+    }
+    if let Some(value) = args.get("max_payload_bytes").and_then(Value::as_u64) {
+        target.push(if first { '?' } else { '&' });
+        target.push_str("max_payload_bytes=");
+        target.push_str(&value.to_string());
+    }
+    target
 }
 
 fn response_body(response: &[u8]) -> &[u8] {
@@ -135,5 +158,16 @@ mod tests {
         assert_eq!(TOOLS.len(), 5);
         assert_eq!(PROTOCOL_VERSION, "2025-11-25");
         assert_eq!(encode("a b"), "a%20b");
+    }
+    #[test]
+    fn assess_preserves_scope_and_revision() {
+        assert_eq!(
+            assess_target(&json!({
+                "revision_id": "abc",
+                "root": "src/a b",
+                "max_payload_bytes": 1024
+            })),
+            "/api/v1/assess?revision_id=abc&root=src%2Fa%20b&max_payload_bytes=1024"
+        );
     }
 }

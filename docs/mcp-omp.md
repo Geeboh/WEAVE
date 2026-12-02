@@ -11,6 +11,7 @@ WEAVE_STORE="$HOME/.local/share/weave/data" WEAVE_TOKEN="$TOKEN" weave mcp
 The server implements MCP protocol `2025-11-25` lifecycle initialize, `tools/list`, and `tools/call`. Advertised tools are `weave_status`, `weave_find`, `weave_get`, `weave_assess`, and `weave_reuse_policy`.
 
 MCP stdout contains JSON-RPC messages only. Logs and failures use stderr. Tool calls share authenticated `/api/v1/` policy and bounded response behavior. Missing or expired credentials return service-auth failures.
+`weave_assess` accepts optional `revision_id`, `root`, and `max_payload_bytes` arguments. It remains read-only and bounded; full codebase assessment adapters and remediation planning are not implemented.
 
 ## OMP
 

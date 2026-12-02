@@ -35,8 +35,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 5331,
-      "sha256": "7635d234ea6e08ba73e377e0dda89ffc31a8ba27558cdcad6c476e9776c2957b"
+      "bytes": 5520,
+      "sha256": "634df4cfc88bd1373333ea214917905c626a4d049da757108002fb4d067d6ff9"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -45,13 +45,13 @@
     },
     {
       "path": "Cargo.lock",
-      "bytes": 8798,
-      "sha256": "dd89df170344a254af7f3aaeb49b354fafd2ac5fb40dcbef8c7bec115dd90efc"
+      "bytes": 8813,
+      "sha256": "438bb91f6d9db791acdc53ed35f6ec58ebfc737604a0f78f6f0b878c6491bb24"
     },
     {
       "path": "Cargo.toml",
       "bytes": 393,
-      "sha256": "7ebfd747e856116c9fe35c27e8996dc57c8c3fd78d8c6fc70a5016e60ce2a5ec"
+      "sha256": "082f657bcef8533493750fce16c09b7d084f853a3d0afb7668fb39754280bc39"
     },
     {
       "path": "LICENSE",
@@ -80,8 +80,8 @@
     },
     {
       "path": "api/operations.json",
-      "bytes": 5412,
-      "sha256": "d6c3bcc3ccd23efb7d01f6047212b577c5b5352937a76c205905cffdcc5ec8fe"
+      "bytes": 5399,
+      "sha256": "d6ddcf5f8f8fbdcd94b093f1578e5b4498b40976bb2f7117a91dd74a612e6514"
     },
     {
       "path": "apps/README.md",
@@ -145,8 +145,8 @@
     },
     {
       "path": "bootstrap/status.json",
-      "bytes": 6081,
-      "sha256": "bfb1962188cdfec62bf0542faf3f281c01fea62be0fcbefa5f80905a755cad04"
+      "bytes": 6178,
+      "sha256": "11b2d300c269bf28b60d781f5eb5125c209338e5050fdff1dadbbd8fcaca6daf"
     },
     {
       "path": "config/defaults.json",
@@ -245,13 +245,18 @@
     },
     {
       "path": "crates/weave-cli/Cargo.toml",
-      "bytes": 348,
-      "sha256": "a27fe4e32993ab018a81dbb55643481871f8b88629c8c48bddf4ed6afc9b2a4c"
+      "bytes": 365,
+      "sha256": "bc5a426d5c14d61cdcb5181ca0c80fed74088edad4ef9e7f8f17c903dbd142ab"
     },
     {
       "path": "crates/weave-cli/src/main.rs",
-      "bytes": 9826,
-      "sha256": "bd47e10eafc142fb300468b8d2b97ac2a428c395da737642ecc092bd379802ff"
+      "bytes": 10049,
+      "sha256": "c6852414aacd81c437e693163fdd8d2f6951033fae7cd8903a4bf049d95b3ec3"
+    },
+    {
+      "path": "crates/weave-cli/src/mcp.rs",
+      "bytes": 5054,
+      "sha256": "92b12f7acff7e30d7ff7c6acae2be2fd21ca6b92d58d361255824db7755e388a"
     },
     {
       "path": "crates/weave-core/Cargo.toml",
@@ -460,8 +465,8 @@
     },
     {
       "path": "docs/WEAVE_Project_Overview.pdf",
-      "bytes": 57750,
-      "sha256": "60c1a4fa191839729ab1a28e7a08e33e07cc454ef486cd0215c06e17a480df1f"
+      "bytes": 57760,
+      "sha256": "0b0ef8ec2eb9c0d5bcaa5d1813bf6288974ec2a3fd20498639b79f3496f67555"
     },
     {
       "path": "docs/acceptance.md",
@@ -599,6 +604,11 @@
       "sha256": "cf600b8657aeaa0438df27b9242e2541f3d78bff255a38e2c9c2dd2066281d0f"
     },
     {
+      "path": "docs/integrations-qualification.md",
+      "bytes": 1060,
+      "sha256": "bd43af86fef47f604a18273ed07f0059fb38a4eb659998aa997433ac0d7a5b68"
+    },
+    {
       "path": "docs/integrations.md",
       "bytes": 13418,
       "sha256": "d21d7c011f21c1431af21ad119f6a1ae9cab4a6cf4a8688fb98e77b70d777958"
@@ -649,6 +659,11 @@
       "sha256": "804b3c1d7c32bec1824ea1f858ee6e7944e0f461bd2261aa9287c1fbb309ccd8"
     },
     {
+      "path": "docs/mcp-omp.md",
+      "bytes": 986,
+      "sha256": "c181a0b1e29713096847c23fdb0e8d7aa1699b068f1ea4dcac361058bdc53228"
+    },
+    {
       "path": "docs/operations.md",
       "bytes": 4899,
       "sha256": "15ed831a6d451d84ddd6a5d7dccca74689240fa8a08e48e2354e3de92466eac9"
@@ -656,7 +671,7 @@
     {
       "path": "docs/overview-build.json",
       "bytes": 1124,
-      "sha256": "92f3c271919a8d3ec65ec80b910c47a5ef481d7bf1b50f97ff0ed086b33300da"
+      "sha256": "1ebc91f67e124ac7a5fe0c52e91c32a357be3b074d5acf3cea19b7b5401dc82a"
     },
     {
       "path": "docs/overview-content.json",
@@ -722,6 +737,11 @@
       "path": "docs/release-notes-v1.0.0.md",
       "bytes": 799,
       "sha256": "c038a477c86e2b7f6107c63b2100002c8883c77c6e80dfb5fc408b6db27685a6"
+    },
+    {
+      "path": "docs/release-notes-v1.1.0.md",
+      "bytes": 516,
+      "sha256": "6c506a71dcb5af7d2c83d32ea03106518e109b7c1e6ddbe4f7147dc5c57bbacd"
     },
     {
       "path": "docs/roadmap.md",
@@ -892,6 +912,16 @@
       "path": "fixtures/valid/template.json",
       "bytes": 2026,
       "sha256": "8eb29518a9947badaf41c87c32bbe287cab1ad07459a1d7dfc365922af96cd5c"
+    },
+    {
+      "path": "integrations/omp/README.md",
+      "bytes": 821,
+      "sha256": "414580821866176a885e9808d1fbb3bb6e40df476c3d9e0d7f34a95237a6823d"
+    },
+    {
+      "path": "integrations/omp/weave.ts",
+      "bytes": 2911,
+      "sha256": "c3c1509f49c5a8dbce6ee498ec0324b480d58a9a1775602c2a48008db7f0a812"
     },
     {
       "path": "prompts/assess-reconcile.md",

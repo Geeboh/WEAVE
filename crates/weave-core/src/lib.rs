@@ -13,6 +13,7 @@ pub mod ledger;
 pub mod policy;
 pub mod reconcile;
 pub mod retrieval;
+pub mod stable;
 pub mod standards;
 pub mod templates;
 pub mod vault;

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0 stable
+
+- Publishes the stable local native-LAN release with immutable storage, recovery, diagnostics, bounded operations, standards, templates, reconciliation, verification, archive containment, workshop, vault, and evolution foundations.
+- Records explicit exclusions for optional integrations and unimplemented execution adapters.
+
 ## 0.6.0-beta.1 M7 candidate
 
 - Adds portable pack manifests, bounded dependency closure, safe import conflicts, retention protection, and restore readiness.

@@ -35,8 +35,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 4652,
-      "sha256": "237884589ab65889475f3f2580165a1dca06c6010f43debf4c1a14013ce1029d"
+      "bytes": 4987,
+      "sha256": "c118a5591167ebff2992a77a97cbb7ab343112d899fe4c3dbac88ff28b0c9134"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -46,12 +46,12 @@
     {
       "path": "Cargo.lock",
       "bytes": 8833,
-      "sha256": "e89965827ae6612f0203c9e4718f8398b51b2fd1b453c02d8f88223c6479558d"
+      "sha256": "b349b0784b1199c322081e04636d3ca7510d4f636531bf61978b5f3f0819d723"
     },
     {
       "path": "Cargo.toml",
       "bytes": 400,
-      "sha256": "ee9e56daa5b5e98db3fd026ec8a49d29889bc3edf7230882b2bb36e58e1226f1"
+      "sha256": "3289ac43efe5045ce0ef076409d3f2d71358e3aef5c5cd36cdde4d1815e725ae"
     },
     {
       "path": "LICENSE",
@@ -145,8 +145,8 @@
     },
     {
       "path": "bootstrap/status.json",
-      "bytes": 6059,
-      "sha256": "1a8e23610c151b8cc80a19acb3d661b9e8e09584e2966dabb441427a069bd344"
+      "bytes": 6172,
+      "sha256": "0e8120c97d86a155768819bc9e11d9b6c0db52eaf7b001a4e7a834574751c911"
     },
     {
       "path": "config/defaults.json",
@@ -251,7 +251,7 @@
     {
       "path": "crates/weave-cli/src/main.rs",
       "bytes": 9836,
-      "sha256": "72b99ed8f0db30341d9b8b5301dcd3dd173ffe7f51a93cac34505a437f92df11"
+      "sha256": "d5b4425aa68e41ed1e72202906aee2b167564d5fb2fdaf0f4af7be3945806b47"
     },
     {
       "path": "crates/weave-core/Cargo.toml",
@@ -290,8 +290,8 @@
     },
     {
       "path": "crates/weave-core/src/lib.rs",
-      "bytes": 667,
-      "sha256": "df28b3ae9446cc688218dfb5843ab0cc224ca962730b0d325734b88debc10ab3"
+      "bytes": 682,
+      "sha256": "e3b3cd1c82e9fc32dd0cbcaebf8e772d1ada6f0f35727b16580bd3b8e9cabfa8"
     },
     {
       "path": "crates/weave-core/src/policy.rs",
@@ -317,6 +317,11 @@
       "path": "crates/weave-core/src/templates.rs",
       "bytes": 31793,
       "sha256": "2c0b9f49c5ae26ecc6e7f1e1439aed6020a1b203bd088a95d2bf9f3d2d622708"
+    },
+    {
+      "path": "crates/weave-core/src/vault.rs",
+      "bytes": 3907,
+      "sha256": "5de356df51526ac7e658c954c5e58bf74a3f073021aeb6132977abc251a25ca1"
     },
     {
       "path": "crates/weave-core/src/verify.rs",
@@ -450,8 +455,8 @@
     },
     {
       "path": "docs/WEAVE_Project_Overview.pdf",
-      "bytes": 57790,
-      "sha256": "bb6950706d8c74712a0a91bc53421497153e897a956733b8fe7b88dcf8fa8185"
+      "bytes": 57789,
+      "sha256": "755cc88f82247c83cb9b042e293d4c6bab7459ca244b0b4b93ea68adeb642518"
     },
     {
       "path": "docs/acceptance.md",
@@ -579,6 +584,11 @@
       "sha256": "2ba94ad639de5246b85570fc6ee84eb5a288735a466467988243b43281ab20c9"
     },
     {
+      "path": "docs/install-m7-beta1.md",
+      "bytes": 482,
+      "sha256": "a1df5bace7aed366de8cd9601a33612e750966c499264b0972d8e83247115f3c"
+    },
+    {
       "path": "docs/integrations.md",
       "bytes": 13418,
       "sha256": "d21d7c011f21c1431af21ad119f6a1ae9cab4a6cf4a8688fb98e77b70d777958"
@@ -624,6 +634,11 @@
       "sha256": "d78612f133386bd2908a779f800e6e760723f1f8f89204b99cd36375705cdc36"
     },
     {
+      "path": "docs/m7-beta1-qualification.md",
+      "bytes": 891,
+      "sha256": "804b3c1d7c32bec1824ea1f858ee6e7944e0f461bd2261aa9287c1fbb309ccd8"
+    },
+    {
       "path": "docs/operations.md",
       "bytes": 4899,
       "sha256": "15ed831a6d451d84ddd6a5d7dccca74689240fa8a08e48e2354e3de92466eac9"
@@ -631,7 +646,7 @@
     {
       "path": "docs/overview-build.json",
       "bytes": 1124,
-      "sha256": "2bd3fb5fda3a843c4301bfdfc84ad4141d3e79f157cecd72da090a9afe6f41e1"
+      "sha256": "51faa25c3e7346a07f61cd487fdf18600208ca83bdae2e778ebbf8ee015dfd7a"
     },
     {
       "path": "docs/overview-content.json",
@@ -687,6 +702,11 @@
       "path": "docs/release-notes-v0.5.0-beta.1.md",
       "bytes": 677,
       "sha256": "f52e58f10936ca95a2b17f86da597661c02186cf9000f7c78c210037a18e062a"
+    },
+    {
+      "path": "docs/release-notes-v0.6.0-beta.1.md",
+      "bytes": 456,
+      "sha256": "2adb866a5e7ffa1c5f540647e2966a749c425d5ec6907fd55cc248c05db0add4"
     },
     {
       "path": "docs/roadmap.md",

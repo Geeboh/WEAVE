@@ -4,7 +4,9 @@
 //! perform I/O. Evidence is supplied by trusted boundary services. The policy
 //! decision remains a deterministic function of inputs, policy, and explicit time.
 
+pub mod adapters;
 pub mod apply;
+pub mod archive;
 pub mod jobs;
 pub mod ledger;
 pub mod policy;

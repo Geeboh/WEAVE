@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "pack_version": "1.0.0",
- "product_version": "0.2.0-alpha.2",
- "current_milestone": "M3",
+ "product_version": "0.3.0-alpha.1",
+ "current_milestone": "M4",
   "milestones": [
     {
       "id": "M0",
@@ -92,9 +92,14 @@
  ]
  },
     {
-      "id": "M4",
-      "status": "planned",
-      "evidence": []
+ "id": "M4",
+ "status": "in_progress",
+ "evidence": [
+ "M4-T01 archive containment commit 057a208ab2",
+ "M4-T02 through M4-T06 pure source, web, document, graph, and closure adapter commit a8f857938f",
+ "M4-T07 qualification in progress",
+ "cargo test --workspace --locked --offline: 83 passed"
+ ]
     },
     {
       "id": "M5",
@@ -117,6 +122,6 @@
       "evidence": []
     }
   ],
- "next_task": "M4-T01",
- "note": "M3 alpha.2 is published at https://github.com/Geeboh/WEAVE/releases/tag/v0.2.0-alpha.2. Savings require completed, verified matching task paths; takeover attempts retain both totals. The second-LAN-host check remains an owner-approved alpha waiver and is not pass evidence. Native LAN dashboard remains mandatory and unchanged. MIT remains selected."
+ "next_task": "M4-T07",
+ "note": "M4 implementation is complete for the 0.3.0-alpha.1 candidate. Qualification is running. Open gates include network fetch, archive extraction, package registries, Git history retrieval, notebook parsing, SCIP/LSP enrichment, graph UI, and the owner-approved second-LAN-host waiver. Native LAN dashboard remains mandatory and unchanged. MIT remains selected."
 }

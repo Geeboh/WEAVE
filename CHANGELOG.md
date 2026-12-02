@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0-alpha.1 M4 candidate
+
+- Adds bounded extraction-free archive containment.
+- Adds pinned source references, bounded web selection, document summaries, typed graph edges, and dependency closure.
+
+Network fetch, archive extraction, and semantic graph enrichment remain explicit future adapters. The second-LAN-host waiver remains non-pass evidence.
+
 ## 0.2.0-alpha.2 M3 correction
 
 - Corrects token-savings reporting to require completed, verified matching task paths.

@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "pack_version": "1.0.0",
- "product_version": "0.3.0-alpha.1",
- "current_milestone": "M4",
+ "product_version": "0.4.0-alpha.1",
+ "current_milestone": "M5",
   "milestones": [
     {
       "id": "M0",
@@ -134,5 +134,5 @@
     }
   ],
  "next_task": "M5-T05",
- "note": "M5-T01 through M5-T04 pure workshop, functionalization, benchmark, and conversion contract models are implemented. M5-T05 qualification and promotion/recovery evidence is next. Product remains 0.3.0-alpha.1 until M5 qualification. Native LAN dashboard remains mandatory and unchanged. MIT remains selected. Second-LAN-host waiver remains alpha-only non-pass evidence."
+ "note": "M5 implementation is complete for the 0.4.0-alpha.1 candidate. Qualification is running. Open gates include execution adapters, automatic promotion, full language runners, MCP, OMP, service-manager lifecycle, and the owner-approved second-LAN-host waiver. Native LAN dashboard remains mandatory and unchanged. MIT remains selected."
 }

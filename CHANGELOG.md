@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0-beta.1 M6 candidate
+
+- Adds finding deduplication, fail-closed repair candidates, evolution challenge comparisons, synthesis lineage, and repeated-error budget stops.
+
+External feeds, execution adapters, automatic promotion, full runners, and stable qualification remain open. The second-LAN-host waiver remains non-pass evidence.
+
 ## 0.4.0-alpha.1 M5 candidate
 
 - Adds functionalization candidates, workshop reports, reproducible benchmark comparisons, and conversion contract vectors.

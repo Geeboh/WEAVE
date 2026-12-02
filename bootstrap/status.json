@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "pack_version": "1.0.0",
- "product_version": "0.4.0-alpha.1",
- "current_milestone": "M5",
+ "product_version": "0.5.0-beta.1",
+ "current_milestone": "M6",
   "milestones": [
     {
       "id": "M0",
@@ -127,9 +127,12 @@
  ]
     },
     {
-      "id": "M6",
-      "status": "planned",
-      "evidence": []
+ "id": "M6",
+ "status": "in_progress",
+ "evidence": [
+ "M6-T01 through M6-T05 safety evolution commit 01245e520f",
+ "cargo test --workspace --locked --offline: 90 passed"
+ ]
     },
     {
       "id": "M7",
@@ -142,6 +145,6 @@
       "evidence": []
     }
   ],
- "next_task": "M6-T01",
- "note": "M5 alpha.1 is published at https://github.com/Geeboh/WEAVE/releases/tag/v0.4.0-alpha.1. Functionalization, workshop reports, benchmark variance, and conversion contracts remain explicit candidate evidence, not promotion proof. The second-LAN-host check remains an owner-approved alpha waiver and is not pass evidence. Native LAN dashboard remains mandatory and unchanged. MIT remains selected."
+ "next_task": "M6-T06",
+ "note": "M6 implementation is complete for the 0.5.0-beta.1 candidate. Qualification is running. Open gates include external vulnerability feeds, execution adapters, automatic promotion, full synthesis runners, MCP, OMP, service-manager lifecycle, and the owner-approved second-LAN-host waiver. Native LAN dashboard remains mandatory and unchanged. MIT remains selected."
 }

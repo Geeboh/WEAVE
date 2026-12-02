@@ -111,8 +111,11 @@
     },
     {
       "id": "M5",
-      "status": "planned",
-      "evidence": []
+ "status": "in_progress",
+ "evidence": [
+ "M5-T01 through M5-T04 workshop, benchmark, conversion, and functionalization commit 01245e520f",
+ "cargo test --workspace --locked --offline: 86 passed"
+ ]
     },
     {
       "id": "M6",
@@ -130,6 +133,6 @@
       "evidence": []
     }
   ],
- "next_task": "M5-T01",
- "note": "M4 alpha.1 is published at https://github.com/Geeboh/WEAVE/releases/tag/v0.3.0-alpha.1. The second-LAN-host check remains an owner-approved alpha waiver and is not pass evidence. Network fetch, archive extraction, package registries, Git history retrieval, notebook parsing, SCIP/LSP enrichment, graph UI, MCP, OMP, and stable qualification remain open. Native LAN dashboard remains mandatory and unchanged. MIT remains selected."
+ "next_task": "M5-T05",
+ "note": "M5-T01 through M5-T04 pure workshop, functionalization, benchmark, and conversion contract models are implemented. M5-T05 qualification and promotion/recovery evidence is next. Product remains 0.3.0-alpha.1 until M5 qualification. Native LAN dashboard remains mandatory and unchanged. MIT remains selected. Second-LAN-host waiver remains alpha-only non-pass evidence."
 }

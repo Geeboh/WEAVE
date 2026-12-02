@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0",
   "status": "partially_implemented",
-  "default_mcp_tools": [
-    "weave_find",
-    "weave_resolve",
-    "weave_prepare",
-    "weave_run",
-    "weave_status"
-  ],
+ "default_mcp_tools": [
+ "weave_status",
+ "weave_find",
+ "weave_get",
+ "weave_assess",
+ "weave_reuse_policy"
+ ],
   "lazy_alias_policy": "Additional aliases load only when needed; operation permissions remain server-enforced.",
   "result_schema": "contracts/agent-result.schema.json",
   "operations": [

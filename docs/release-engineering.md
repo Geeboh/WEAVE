@@ -123,4 +123,4 @@ The tests create synthetic versioned shell executables in temporary directories.
 
 Use a release branch or PR with recorded evidence and clean status. Confirm version consistency across Cargo metadata, installer embedding, artifact names, release notes and supported migration versions. Keep the approved Git commit immutable and tag it only when the gates pass.
 
-Once release qualification passes, publish exactly the reviewed artifacts and verify the resulting URLs and checksums. Alpha publication may carry an explicit owner-approved waiver; stable promotion may not treat that waiver as pass evidence.
+Once release qualification passes, publish exactly the reviewed artifacts and verify the resulting URLs and checksums. A development-cycle release may record an explicit owner-approved waiver when the final-product UAT gate remains open; stable promotion must not treat that waiver as final-product qualification evidence.

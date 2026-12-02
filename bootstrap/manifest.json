@@ -35,8 +35,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 5765,
-      "sha256": "705f3265ea5d8e108221a670f75162a8d1b271d6ac0738af63ee504f2e736927"
+      "bytes": 6035,
+      "sha256": "650b878911874409ed6e6bc3459bc9f6bc2146784b6a45db85254cbedd1e687e"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -85,8 +85,8 @@
     },
     {
       "path": "apps/README.md",
-      "bytes": 1331,
-      "sha256": "9110473783154a97e3ce1aad4b3f34619adc7bcd40dc44edf23230787bd7bc96"
+      "bytes": 1428,
+      "sha256": "9bc2a8338f667c85697fbd327fe0d3af495cbb9c2c2bde2a0e8b6e200daa7297"
     },
     {
       "path": "apps/dashboard/index.html",
@@ -145,8 +145,8 @@
     },
     {
       "path": "bootstrap/status.json",
-      "bytes": 6480,
-      "sha256": "cd1bc6baacaa31e3ccdda5d44ce9131e211073e991cb2b7bd690effddba8ca07"
+      "bytes": 6626,
+      "sha256": "f4e8d5d3c84d8f0d08859b1f7b492b3e0334658b3a4fff08b5cac3e4869a8ec3"
     },
     {
       "path": "config/defaults.json",
@@ -510,8 +510,8 @@
     },
     {
       "path": "docs/dashboard-and-settings.md",
-      "bytes": 15275,
-      "sha256": "768ae045d0acfa0a12cb4945e4b49030b6d10493877a239af2659c49a3095068"
+      "bytes": 15197,
+      "sha256": "12f72269d381278e4e13018385981dfae7cc29c52931e733116a7601ab2626fa"
     },
     {
       "path": "docs/decisions/0001-modular-monolith.md",
@@ -671,7 +671,7 @@
     {
       "path": "docs/overview-build.json",
       "bytes": 1124,
-      "sha256": "648312c2b7a7dad6ede0d2d4b4f91a0c98de3ceab2615c4853d5bf7f77f1638b"
+      "sha256": "9a383d6b06f387d30b6c832dca4c36f19fc3e25348042e4e3d4ea14027e62dc2"
     },
     {
       "path": "docs/overview-content.json",
@@ -690,8 +690,8 @@
     },
     {
       "path": "docs/release-engineering.md",
-      "bytes": 11002,
-      "sha256": "ed59d670bc80193b6526151cc5b3bd0a430d21a2396b1b009761dc87f2f65c1e"
+      "bytes": 11082,
+      "sha256": "574a61bd0418b383444e732f34cf7912f80a1463dd3ef166c98c1dbdd47df091"
     },
     {
       "path": "docs/release-notes-v0.1.0-alpha.1.md",
@@ -760,8 +760,8 @@
     },
     {
       "path": "docs/stable-qualification.md",
-      "bytes": 1233,
-      "sha256": "2c4f0054a88803852685d1ce9025f6563fa97a8b00cef5614b3bbdf1c6122fd7"
+      "bytes": 1823,
+      "sha256": "e3265dfc9ae3e4bb3a9f344740b1cd91bf522b8cfa4214fba4c8ce2c8a5b5155"
     },
     {
       "path": "docs/templates-and-standards.md",

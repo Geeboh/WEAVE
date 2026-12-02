@@ -10,6 +10,6 @@ Planned ownership:
 
 The shared data explorer must support stable sort, composable filters, grouping, pagination/virtualisation, column controls, saved views and exports. Store a versioned view specification so all tables use consistent behaviour. Graph views link to the same filtered tabular data. Do not load an entire large catalogue into a browser solely to sort it.
 
-First-run and normal dashboard access are directly available at `http://<server-LAN-IP>:8767`; a second-host test is mandatory. No localhost-only demonstration satisfies that requirement.
+First-run and normal dashboard access are directly available at `http://<server-LAN-IP>:8767`. The second-host test is a final-product UAT gate. A current development cycle may record an explicit waiver, but a localhost-only demonstration does not satisfy final-product qualification.
 
 Choose and pin the frontend build dependencies in M1 after inspecting the installed runtime. Commit a lockfile and reproduce the build in CI. Do not fabricate a frontend launch command until it exists.

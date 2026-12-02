@@ -1,5 +1,11 @@
 # Changelog
 
+## Current development-cycle qualification
+
+- Defers AC-097 second-LAN-host testing to final-product UAT.
+- Records an owner-approved waiver for the current development cycle.
+- Keeps the final-product gate open and does not treat the waiver as qualification evidence.
+
 ## 1.1.1 stable patch
 
 - Removes obsolete alpha qualification output from the version-pinned installer.

@@ -35,8 +35,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 4987,
-      "sha256": "c118a5591167ebff2992a77a97cbb7ab343112d899fe4c3dbac88ff28b0c9134"
+      "bytes": 5331,
+      "sha256": "7635d234ea6e08ba73e377e0dda89ffc31a8ba27558cdcad6c476e9776c2957b"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -45,13 +45,13 @@
     },
     {
       "path": "Cargo.lock",
-      "bytes": 8833,
-      "sha256": "b349b0784b1199c322081e04636d3ca7510d4f636531bf61978b5f3f0819d723"
+      "bytes": 8798,
+      "sha256": "dd89df170344a254af7f3aaeb49b354fafd2ac5fb40dcbef8c7bec115dd90efc"
     },
     {
       "path": "Cargo.toml",
-      "bytes": 400,
-      "sha256": "3289ac43efe5045ce0ef076409d3f2d71358e3aef5c5cd36cdde4d1815e725ae"
+      "bytes": 393,
+      "sha256": "7ebfd747e856116c9fe35c27e8996dc57c8c3fd78d8c6fc70a5016e60ce2a5ec"
     },
     {
       "path": "LICENSE",
@@ -145,8 +145,8 @@
     },
     {
       "path": "bootstrap/status.json",
-      "bytes": 6172,
-      "sha256": "0e8120c97d86a155768819bc9e11d9b6c0db52eaf7b001a4e7a834574751c911"
+      "bytes": 6081,
+      "sha256": "bfb1962188cdfec62bf0542faf3f281c01fea62be0fcbefa5f80905a755cad04"
     },
     {
       "path": "config/defaults.json",
@@ -250,8 +250,8 @@
     },
     {
       "path": "crates/weave-cli/src/main.rs",
-      "bytes": 9836,
-      "sha256": "d5b4425aa68e41ed1e72202906aee2b167564d5fb2fdaf0f4af7be3945806b47"
+      "bytes": 9826,
+      "sha256": "bd47e10eafc142fb300468b8d2b97ac2a428c395da737642ecc092bd379802ff"
     },
     {
       "path": "crates/weave-core/Cargo.toml",
@@ -290,8 +290,8 @@
     },
     {
       "path": "crates/weave-core/src/lib.rs",
-      "bytes": 682,
-      "sha256": "e3b3cd1c82e9fc32dd0cbcaebf8e772d1ada6f0f35727b16580bd3b8e9cabfa8"
+      "bytes": 698,
+      "sha256": "54b2b0d96d56c885b7c609dcf59dfd588796e892d4744e9c70b629a5ba16282d"
     },
     {
       "path": "crates/weave-core/src/policy.rs",
@@ -307,6 +307,11 @@
       "path": "crates/weave-core/src/retrieval.rs",
       "bytes": 7489,
       "sha256": "a5253b73adc9f60ac9fafb78be9a9c99a49c737811b50ce75e1c8072c4db631b"
+    },
+    {
+      "path": "crates/weave-core/src/stable.rs",
+      "bytes": 3233,
+      "sha256": "0ea821d4b812b5780a05480d73db9b356f5eed74b68a0a2e5597edb7568f7d9c"
     },
     {
       "path": "crates/weave-core/src/standards.rs",
@@ -455,8 +460,8 @@
     },
     {
       "path": "docs/WEAVE_Project_Overview.pdf",
-      "bytes": 57789,
-      "sha256": "755cc88f82247c83cb9b042e293d4c6bab7459ca244b0b4b93ea68adeb642518"
+      "bytes": 57750,
+      "sha256": "60c1a4fa191839729ab1a28e7a08e33e07cc454ef486cd0215c06e17a480df1f"
     },
     {
       "path": "docs/acceptance.md",
@@ -589,6 +594,11 @@
       "sha256": "a1df5bace7aed366de8cd9601a33612e750966c499264b0972d8e83247115f3c"
     },
     {
+      "path": "docs/install-stable.md",
+      "bytes": 835,
+      "sha256": "cf600b8657aeaa0438df27b9242e2541f3d78bff255a38e2c9c2dd2066281d0f"
+    },
+    {
       "path": "docs/integrations.md",
       "bytes": 13418,
       "sha256": "d21d7c011f21c1431af21ad119f6a1ae9cab4a6cf4a8688fb98e77b70d777958"
@@ -646,7 +656,7 @@
     {
       "path": "docs/overview-build.json",
       "bytes": 1124,
-      "sha256": "51faa25c3e7346a07f61cd487fdf18600208ca83bdae2e778ebbf8ee015dfd7a"
+      "sha256": "92f3c271919a8d3ec65ec80b910c47a5ef481d7bf1b50f97ff0ed086b33300da"
     },
     {
       "path": "docs/overview-content.json",
@@ -709,6 +719,11 @@
       "sha256": "2adb866a5e7ffa1c5f540647e2966a749c425d5ec6907fd55cc248c05db0add4"
     },
     {
+      "path": "docs/release-notes-v1.0.0.md",
+      "bytes": 799,
+      "sha256": "c038a477c86e2b7f6107c63b2100002c8883c77c6e80dfb5fc408b6db27685a6"
+    },
+    {
       "path": "docs/roadmap.md",
       "bytes": 17457,
       "sha256": "0f529ee9b6158839341d000aaab723aaf42493f0e1aec688741a8bf9fce1e1b7"
@@ -717,6 +732,11 @@
       "path": "docs/security-and-trust.md",
       "bytes": 9305,
       "sha256": "b05faf0af90abb856fbff1a8db08b2265575dcc9f0cdf9cca6df8c7d57d8ab76"
+    },
+    {
+      "path": "docs/stable-qualification.md",
+      "bytes": 1233,
+      "sha256": "2c4f0054a88803852685d1ce9025f6563fa97a8b00cef5614b3bbdf1c6122fd7"
     },
     {
       "path": "docs/templates-and-standards.md",

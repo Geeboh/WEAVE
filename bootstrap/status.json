@@ -111,10 +111,19 @@
     },
     {
       "id": "M5",
- "status": "in_progress",
+ "status": "done",
  "evidence": [
  "M5-T01 through M5-T04 workshop, benchmark, conversion, and functionalization commit 01245e520f",
- "cargo test --workspace --locked --offline: 86 passed"
+ "M5-T05 qualification docs/m5-alpha1-qualification.md",
+ "cargo test --workspace --locked --offline: 86 passed",
+ "python3 -m unittest discover -s tests -v: 26 passed",
+ "clean verify-pack: PASS",
+ "brochure build/check passed",
+ "native LAN dashboard smoke passed",
+ "PR #11 merged as ba0892c649e3924f55119713e4aa4f0bbbcf80fd",
+ "tag v0.4.0-alpha.1",
+ "https://github.com/Geeboh/WEAVE/releases/tag/v0.4.0-alpha.1",
+ "GitHub release assets, metadata, and SHA256SUMS remote verification"
  ]
     },
     {
@@ -133,6 +142,6 @@
       "evidence": []
     }
   ],
- "next_task": "M5-T05",
- "note": "M5 implementation is complete for the 0.4.0-alpha.1 candidate. Qualification is running. Open gates include execution adapters, automatic promotion, full language runners, MCP, OMP, service-manager lifecycle, and the owner-approved second-LAN-host waiver. Native LAN dashboard remains mandatory and unchanged. MIT remains selected."
+ "next_task": "M6-T01",
+ "note": "M5 alpha.1 is published at https://github.com/Geeboh/WEAVE/releases/tag/v0.4.0-alpha.1. Functionalization, workshop reports, benchmark variance, and conversion contracts remain explicit candidate evidence, not promotion proof. The second-LAN-host check remains an owner-approved alpha waiver and is not pass evidence. Native LAN dashboard remains mandatory and unchanged. MIT remains selected."
 }

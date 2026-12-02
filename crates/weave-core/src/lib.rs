@@ -7,6 +7,7 @@
 pub mod adapters;
 pub mod apply;
 pub mod archive;
+pub mod evolution;
 pub mod jobs;
 pub mod ledger;
 pub mod policy;

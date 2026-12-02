@@ -145,8 +145,8 @@
     },
     {
       "path": "bootstrap/status.json",
-      "bytes": 5002,
-      "sha256": "3d764b5da75c50a58ae111119b1fd889e0c51daae5d79ff250dc7e947a91dc85"
+      "bytes": 5091,
+      "sha256": "035dbd0c57a35bcd6ea79faaf7ab36a2785de77da330d7b43bf670100f8f75b0"
     },
     {
       "path": "config/defaults.json",
@@ -285,8 +285,8 @@
     },
     {
       "path": "crates/weave-core/src/lib.rs",
-      "bytes": 646,
-      "sha256": "0ccd684a7f686a0050ab4e9fe2f2e6f1a9121918a2baa9a6ef0cdaf958505406"
+      "bytes": 648,
+      "sha256": "a013fcf5563f2e3adc2967b1e946987609086cf15353afc267e2cf41d491d250"
     },
     {
       "path": "crates/weave-core/src/policy.rs",
@@ -317,6 +317,11 @@
       "path": "crates/weave-core/src/verify.rs",
       "bytes": 4608,
       "sha256": "5640f2153da086fca22c0e91491bd0a0cc552342084522bbf61c19138fdeae72"
+    },
+    {
+      "path": "crates/weave-core/src/workshop.rs",
+      "bytes": 19634,
+      "sha256": "01c257e3db0310c97c1603960367f4e174919e225ea97fef813b419c6474f776"
     },
     {
       "path": "crates/weave-core/tests/admission.rs",

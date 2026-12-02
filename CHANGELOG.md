@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.2 stable patch
+
+- Records the current-cycle AC-097 waiver and final-product UAT deferral.
+- Keeps the final-product UAT gate open and separate from current-cycle release evidence.
+
 ## Current development-cycle qualification
 
 - Defers AC-097 second-LAN-host testing to final-product UAT.

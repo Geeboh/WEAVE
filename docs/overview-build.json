@@ -7,14 +7,14 @@
   "generator": "scripts/build-overview.py",
   "input_sha256": {
     "bootstrap/roadmap.json": "a47668261f730aee69789cf59c3e6f25e5a23bf352734e23e9a0bb1c7b38dadd",
-    "bootstrap/status.json": "f4e8d5d3c84d8f0d08859b1f7b492b3e0334658b3a4fff08b5cac3e4869a8ec3",
+    "bootstrap/status.json": "fbf67a1c0320f875dab7fac7b1253d93adf79872c7bbc732b03edbb61d4f7de1",
     "docs/overview-content.json": "421d4b2df2e525108fb7dfae5cbe4c096f4a76faa6a64a8fce64cd0502e2d205",
     "requirements-docs.txt": "e5e2bec1de3eb7ebfccad26f78d20002b101934adbd6bf415f7d3bbc7a62012a",
     "scripts/build-overview.py": "79b302405217e49bef2d5a4e17bdce2b95d31321ba0e9a004a79efef09e477f2"
   },
   "note": "Deterministic build metadata. Rendered visual inspection is a separate release check.",
   "output": "docs/WEAVE_Project_Overview.pdf",
-  "output_sha256": "ce5aa04b8cd12c85065df8745f7a86c95f4c1f732621addb7ffce3a5b8c2d334",
+  "output_sha256": "f48b2fd43f53ed218ed8aa143772442cec94b615aa7b6f760744ecbbd4983ff4",
   "pages": 3,
   "reportlab_version": "4.4.9",
   "schema_version": "1.0",

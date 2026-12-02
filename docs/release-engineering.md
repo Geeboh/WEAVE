@@ -9,17 +9,17 @@ The repository contains published stable core and integration releases. The inst
 After an actual qualified version is published, installation has the form the user requested:
 
 ```bash
-curl -fsSL https://github.com/Geeboh/WEAVE/releases/download/v1.1.1/install.sh | sh -s -- install
+curl -fsSL https://github.com/Geeboh/WEAVE/releases/download/v1.1.2/install.sh | sh -s -- install
 ```
 
-Here `v1.1.1` pins the stable patch release. The published `install.sh` embeds the exact version.
+Here `v1.1.2` pins the stable patch release. The published `install.sh` embeds the exact version.
 
 The corresponding operations use the same version-pinned script:
 
 ```bash
-curl -fsSL https://github.com/Geeboh/WEAVE/releases/download/v1.1.1/install.sh | sh -s -- update
-curl -fsSL https://github.com/Geeboh/WEAVE/releases/download/v1.1.1/install.sh | sh -s -- rollback
-curl -fsSL https://github.com/Geeboh/WEAVE/releases/download/v1.1.1/install.sh | sh -s -- uninstall
+curl -fsSL https://github.com/Geeboh/WEAVE/releases/download/v1.1.2/install.sh | sh -s -- update
+curl -fsSL https://github.com/Geeboh/WEAVE/releases/download/v1.1.2/install.sh | sh -s -- rollback
+curl -fsSL https://github.com/Geeboh/WEAVE/releases/download/v1.1.2/install.sh | sh -s -- uninstall
 ```
 
 A release may also expose these through the authenticated dashboard and CLI, using the same lifecycle operation. Updates must show the target version, release notes, compatibility and recovery status. No system-wide upgrade happens merely because an update notification appears.

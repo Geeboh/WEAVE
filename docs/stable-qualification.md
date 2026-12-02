@@ -1,6 +1,6 @@
-# WEAVE 1.1.1 development-cycle qualification
+# WEAVE 1.1.2 development-cycle qualification
 
-Version `1.1.1` is the current stable development-cycle release.
+Version `1.1.2` is the current stable development-cycle release.
 
 ## Release audit
 

@@ -15,6 +15,7 @@ pub mod reconcile;
 pub mod retrieval;
 pub mod standards;
 pub mod templates;
+pub mod vault;
 pub mod workshop;
 
 /// Product version is intentionally distinct from the bootstrap pack version.

@@ -301,14 +301,14 @@ checksum = "ccf3ec651a847eb01de73ccad15eb7d99f80485de043efb2f370cd654f4ea44b"
 
 [[package]]
 name = "weave-adapters"
-version = "0.6.0-beta.1"
+version = "1.0.0"
 dependencies = [
  "weave-core",
 ]
 
 [[package]]
 name = "weave-cli"
-version = "0.6.0-beta.1"
+version = "1.0.0"
 dependencies = [
  "weave-core",
  "weave-service",
@@ -317,11 +317,11 @@ dependencies = [
 
 [[package]]
 name = "weave-core"
-version = "0.6.0-beta.1"
+version = "1.0.0"
 
 [[package]]
 name = "weave-service"
-version = "0.6.0-beta.1"
+version = "1.0.0"
 dependencies = [
  "serde",
  "serde_json",
@@ -331,7 +331,7 @@ dependencies = [
 
 [[package]]
 name = "weave-store"
-version = "0.6.0-beta.1"
+version = "1.0.0"
 dependencies = [
  "getrandom",
  "rusqlite",

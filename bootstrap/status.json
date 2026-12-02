@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "pack_version": "1.0.0",
- "product_version": "0.6.0-beta.1",
- "current_milestone": "M7",
+ "product_version": "1.0.0",
+ "current_milestone": "M8",
   "milestones": [
     {
       "id": "M0",
@@ -144,18 +144,20 @@
     },
     {
  "id": "M7",
- "status": "in_progress",
+ "status": "done",
  "evidence": [
- "M7-T01 through M7-T04 vault manifest, import, retention, and readiness commit pending",
- "cargo test --workspace --locked --offline: 93 passed"
+ "M7 beta vault slice published as v0.6.0-beta.1",
+ "M7 clean pack and release verification passed"
  ]
     },
     {
-      "id": "M8",
-      "status": "planned",
-      "evidence": []
+ "id": "M8",
+ "status": "in_progress",
+ "evidence": [
+ "M8-T01 through M8-T04 stable audit and lifecycle records in progress"
+ ]
     }
   ],
- "next_task": "M7-T05",
- "note": "M7 implementation is complete for the 0.6.0-beta.1 candidate. Qualification is running. Archive transport, remote destinations, key recovery, replacement-machine restore, full drills, MCP, OMP, service-manager lifecycle, and stable qualification remain open. Native LAN dashboard remains mandatory and unchanged. MIT remains selected. Second-LAN-host waiver remains non-pass evidence."
+ "next_task": "M8-T05",
+ "note": "Stable 1.0.0 qualification is running over the published M0-M7 foundations. Optional integrations and unimplemented execution adapters are explicit exclusions; native local LAN use remains the stable scope. MIT remains selected. The alpha second-host waiver is historical non-pass evidence."
 }

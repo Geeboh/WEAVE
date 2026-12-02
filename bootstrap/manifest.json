@@ -145,8 +145,8 @@
     },
     {
       "path": "bootstrap/status.json",
-      "bytes": 5617,
-      "sha256": "15e81752387a9ceb38780277b4dd4c85df66c82c58644a2b47cb81e7eafb9e8b"
+      "bytes": 6059,
+      "sha256": "1a8e23610c151b8cc80a19acb3d661b9e8e09584e2966dabb441427a069bd344"
     },
     {
       "path": "config/defaults.json",
@@ -450,8 +450,8 @@
     },
     {
       "path": "docs/WEAVE_Project_Overview.pdf",
-      "bytes": 57789,
-      "sha256": "0666e29d37a13905d65b1f722c4cf5cb8597f63fa8346a86d1c3b8c6d7186f1e"
+      "bytes": 57790,
+      "sha256": "bb6950706d8c74712a0a91bc53421497153e897a956733b8fe7b88dcf8fa8185"
     },
     {
       "path": "docs/acceptance.md",
@@ -631,7 +631,7 @@
     {
       "path": "docs/overview-build.json",
       "bytes": 1124,
-      "sha256": "549048b8fef6e9680310c224759b4d56804bdcd3c4938f54532a6eb3958344e6"
+      "sha256": "2bd3fb5fda3a843c4301bfdfc84ad4141d3e79f157cecd72da090a9afe6f41e1"
     },
     {
       "path": "docs/overview-content.json",

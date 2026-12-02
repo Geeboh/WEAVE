@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "pack_version": "1.0.0",
- "product_version": "0.2.0-alpha.2",
+ "product_version": "0.3.0-alpha.1",
  "current_milestone": "M4",
   "milestones": [
     {
@@ -97,6 +97,7 @@
  "evidence": [
  "M4-T01 archive containment commit 057a208ab2",
  "M4-T02 through M4-T06 pure source, web, document, graph, and closure adapter commit a8f857938f",
+ "M4-T07 qualification in progress",
  "cargo test --workspace --locked --offline: 83 passed"
  ]
     },
@@ -122,5 +123,5 @@
     }
   ],
  "next_task": "M4-T07",
- "note": "M4-T01 through M4-T06 are represented by bounded pure containment, pinned source, web selection, document summaries, graph normalization, and dependency closure models. M4-T07 cross-source qualification is next. Product remains 0.2.0-alpha.2 until M4 qualification. Native LAN dashboard remains mandatory and unchanged. MIT remains selected. Second-LAN-host waiver remains alpha-only non-pass evidence."
+ "note": "M4 implementation is complete for the 0.3.0-alpha.1 candidate. Qualification is running. Open gates include network fetch, archive extraction, package registries, Git history retrieval, notebook parsing, SCIP/LSP enrichment, graph UI, and the owner-approved second-LAN-host waiver. Native LAN dashboard remains mandatory and unchanged. MIT remains selected."
 }

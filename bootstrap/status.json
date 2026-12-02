@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "pack_version": "1.0.0",
  "product_version": "0.2.0-alpha.2",
- "current_milestone": "M3",
+ "current_milestone": "M4",
   "milestones": [
     {
       "id": "M0",
@@ -92,9 +92,12 @@
  ]
  },
     {
-      "id": "M4",
-      "status": "planned",
-      "evidence": []
+ "id": "M4",
+ "status": "in_progress",
+ "evidence": [
+ "M4-T01 archive containment commit 057a208ab2",
+ "cargo test -p weave-core --locked --offline: 39 passed"
+ ]
     },
     {
       "id": "M5",
@@ -117,6 +120,6 @@
       "evidence": []
     }
   ],
- "next_task": "M4-T01",
- "note": "M3 alpha.2 is published at https://github.com/Geeboh/WEAVE/releases/tag/v0.2.0-alpha.2. Savings require completed, verified matching task paths; takeover attempts retain both totals. The second-LAN-host check remains an owner-approved alpha waiver and is not pass evidence. Native LAN dashboard remains mandatory and unchanged. MIT remains selected."
+ "next_task": "M4-T02",
+ "note": "M4-T01 adds bounded extraction-free archive containment with strict path, symlink, duplicate, encryption, size, and compression checks. M4-T02 pinned Git/GitHub refs and history adapters is next. Product remains 0.2.0-alpha.2 until M4 qualification. Native LAN dashboard remains mandatory and unchanged. MIT remains selected. Second-LAN-host waiver remains alpha-only non-pass evidence."
 }

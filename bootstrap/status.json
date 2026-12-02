@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "pack_version": "1.0.0",
- "product_version": "1.0.0",
+ "product_version": "1.1.0",
  "current_milestone": "M8",
   "milestones": [
     {
@@ -152,12 +152,15 @@
     },
     {
  "id": "M8",
- "status": "in_progress",
+ "status": "done",
  "evidence": [
- "M8-T01 through M8-T04 stable audit and lifecycle records in progress"
+ "Stable 1.0.0 audit and lifecycle records",
+ "MCP stdio JSON-RPC protocol fixture passed",
+ "OMP public ExtensionAPI fixture passed",
+ "cargo test --workspace --locked --offline: 96 passed"
  ]
     }
   ],
- "next_task": "M8-T05",
- "note": "Stable 1.0.0 qualification is running over the published M0-M7 foundations. Optional integrations and unimplemented execution adapters are explicit exclusions; native local LAN use remains the stable scope. MIT remains selected. The alpha second-host waiver is historical non-pass evidence."
+ "next_task": "maintenance",
+ "note": "MCP and OMP integrations are implemented, tested, documented, and optional. MCP uses protocol 2025-11-25 over newline-delimited stdio; OMP uses public ExtensionAPI registration. Core CLI, REST, native LAN dashboard, and recovery remain independent. MIT remains selected."
 }

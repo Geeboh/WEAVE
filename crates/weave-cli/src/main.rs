@@ -1,5 +1,6 @@
 use std::env;
 use std::process::ExitCode;
+mod mcp;
 
 const DEFAULT_FIND_LIMIT: usize = 3;
 const DEFAULT_PAYLOAD_BYTES: usize = 6 * 1024;
@@ -7,7 +8,7 @@ const DEFAULT_PAYLOAD_BYTES: usize = 6 * 1024;
 fn help() {
     println!("WEAVE {} - runtime shell", weave_core::PRODUCT_VERSION);
     println!(
-        "Implemented: help | --version | status [--json] | doctor [--json] | serve | find [query] [--json] | get <revision_id> [--json] | assess [root] [--json] | reuse-first [--json]"
+ "Implemented: help | --version | status [--json] | doctor [--json] | serve | mcp | find [query] [--json] | get <revision_id> [--json] | assess [root] [--json] | reuse-first [--json]"
     );
     println!(
         "Versioned operations require WEAVE_STORE (or .weave) and WEAVE_TOKEN; MCP and OMP host integrations are unavailable."
@@ -204,6 +205,12 @@ fn main() -> ExitCode {
         return ExitCode::from(2);
     }
     match command {
+        "mcp" if command_args.is_empty() => {
+            if let Err(error) = mcp::run() {
+                eprintln!("MCP server stopped: {error}");
+                return ExitCode::from(1);
+            }
+        }
         "help" | "--help" | "-h" if command_args.is_empty() => help(),
         "--version" | "version" if command_args.is_empty() => println!(
             "{} (stable release; qualification recorded)",

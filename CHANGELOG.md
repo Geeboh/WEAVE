@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.0 MCP and OMP integrations
+
+- Adds the MCP 2025-11-25 newline-delimited stdio server.
+- Adds the optional public-API OMP extension with bounded WEAVE tools and the `weave` command.
+
 ## 1.0.0 stable
 
 - Publishes the stable local native-LAN release with immutable storage, recovery, diagnostics, bounded operations, standards, templates, reconciliation, verification, archive containment, workshop, vault, and evolution foundations.

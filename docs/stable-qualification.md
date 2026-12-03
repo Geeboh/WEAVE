@@ -1,6 +1,6 @@
 # WEAVE 1.1.2 development-cycle qualification
 
-Version `1.1.2` is the current stable development-cycle release.
+Version `1.1.2` is the current development-cycle baseline. M8 operational qualification remains in progress.
 
 ## Release audit
 
@@ -8,6 +8,7 @@ Version `1.1.2` is the current stable development-cycle release.
 - Optional MCP and OMP integrations are explicitly unavailable and do not block core use.
 - External feeds, execution adapters, remote destinations, key recovery, and full language runners remain documented exclusions rather than advertised stable features.
 - AC-097 is not a development-cycle requirement. Retain the real second-LAN-host test for final-product UAT; current-cycle records must not claim final-product qualification.
+- The M8-T05 audit reports `product_services=not implemented`; service lifecycle and installed operational gates remain open.
 
 ## Final-product UAT gate
 

@@ -299,6 +299,7 @@ Planned target: `1.0.0`. Dependencies: M7.
 - All advertised interfaces and requirements have executed release evidence or an explicit documented exclusion.
 - Optional companions can be absent without breaking core use.
 - Final performance/token claims cite actual runs and uncertainty.
+M8-T05 audit remains open because the repository doctor reports `product_services=not implemented`. Do not mark M8 complete until the service lifecycle and installed operational gates have executed evidence.
 
 The final qualification task links the acceptance cases assigned to this milestone. Those cases are specifications until an implementation runner produces evidence.
 

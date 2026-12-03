@@ -35,8 +35,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 6223,
-      "sha256": "2df61f4d69e65fb947fe9837e99bab2af648238c0f13d94bbbd1d1ac1fbfa84e"
+      "bytes": 6445,
+      "sha256": "6c6abd1eb446ab71439c271b3ee6418aa705d4dfd1c6fad8fea611317eea7ce7"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -145,8 +145,8 @@
     },
     {
       "path": "bootstrap/status.json",
-      "bytes": 6760,
-      "sha256": "fbf67a1c0320f875dab7fac7b1253d93adf79872c7bbc732b03edbb61d4f7de1"
+      "bytes": 6925,
+      "sha256": "3c0a68d8c37bd1c2cb03b4bccb02f861a9529b51dbd6c3a7c72bb4c5f5b1e9ce"
     },
     {
       "path": "config/defaults.json",
@@ -510,8 +510,8 @@
     },
     {
       "path": "docs/dashboard-and-settings.md",
-      "bytes": 15197,
-      "sha256": "12f72269d381278e4e13018385981dfae7cc29c52931e733116a7601ab2626fa"
+      "bytes": 14949,
+      "sha256": "b1de8255f9825feeb9326cd555e4b69b2b4df23acd83fafb45379303bda9c73e"
     },
     {
       "path": "docs/decisions/0001-modular-monolith.md",
@@ -671,7 +671,7 @@
     {
       "path": "docs/overview-build.json",
       "bytes": 1124,
-      "sha256": "609df52d9fdce3fab234e4ec135ecf61c49088482bd8b495a775d0dd92c4a9f0"
+      "sha256": "7bc2a0f108eaf3dc98614e568384275b15e338208cca701f1b81e78312ed6550"
     },
     {
       "path": "docs/overview-content.json",
@@ -690,8 +690,8 @@
     },
     {
       "path": "docs/release-engineering.md",
-      "bytes": 11082,
-      "sha256": "8689e2892aeb905e0c06dec9c76ef0c6207d2953f8f56443b2f7082167e6f8a2"
+      "bytes": 11033,
+      "sha256": "91a4cc901bc9f783374183873af4ca505466c34f6eda8a7331e28e57c389d0cb"
     },
     {
       "path": "docs/release-notes-v0.1.0-alpha.1.md",
@@ -755,8 +755,8 @@
     },
     {
       "path": "docs/roadmap.md",
-      "bytes": 17457,
-      "sha256": "0f529ee9b6158839341d000aaab723aaf42493f0e1aec688741a8bf9fce1e1b7"
+      "bytes": 17412,
+      "sha256": "be8b93dddf0f51ab1abb53525263a865899bba2f930d93255a4c6a23e75b698c"
     },
     {
       "path": "docs/security-and-trust.md",
@@ -765,8 +765,8 @@
     },
     {
       "path": "docs/stable-qualification.md",
-      "bytes": 1823,
-      "sha256": "a04d15a0581ecf8932ca82c0dd552c1a6dbc60317e6ac2650907e43c017bbc14"
+      "bytes": 1848,
+      "sha256": "9cffb2928802da78fbe129f630ab1f25ca52e558840444febbddafc23a8d3de2"
     },
     {
       "path": "docs/templates-and-standards.md",

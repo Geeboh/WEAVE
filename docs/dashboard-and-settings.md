@@ -123,4 +123,4 @@ The first packaged alpha should install the available CLI and managed files into
 
 ## Native LAN release gate
 
-The final-product UAT must exercise a genuinely separate LAN host. Record direct first-run setup, owner-claim authentication, denied pre-claim library reads, authenticated dashboard access, and an authorized operation on port 8767 without a tunnel or proxy. Record host, firewall, and interface assumptions. A loopback request or bind unit test is not LAN evidence. The current development cycle may defer this test only through an explicit documented waiver; the final-product gate remains open.
+AC-097 is not a development-cycle gate. Final-product UAT must exercise a genuinely separate LAN host and record direct setup, owner claim, pre-claim denial, authenticated dashboard/API access, host assumptions, and no tunnel or proxy prerequisite.

@@ -90,7 +90,7 @@ Planned target: `0.1.0-alpha.1`. Dependencies: M0.
 - Private source is inaccessible without authorization.
 - Crash consistency and basic backup/restore drill pass.
 - Install/update/uninstall/rollback pass valid, corrupt and failed-upgrade fixtures with user data preserved.
-- A real second LAN host reaches first-run setup and the authenticated dashboard at the default native port without SSH tunneling or a proxy prerequisite; pre-claim APIs deny private data.
+- AC-097 remains a final-product UAT gate, not a development-cycle exit gate. Current-cycle waiver decisions belong in `bootstrap/status.json`.
 
 The final qualification task links the acceptance cases assigned to this milestone. Those cases are specifications until an implementation runner produces evidence.
 

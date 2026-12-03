@@ -1,5 +1,11 @@
 # Changelog
 
+## AC-097 scope decision
+
+- Removes AC-097 from development-cycle requirements.
+- Retains the real second-LAN-host test for final-product UAT.
+- Keeps development-cycle evidence separate from final-product qualification.
+
 ## 1.1.2 stable patch
 
 - Records the current-cycle AC-097 waiver and final-product UAT deferral.

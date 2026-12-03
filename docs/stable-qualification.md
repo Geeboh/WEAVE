@@ -7,7 +7,7 @@ Version `1.1.2` is the current stable development-cycle release.
 - Native LAN dashboard, authenticated operations, immutable catalogue, recovery, diagnostics, standards, templates, reconciliation, verification, archive containment, workshop, vault, and evolution foundations are implemented.
 - Optional MCP and OMP integrations are explicitly unavailable and do not block core use.
 - External feeds, execution adapters, remote destinations, key recovery, and full language runners remain documented exclusions rather than advertised stable features.
-- The second-LAN-host check is deferred to final-product UAT. The current development cycle carries an owner-approved waiver, which is not final-product qualification evidence.
+- AC-097 is not a development-cycle requirement. Retain the real second-LAN-host test for final-product UAT; current-cycle records must not claim final-product qualification.
 
 ## Final-product UAT gate
 
@@ -19,7 +19,7 @@ AC-097 remains open until final-product UAT records a genuinely separate LAN hos
 - Authenticated dashboard and API access after claim.
 - No SSH tunnel, reverse proxy, or host-local browser prerequisite.
 
-The current-cycle waiver does not close this gate.
+This final-product UAT gate remains outside current development requirements.
 
 ## Evidence
 

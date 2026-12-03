@@ -152,7 +152,7 @@
     },
     {
  "id": "M8",
- "status": "done",
+ "status": "in_progress",
  "evidence": [
  "Stable 1.0.0 audit and lifecycle records",
  "MCP stdio JSON-RPC protocol fixture passed",
@@ -167,10 +167,12 @@
  "production v1.1.2 package: fixture_only=false, SHA256SUMS verified",
  "v1.1.2 installer install/status/uninstall lifecycle passed",
  "user decision: AC-097 is not a development-cycle requirement; retain the real second-LAN-host test for final-product UAT",
- "user decision: defer AC-097 second-LAN-host test to final-product UAT; waive it for current development cycle"
+ "user decision: defer AC-097 second-LAN-host test to final-product UAT; waive it for current development cycle",
+ "M8-T05 audit: scripts/doctor.py reports product_services=not implemented",
+ "M8-T05 audit: mandatory service lifecycle and installed operational gates remain open"
  ]
     }
   ],
  "next_task": "M8-T05",
- "note": "MCP and OMP integrations are implemented, tested, documented, and optional. AC-097 is not a development-cycle requirement; retain the real second-LAN-host test for final-product UAT. Current-cycle evidence must not claim final-product qualification. Core CLI, REST, native LAN dashboard, and recovery remain independent. MIT remains selected."
+ "note": "M8-T05 audit is in progress. MCP and OMP integrations are implemented, tested, documented, and optional. AC-097 is not a development-cycle requirement; retain the real second-LAN-host test for final-product UAT. The doctor reports product_services=not implemented, so service lifecycle, installed diagnostics, and operational release gates remain open. Core CLI, REST, native LAN dashboard, and recovery remain independent. MIT remains selected."
 }

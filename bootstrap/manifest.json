@@ -145,8 +145,8 @@
     },
     {
       "path": "bootstrap/status.json",
-      "bytes": 6925,
-      "sha256": "3c0a68d8c37bd1c2cb03b4bccb02f861a9529b51dbd6c3a7c72bb4c5f5b1e9ce"
+      "bytes": 7202,
+      "sha256": "b7fc0be896cf5578be5c9e4f3aabd6f2b3ae9724ecd35f9f25b84e54c6502685"
     },
     {
       "path": "config/defaults.json",
@@ -466,7 +466,7 @@
     {
       "path": "docs/WEAVE_Project_Overview.pdf",
       "bytes": 57765,
-      "sha256": "f48b2fd43f53ed218ed8aa143772442cec94b615aa7b6f760744ecbbd4983ff4"
+      "sha256": "e60647ebd68dba2c6f642b49605384f41eb09211c3dccddf80335f24fd15fcc9"
     },
     {
       "path": "docs/acceptance.md",
@@ -671,7 +671,7 @@
     {
       "path": "docs/overview-build.json",
       "bytes": 1124,
-      "sha256": "7bc2a0f108eaf3dc98614e568384275b15e338208cca701f1b81e78312ed6550"
+      "sha256": "82c9e3372361e47766a6c650bdb8577ba5d2e58c37bc114e14351e93e282c6dc"
     },
     {
       "path": "docs/overview-content.json",
@@ -755,8 +755,8 @@
     },
     {
       "path": "docs/roadmap.md",
-      "bytes": 17412,
-      "sha256": "be8b93dddf0f51ab1abb53525263a865899bba2f930d93255a4c6a23e75b698c"
+      "bytes": 17620,
+      "sha256": "379701b91ab83b1bacb09222df68dd35bf36813f39079b9bd0aee54901772731"
     },
     {
       "path": "docs/security-and-trust.md",
@@ -765,8 +765,8 @@
     },
     {
       "path": "docs/stable-qualification.md",
-      "bytes": 1848,
-      "sha256": "9cffb2928802da78fbe129f630ab1f25ca52e558840444febbddafc23a8d3de2"
+      "bytes": 2018,
+      "sha256": "6f5eb300c4e3dc66961b3b0955177867d9a743b03850eec97c94959bb7d850ea"
     },
     {
       "path": "docs/templates-and-standards.md",

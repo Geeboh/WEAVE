@@ -166,10 +166,11 @@
  "v1.1.1 installer install/status/uninstall lifecycle passed",
  "production v1.1.2 package: fixture_only=false, SHA256SUMS verified",
  "v1.1.2 installer install/status/uninstall lifecycle passed",
+ "user decision: AC-097 is not a development-cycle requirement; retain the real second-LAN-host test for final-product UAT",
  "user decision: defer AC-097 second-LAN-host test to final-product UAT; waive it for current development cycle"
  ]
     }
   ],
  "next_task": "M8-T05",
- "note": "MCP and OMP integrations are implemented, tested, documented, and optional. AC-097 is deferred to final-product UAT and waived for the current development cycle; the waiver is not final qualification evidence. Core CLI, REST, native LAN dashboard, and recovery remain independent. MIT remains selected."
+ "note": "MCP and OMP integrations are implemented, tested, documented, and optional. AC-097 is not a development-cycle requirement; retain the real second-LAN-host test for final-product UAT. Current-cycle evidence must not claim final-product qualification. Core CLI, REST, native LAN dashboard, and recovery remain independent. MIT remains selected."
 }

@@ -123,4 +123,4 @@ The tests create synthetic versioned shell executables in temporary directories.
 
 Use a release branch or PR with recorded evidence and clean status. Confirm version consistency across Cargo metadata, installer embedding, artifact names, release notes and supported migration versions. Keep the approved Git commit immutable and tag it only when the gates pass.
 
-Once release qualification passes, publish exactly the reviewed artifacts and verify the resulting URLs and checksums. A development-cycle release may record an explicit owner-approved waiver when the final-product UAT gate remains open; stable promotion must not treat that waiver as final-product qualification evidence.
+Once release qualification passes, publish exactly the reviewed artifacts and verify the resulting URLs and checksums. AC-097 is not a development-cycle requirement; retain it for final-product UAT and do not treat development-cycle evidence as final-product qualification.

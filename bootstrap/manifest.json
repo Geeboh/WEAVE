@@ -1020,8 +1020,8 @@
     },
     {
       "path": "scripts/package-release.py",
-      "bytes": 5101,
-      "sha256": "70f27f6b2a06d60df291a051400aa51bc6a1701ceff2c5fa5552ee0deb1daf5d"
+      "bytes": 7592,
+      "sha256": "879e2bbba0d0df04c9d3560994f21c27818cb5022cc3d486dcd92751ea5a518a"
     },
     {
       "path": "scripts/packlib.py",
@@ -1070,8 +1070,9 @@
     },
     {
       "path": "tests/test_install.py",
-      "bytes": 10737,
-      "sha256": "a4faad76f43e555eec9c6e38dfc1260eaffb3459596fa5e01e93103e27c297e9"
+      "bytes": 11916,
+      "sha256": "7e386a83ebee6b1a0add9f7e2dfd3df83a848ceb61d6e05295b75602725f3227"
     }
   ]
 }
+

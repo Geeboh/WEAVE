@@ -18,6 +18,60 @@ VERSION_RE = re.compile(r"[0-9]+\.[0-9]+\.[0-9]+(?:-[A-Za-z0-9]+(?:[.-][A-Za-z0-
 MAX_BYTES = 128 * 1024 * 1024
 
 
+def metadata_for(version, target, allow_script_fixture, data, files):
+    return {
+        "schema_version": "1.0",
+        "version": version,
+        "target": target,
+        "status": "prepared_not_published",
+        "fixture_only": allow_script_fixture,
+        "binary_sha256": hashlib.sha256(data).hexdigest(),
+        "artifacts": {name: hashlib.sha256(content).hexdigest() for name, content in sorted(files.items())},
+        "notes": ["Checksums provide integrity; release provenance and signatures are separate gates.", "Production release requires qualified LAN service, lifecycle checks, and an owner-approved license."],
+    }
+
+
+def seal(metadata, files):
+    files["release-metadata.json"] = (json.dumps(metadata, indent=2, sort_keys=True) + "\n").encode()
+    files["SHA256SUMS"] = "".join(f"{hashlib.sha256(content).hexdigest()}  {name}\n" for name, content in sorted(files.items())).encode()
+    return files
+
+
+def reuse_release(output, archive_name, installer, data, version, target, fixture):
+    """Verify exact typed retained output, without rerunning gzip or rewriting it."""
+    expected = [archive_name, "install.sh", "release-metadata.json", "SHA256SUMS"]
+    paths = [output / name for name in expected]
+    if not any(p.exists() or p.is_symlink() for p in paths):
+        return None
+    if not all(p.is_file() and not p.is_symlink() for p in paths):
+        raise ValueError("Partial/conflicting release retained; use a fresh output directory")
+    archive = paths[0]
+    if archive.stat().st_size > MAX_BYTES + 1024 * 1024:
+        raise ValueError("Retained archive exceeds bounds")
+    archive_bytes = archive.read_bytes()
+    with tarfile.open(fileobj=io.BytesIO(archive_bytes), mode="r|gz") as tar:
+        member = tar.next()
+        if (member is None or not member.isfile() or member.name != "weave"
+                or member.size != len(data) or member.mode != 0o755
+                or member.mtime != 0 or member.uid != 0 or member.gid != 0):
+            raise ValueError("Retained archive member mismatch; preserved")
+        with tar.extractfile(member) as stream:
+            if stream.read(len(data) + 1) != data:
+                raise ValueError("Retained binary differs; preserved")
+        if tar.next() is not None:
+            raise ValueError("Unexpected retained archive members; preserved")
+    files = {archive_name: archive_bytes, "install.sh": installer}
+    metadata = metadata_for(version, target, fixture, data, files)
+    for name, expected_content in seal(metadata, files).items():
+        path = output / name
+        if name == archive_name:
+            continue
+        if path.stat().st_size != len(expected_content) or path.read_bytes() != expected_content:
+            raise ValueError("Existing release content differs; preserved: " + name)
+    print("STD-REUSE-01: verified retained release; no compression or output writes", file=sys.stderr)
+    return metadata
+
+
 def package(binary: Path, version: str, target: str, output: Path, *, allow_script_fixture: bool = False) -> dict:
     if not VERSION_RE.fullmatch(version) or version == "0.0.0":
         raise ValueError("Use a qualified nonzero semantic product version, without a leading v")
@@ -43,6 +97,11 @@ def package(binary: Path, version: str, target: str, output: Path, *, allow_scri
         raise ValueError("Installer must contain exactly one release-version placeholder")
     installer = script.replace(placeholder, version).encode("utf-8")
     archive_name = f"weave-v{version}-{target}.tar.gz"
+    if output.is_symlink():
+        raise ValueError("Output directory must not be a symlink")
+    reused = reuse_release(output, archive_name, installer, data, version, target, allow_script_fixture)
+    if reused is not None:
+        return reused
     stream = io.BytesIO()
     with gzip.GzipFile(fileobj=stream, mode="wb", filename="", mtime=0, compresslevel=9) as gz:
         with tarfile.open(fileobj=gz, mode="w", format=tarfile.USTAR_FORMAT) as tar:
@@ -54,18 +113,8 @@ def package(binary: Path, version: str, target: str, output: Path, *, allow_scri
             info.uname = info.gname = ""
             tar.addfile(info, io.BytesIO(data))
     files = {archive_name: stream.getvalue(), "install.sh": installer}
-    metadata = {
-        "schema_version": "1.0",
-        "version": version,
-        "target": target,
-        "status": "prepared_not_published",
-        "fixture_only": allow_script_fixture,
-        "binary_sha256": hashlib.sha256(data).hexdigest(),
-        "artifacts": {name: hashlib.sha256(content).hexdigest() for name, content in sorted(files.items())},
-        "notes": ["Checksums provide integrity; release provenance and signatures are separate gates.", "Production release requires qualified LAN service, lifecycle checks, and an owner-approved license."],
-    }
-    files["release-metadata.json"] = (json.dumps(metadata, indent=2, sort_keys=True) + "\n").encode()
-    files["SHA256SUMS"] = "".join(f"{hashlib.sha256(content).hexdigest()}  {name}\n" for name, content in sorted(files.items())).encode()
+    metadata = metadata_for(version, target, allow_script_fixture, data, files)
+    seal(metadata, files)
     if output.is_symlink():
         raise ValueError("Output directory must not be a symlink")
     output.mkdir(parents=True, exist_ok=True)
@@ -89,7 +138,7 @@ def main() -> int:
     args = parser.parse_args()
     try:
         result = package(args.binary, args.version, args.target, args.output, allow_script_fixture=args.allow_script_fixture)
-    except (OSError, ValueError, subprocess.SubprocessError) as exc:
+    except (OSError, ValueError, tarfile.TarError, subprocess.SubprocessError) as exc:
         print(f"Release packaging failed: {exc}", file=sys.stderr)
         return 1
     print(json.dumps(result, indent=2, sort_keys=True))
@@ -98,3 +147,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+

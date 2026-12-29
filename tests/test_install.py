@@ -37,6 +37,22 @@ class InstallerTests(unittest.TestCase):
         self.assertTrue(json.loads((directory / "release-metadata.json").read_text())["fixture_only"])
         return directory
 
+    def test_repeated_packaging_reuses_exact_artifacts_and_preserves_conflicts(self):
+        version = "0.1.0"
+        directory = self.release(version)
+        binary = self.base / ("binary-" + version)
+        command = [sys.executable, str(PACKAGER), "--binary", str(binary), "--version", version,
+                   "--output", str(directory), "--allow-script-fixture"]
+        hashes = {p.name: (p.stat().st_mtime_ns, hashlib.sha256(p.read_bytes()).hexdigest()) for p in directory.iterdir()}
+        repeated = subprocess.run(command, capture_output=True, text=True, timeout=30)
+        self.assert_ok(repeated)
+        self.assertIn("no compression or output writes", repeated.stderr)
+        self.assertEqual(hashes, {p.name: (p.stat().st_mtime_ns, hashlib.sha256(p.read_bytes()).hexdigest()) for p in directory.iterdir()})
+        binary.write_text(binary.read_text() + "# Changed input\n")
+        changed = subprocess.run(command, capture_output=True, text=True, timeout=30)
+        self.assertNotEqual(changed.returncode, 0)
+        self.assertEqual(hashes, {p.name: (p.stat().st_mtime_ns, hashlib.sha256(p.read_bytes()).hexdigest()) for p in directory.iterdir()})
+
     def run_installer(self, action: str, version: str | None = None, artifacts: Path | None = None, script: Path | None = None):
         command = ["sh", str(script or INSTALLER), action, "--prefix", str(self.prefix), "--bin-dir", str(self.bin_dir)]
         if version is not None:
@@ -215,3 +231,4 @@ class InstallerTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
